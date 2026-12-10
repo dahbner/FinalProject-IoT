@@ -512,7 +512,82 @@ La caída se detecta en el mismo instante y la red se retoma en el reintento sig
 
 La placa 1 también se recuperó sola de un corte de 6 minutos: abrió el portal a los 2 minutos, lo cerró por tiempo a los 3, volvió a la red y resincronizó su estado, sin reiniciarse y sin dejar de muestrear el gas ([log](docs/evidencias_pf/PF-A02/PF-A02_vent_ESP32.log)).
 
-### 4.6 Defectos encontrados durante las pruebas
+**Orden pendiente al reconectar.** Firmware `bf28d32`, placa 2 con la cocina apagada ([log](docs/evidencias_pf/PF-A09/PF-A09_pendiente_lights_ESP32.log)). Se probaron dos cortes:
+
+| Corte | Sin red | Respuesta de Alexa a "enciende la luz de la cocina" | `MQTT_CONNECTED` → `LIGHT_APPLIED zone=kitchen state=on` | Veredicto |
+|---|---|---|---|---|
+| Corto | 27 s | "Envié la orden, pero todavía no recibo la confirmación" ([captura](docs/evidencias_pf/PF-A09/PF-A09_pendiente_corte_corto.png)) | 795 ms | PASS |
+| Largo | 5 min 4 s | "Envié la orden, pero tu casa está desconectada. Se aplicará apenas vuelva a conectarse" ([captura](docs/evidencias_pf/PF-A09/PF-A09_pendiente_desconectada.png)) | 786 ms | PASS |
+
+La skill da la placa por desconectada recién cuando pasan 2.5 heartbeats sin reportes (unos 150 s); en el corte corto todavía la veía en línea y respondió que esperaba la confirmación. En los dos casos la orden quedó en `desired` y la placa la aplicó al leer su Shadow (`GET_RX`), menos de 1 s después de reconectarse. En el corte largo la placa abrió el portal a los 2 minutos sin red (13:06:02), lo cerró por tiempo a los 3 minutos y volvió a la red guardada en 3 s, sin reiniciarse.
+
+### 4.6 PF-A03 — LED de presencia (placa 2)
+
+Firmware `bf28d32`: el LED de la puerta (GPIO32) como LED de presencia. 13 pasadas frente al PIR, alejándose después de cada una hasta que el LED se apagara. Carpeta: [docs/evidencias_pf/PF-A03/](docs/evidencias_pf/PF-A03/) ([log](docs/evidencias_pf/PF-A03/PF-A03_lights_ESP32.log), [análisis](docs/evidencias_pf/PF-A03/PF-A03_analisis.txt), [video](docs/evidencias_pf/PF-A03/PF-A03_video.mp4)).
+
+| Medición | n | Mín. | Máx. | Promedio | Criterio | Veredicto |
+|---|---|---|---|---|---|---|
+| `PRESENCE_DETECTED` → `PRESENCE_LED_ON` | 14 | 0 ms | 1 ms | 0 ms | ≤ 100 ms | PASS |
+| `PRESENCE_CLEARED` → `PRESENCE_LED_OFF` | 13 | 0 ms | 1 ms | 1 ms | ≤ 100 ms | PASS |
+| Duración de cada presencia (LED encendido) | 13 | 12.8 s | 23.2 s | 14.1 s | ≥ 10 s de retención | PASS |
+| Detecciones antes de `PIR_READY` (30 s) | — | — | — | — | 0 | PASS |
+
+El LED queda encendido fijo durante toda la presencia, sin parpadeos, y se apaga con `presence_cleared`, 10 s después del último movimiento; por eso la duración mínima es 12.8 s (el paso frente al sensor más la retención). La pasada 14 quedó sin `PRESENCE_CLEARED` porque el log se cortó antes. Cada cambio se reportó al Shadow (`presence_detected` 14, `presence_cleared` 13, 30 reportes sin fallos).
+
+### 4.7 PF-A06 — C1, la Nube pasa la ventilación a `auto` (placa 1)
+
+Firmware `bf28d32`, MQ-2 encendido 56 min antes de empezar. Cada ciclo: "ventilación manual" en el simulador, gas del encendedor sin llama a 1 cm del MQ-2 durante unos 10 s, y espera hasta que el gas bajara del 8 %. Se mide en el log de la placa desde `GAS_ALARM_ON … mode=manual` hasta `DELTA_RX` con `"mode":"auto","cmd_origin":"cloud"`, lo que incluye la regla de IoT, la Lambda de control, la consulta a DynamoDB y la entrega del delta. Carpeta: [docs/evidencias_pf/PF-A06/](docs/evidencias_pf/PF-A06/) ([log](docs/evidencias_pf/PF-A06/PF-A06_vent_ESP32.log), [análisis](docs/evidencias_pf/PF-A06/PF-A06_analisis.txt)).
+
+| Ciclo | Hora (Bolivia) | Gas al disparar | C1 |
+|---|---|---|---|
+| 1 | 12:52:50 | 71.9 % | 3947 ms |
+| 2 | 12:54:04 | 80.2 % | 4249 ms |
+| 3 | 12:56:27 | 16.4 % | 1816 ms |
+| 4 | 12:56:57 | 20.7 % | 488 ms |
+| 5 | 12:57:20 | 18.9 % | 543 ms |
+| 6 | 12:57:48 | 20.6 % | 479 ms |
+| 7 | 12:58:13 | 24.4 % | 487 ms |
+| 8 | 12:58:39 | 31.6 % | 509 ms |
+| 9 | 12:59:05 | 15.1 % | 476 ms |
+| 10 | 12:59:44 | 28.9 % | 502 ms |
+
+| Medición | n | Mín. | Máx. | Promedio | Criterio | Veredicto |
+|---|---|---|---|---|---|---|
+| `GAS_ALARM_ON` (manual) → `DELTA_RX` de C1 | 10 | 476 ms | 4249 ms | 1350 ms | ≤ 5000 ms | PASS |
+| Ciclos 4 a 10 (Lambda en uso continuo) | 7 | 476 ms | 543 ms | 498 ms | ≤ 5000 ms | PASS |
+| C1 → `BUZZER_ON` | 10 | — | 26 ms | — | ≤ 100 ms | PASS |
+
+Los tres primeros ciclos tardaron entre 1.8 y 4.2 s y los siete siguientes, con menos de 40 s entre uno y otro, se mantuvieron en unos 0.5 s. El ciclo 1 llegó después de más de 20 minutos sin invocaciones, así que lo más probable es que haya sido un arranque en frío de la Lambda de control; la separación exacta entre frías y calientes se confirma con el `Init Duration` de CloudWatch. Aun el caso más lento quedó 0.75 s por debajo del criterio. Sin reinicios ni caídas de WiFi o MQTT durante los 8.9 min del log. Con este resultado, C1 pasa de dos mediciones en la P4 a diez (O4).
+
+### 4.8 PF-B01 — Pruebas unitarias de las Lambdas
+
+Commit `bf28d32`, Python 3.13.7: `python -m unittest discover -s lambda/tests -v` ([salida](docs/evidencias_pf/PF-B01/PF-B01_unittest.txt)).
+
+| Suite | Pruebas | Pasan |
+|---|---|---|
+| Lambda de datos (validación, descartes, `buzzer`, `light_names`) | 48 | 48 |
+| Skill (F1, F2 con las cuatro combinaciones y las órdenes de voz) | 63 | 63 |
+| Lambda de control (C1) | 13 | 13 |
+| Exportación a DynamoDB (solo `Query`) | 11 | 11 |
+| **Total** | **135** | **135 (100 %)** |
+
+Las pruebas no usan AWS: reemplazan DynamoDB, IoT Data y la Lambda con objetos falsos, y la de exportación falla si se llama a cualquier operación que no sea `Query`.
+
+### 4.9 PF-A05 — Productos separados (F2)
+
+Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cada combinación se dijeron las mismas tres frases: "prende la luz de la cocina", "pon la ventilación en manual" y "qué productos tengo". Capturas en [docs/evidencias_pf/PF-A05/](docs/evidencias_pf/PF-A05/).
+
+| # | Combinación | Cómo se llegó | Luces | Ventilación | "Qué productos tengo" | Captura |
+|---|---|---|---|---|---|---|
+| 1 | Sin casa | "desvincula mi casa" | Pide vincular la casa con el código | Pide vincular la casa | Pide vincular la casa | [1](docs/evidencias_pf/PF-A05/PF-A05_bloque1.png) |
+| 2 | Casa sin productos | "vincula mi casa con el código 739264" | "No tienes un dispositivo de iluminación vinculado…" | "No tienes un dispositivo de ventilación vinculado…" | "Tu casa 739264 no tiene productos vinculados" | [2](docs/evidencias_pf/PF-A05/PF-A05_bloque2.png) |
+| 3 | Solo iluminación | "vincula la iluminación" | Actúa ("ya está encendida") | "No tienes un dispositivo de ventilación vinculado…" | "Tienes la iluminación" | [3](docs/evidencias_pf/PF-A05/PF-A05_bloque3.png) |
+| 4 | Solo ventilación | "desvincula la iluminación", "vincula la ventilación" | "No tienes un dispositivo de iluminación vinculado…" | Actúa ("ya está en modo manual") | "Tienes la ventilación" | [4](docs/evidencias_pf/PF-A05/PF-A05_bloque4.png) |
+| 5 | Los dos | "vincula la iluminación" | Actúa | Actúa | "Tienes la iluminación y la ventilación" | [5](docs/evidencias_pf/PF-A05/PF-A05_bloque5.png) |
+
+15 de 15 respuestas correctas: cada orden llega solo al producto vinculado, y para el que falta la skill explica cuál es y cómo vincularlo. Vincular la casa no vincula productos por sí solo, y "desvincula mi casa" quita la casa y sus productos. Al terminar quedaron vinculados los dos productos. El segundo usuario con otra cuenta de Alexa (O5) no se probó: el grupo no tiene una segunda cuenta; el aislamiento entre usuarios queda cubierto por las pruebas unitarias, donde cada `userId` solo ve sus propios vínculos.
+
+### 4.10 Correcciones hechas durante las pruebas
 
 | ID | Síntoma | Causa | Corrección | Commit |
 |---|---|---|---|---|
@@ -522,8 +597,9 @@ La placa 1 también se recuperó sola de un corte de 6 minutos: abrió el portal
 | D-PF4 | Dos reportes a 954 ms (RNF4 pide 1 s) | El intervalo se medía desde el `nowMs` del inicio de la vuelta, y los componentes anteriores de esa vuelta tardan decenas de ms | El intervalo se mide con `millis()` en el momento de publicar. Placa 1 después del cambio: mínimo 999 ms | `b7baf25` |
 | D-PF5 | La placa 1 pedía su Shadow cada 5 s y nunca recibía respuesta | La respuesta de `/get/accepted` superaba los 2048 bytes del búfer MQTT, y PubSubClient descarta esos mensajes sin aviso | `MQTT_BUFFER_SIZE = 4096` | `23f370c` |
 | D-PF6 | Las frases escritas sin tilde ("que luces estan encendidas") no se entendían | El modelo solo tenía muestras con tilde | 31 muestras y 4 sinónimos sin tilde | `65c82a5` |
+| D-PF7 | Después de renombrar la sala a "carlos", "enciende sala" seguía encendiendo esa luz | Si el nombre dicho no era un nombre vigente, la skill probaba con el nombre por defecto de cada luz, aunque esa luz ya tuviera otro nombre | El nombre por defecto y sus sinónimos solo valen para una luz que conserva su nombre por defecto (§2.6); dos pruebas unitarias nuevas | `14eeb9d` |
 
-<!-- Completar: PF-A03 (video con el LED cableado), PF-A05, PF-A06 (×10), PF-A07 con las dos placas y el dashboard, PF-A08, PF-A10, PF-B01 a PF-B03, y E1 ×10 con el servo. PF-A10 necesita un hotspot que siga encendido sin datos: el iPhone apaga el hotspot al apagar los datos móviles. -->
+<!-- Completar: PF-A07 con las dos placas y el dashboard, PF-A08, PF-A10, PF-B02, PF-B03, y E1 ×10 con el servo. PF-A10 necesita un hotspot que siga encendido sin datos: el iPhone apaga el hotspot al apagar los datos móviles. -->
 
 ---
 ## 5. Resultados
@@ -538,8 +614,8 @@ La placa 1 también se recuperó sola de un corte de 6 minutos: abrió el portal
 | O1 | Sin Internet, la conexión MQTT bloqueaba el bucle unos 7 s y el gas quedó hasta 10.8 s sin muestrear (D-08) | DNS en una llamada aparte con la IP guardada, límite de TCP de 3 s, espera creciente entre intentos y tiempo de cada etapa en el log (§3.2) | Commit `008d7f8`; PF-A10 antes y después |
 | O2 | Políticas mínimas escritas pero no aplicadas | <!-- Completar (Andrés) --> | <!-- Completar (Andrés) --> |
 | O3 | `check_secrets` se corrió antes de subir tres logs que contenían el endpoint | Se reemplazó el endpoint en los tres logs (61 líneas) y se volvió a correr `check_secrets` después del último commit. El endpoint sigue en dos commits de la P4 (`467c6a3`, `93cea4f`) y en las líneas borradas del commit que lo reemplazó (`20e4c15`): no se reescribió el historial porque eso cambia los hashes y borra la evidencia de autoría. Según la revisión, el endpoint no es una credencial: sin el certificado y la clave de una placa no da acceso | Commit `20e4c15`; salida de `check_secrets` en PF-B02 (0 hallazgos en los archivos, 3 en el historial, con esta causa) |
-| O4 | C1 medido solo dos veces | <!-- Completar (Andrés) --> | PF-A06 |
-| O5 | Segundo usuario probado sin otra cuenta de Alexa | <!-- Completar (Andrés) --> | PF-A05 |
+| O4 | C1 medido solo dos veces | Diez ciclos con gas real en `manual`: C1 entre 476 y 4249 ms, todos ≤ 5000 ms; los siete ciclos seguidos, unos 0.5 s (§4.7) | PF-A06 |
+| O5 | Segundo usuario probado sin otra cuenta de Alexa | No se atendió del todo: el grupo no consiguió una segunda cuenta de Alexa. Las cuatro combinaciones de productos se probaron en el simulador (15/15), y el aislamiento entre usuarios con un segundo `userId` en las pruebas unitarias | PF-A05 (§4.9), PF-B01 |
 | O6 | Los comentarios del código citaban una "technical guide" que no está en el repositorio | Se quitaron las citas en 12 archivos de `include/`, `lib/`, `src/`, `lambda/` y `tools/` | Commit `9ec1d9f` |
 | O7 | Ángulo del servo no medido | <!-- Completar (Andrés) --> | <!-- Completar --> |
 | O8 | Una placa que dejaba de reportar solo se notaba al preguntar | Indicador "última conexión por placa" en el dashboard: «sin conexión» si no reportó en los 150 s previos a la exportación (§2.7) | Commit `86410ec`; captura del dashboard en PF-A07 |

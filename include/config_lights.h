@@ -29,6 +29,7 @@ constexpr uint8_t LIGHT_BATHROOM = 19;  // Side B, pos. 8: bathroom (right wall)
 constexpr uint8_t LIGHT_DESK = 18;      // Side B, pos. 9: desk (left wall)
 constexpr uint8_t PIR_OUTPUT = 26;      // AM312 digital output (3.3 V, active HIGH)
 constexpr int STATUS_LED = 32;          // Connection LED (side A, pos. 7), not an actuator
+constexpr uint8_t PRESENCE_LED = 33;    // Presence LED + 220 ohm (side A, next to the PIR)
 }  // namespace pins
 
 /** Shadow document contract of the -lights Thing. */
@@ -96,6 +97,11 @@ constexpr size_t MAX_CHARS = 20;          // Longest name [characters]
 constexpr char RESERVED_NAME[] = "todas"; // Means every light in the skill
 constexpr char NVS_NAMESPACE[] = "light_names";  // Keys: the Shadow keys (<= 15 chars)
 }  // namespace light_names
+
+/** LED that shows a person at the entrance (F6). */
+namespace presence_led {
+constexpr bool ACTIVE_HIGH = true;  // GPIO HIGH turns the LED on
+}  // namespace presence_led
 
 /** AM312 PIR presence sensor. */
 namespace pir {

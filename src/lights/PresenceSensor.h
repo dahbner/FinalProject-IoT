@@ -1,6 +1,6 @@
 /**
  * @file PresenceSensor.h
- * @brief AM312 PIR at the entrance; informative only, it drives nothing.
+ * @brief AM312 PIR at the entrance; it drives only its indicator LED.
  */
 #pragma once
 
@@ -23,6 +23,9 @@ class PresenceSensor : public DeviceComponent {
 
   /** Adds "presence". */
   void fillReported(JsonObject reported) const override;
+
+  /** @return true while someone is detected (always false while warming up). */
+  bool isPresent() const { return presence_; }
 
  private:
   void setPresence(bool presence);

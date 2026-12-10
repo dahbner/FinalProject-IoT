@@ -8,6 +8,7 @@
 #include <Arduino.h>
 
 #include "LightNames.h"
+#include "PresenceIndicatorLed.h"
 #include "PresenceSensor.h"
 #include "SmartObjectApp.h"
 #include "ZoneLight.h"
@@ -27,10 +28,12 @@ ZoneLight bathroom(zones::BATHROOM, doc::KEY_LIGHT_BATHROOM, pins::LIGHT_BATHROO
 ZoneLight desk(zones::DESK, doc::KEY_LIGHT_DESK, pins::LIGHT_DESK);
 LightNames lightNames;
 PresenceSensor presence;
+PresenceIndicatorLed presenceLed(presence);
 
 // Add new sensors and actuators of this board here.
-DeviceComponent* const components[] = {&kitchen, &bedroom,    &living,  &bathroom,
-                                       &desk,    &lightNames, &presence};
+// The presence LED goes after the sensor, so it shows the newest state.
+DeviceComponent* const components[] = {&kitchen, &bedroom,    &living,   &bathroom,
+                                       &desk,    &lightNames, &presence, &presenceLed};
 constexpr size_t COMPONENT_COUNT = sizeof(components) / sizeof(components[0]);
 
 const SmartObjectApp::Settings settings = {

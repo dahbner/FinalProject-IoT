@@ -1,0 +1,506 @@
+# 2026-12-10T13:46:12.317 logger start on COM4
+# 2026-12-10T13:46:12.381 port open
+[790815|2026-12-10T17:46:11.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[791815|2026-12-10T17:46:12.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[792815|2026-12-10T17:46:13.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[793162|2026-12-10T17:46:13.714Z] HEALTH uptime_s=793 heap=170408 min_heap=138808 rssi=-46 wifi_drops=0 mqtt_drops=1 max_loop_ms=26
+[793815|2026-12-10T17:46:14.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[794815|2026-12-10T17:46:15.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[795815|2026-12-10T17:46:16.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[796815|2026-12-10T17:46:17.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[797815|2026-12-10T17:46:18.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[798815|2026-12-10T17:46:19.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[799815|2026-12-10T17:46:20.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[800815|2026-12-10T17:46:21.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[801815|2026-12-10T17:46:22.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[802815|2026-12-10T17:46:23.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[803815|2026-12-10T17:46:24.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[804815|2026-12-10T17:46:25.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[805815|2026-12-10T17:46:26.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[806815|2026-12-10T17:46:27.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[807815|2026-12-10T17:46:28.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[808815|2026-12-10T17:46:29.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[809815|2026-12-10T17:46:30.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[810578|2026-12-10T17:46:31.130Z] REPORT_TX seq=16 event=heartbeat origin=voice {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"heartbeat","origin":"voice","seq":16,"device_ts":1796924791124}}}
+[810815|2026-12-10T17:46:31.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[811815|2026-12-10T17:46:32.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[812815|2026-12-10T17:46:33.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[813815|2026-12-10T17:46:34.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[814815|2026-12-10T17:46:35.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[815815|2026-12-10T17:46:36.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[816815|2026-12-10T17:46:37.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[817815|2026-12-10T17:46:38.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[818815|2026-12-10T17:46:39.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[819815|2026-12-10T17:46:40.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[820815|2026-12-10T17:46:41.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[821815|2026-12-10T17:46:42.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[822815|2026-12-10T17:46:43.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[823815|2026-12-10T17:46:44.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[824815|2026-12-10T17:46:45.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[825815|2026-12-10T17:46:46.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[826815|2026-12-10T17:46:47.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[827815|2026-12-10T17:46:48.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[828815|2026-12-10T17:46:49.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[829815|2026-12-10T17:46:50.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[830815|2026-12-10T17:46:51.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[831815|2026-12-10T17:46:52.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[832815|2026-12-10T17:46:53.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[833815|2026-12-10T17:46:54.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[834816|2026-12-10T17:46:55.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[835815|2026-12-10T17:46:56.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[836815|2026-12-10T17:46:57.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[837815|2026-12-10T17:46:58.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[838815|2026-12-10T17:46:59.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[839815|2026-12-10T17:47:00.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[840815|2026-12-10T17:47:01.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[841815|2026-12-10T17:47:02.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[842815|2026-12-10T17:47:03.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[843815|2026-12-10T17:47:04.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[844815|2026-12-10T17:47:05.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[845815|2026-12-10T17:47:06.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[846815|2026-12-10T17:47:07.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[847815|2026-12-10T17:47:08.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[848815|2026-12-10T17:47:09.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[849815|2026-12-10T17:47:10.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[850815|2026-12-10T17:47:11.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[851815|2026-12-10T17:47:12.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[852815|2026-12-10T17:47:13.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[853162|2026-12-10T17:47:13.714Z] HEALTH uptime_s=853 heap=174268 min_heap=138808 rssi=-46 wifi_drops=0 mqtt_drops=1 max_loop_ms=28
+[853815|2026-12-10T17:47:14.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[854815|2026-12-10T17:47:15.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[855612|2026-12-10T17:47:16.165Z] DELTA_RX version=1429 {"version":1429,"timestamp":1796924836,"state":{"window":"closed","cmd_origin":"voice"},"metadata":{"window":{"timestamp":1796924836},"cmd_origin":{"timestamp":1796924836}}}
+[855623|2026-12-10T17:47:16.176Z] ACTUATOR_START window=closed origin=voice
+[855815|2026-12-10T17:47:16.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=0
+[856023|2026-12-10T17:47:16.576Z] ACTUATOR_DONE window=closed angle=0
+[856030|2026-12-10T17:47:16.582Z] REPORT_TX seq=17 event=window_changed origin=voice {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"voice","seq":17,"device_ts":1796924836576},"desired":{"window":null,"cmd_origin":null}}}
+[856815|2026-12-10T17:47:17.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[857815|2026-12-10T17:47:18.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[858815|2026-12-10T17:47:19.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[859815|2026-12-10T17:47:20.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[860815|2026-12-10T17:47:21.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[861815|2026-12-10T17:47:22.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[862815|2026-12-10T17:47:23.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[863815|2026-12-10T17:47:24.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[863903|2026-12-10T17:47:24.455Z] DELTA_RX version=1431 {"version":1431,"timestamp":1796924844,"state":{"window":"open","cmd_origin":"voice"},"metadata":{"window":{"timestamp":1796924844},"cmd_origin":{"timestamp":1796924844}}}
+[863914|2026-12-10T17:47:24.467Z] ACTUATOR_START window=open origin=voice
+[864313|2026-12-10T17:47:24.866Z] ACTUATOR_DONE window=open angle=90
+[864320|2026-12-10T17:47:24.872Z] REPORT_TX seq=18 event=window_changed origin=voice {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"voice","seq":18,"device_ts":1796924844867},"desired":{"window":null,"cmd_origin":null}}}
+[864815|2026-12-10T17:47:25.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=0
+[865815|2026-12-10T17:47:26.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[866815|2026-12-10T17:47:27.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[867815|2026-12-10T17:47:28.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[868815|2026-12-10T17:47:29.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[869815|2026-12-10T17:47:30.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[870815|2026-12-10T17:47:31.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[871815|2026-12-10T17:47:32.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[872697|2026-12-10T17:47:33.249Z] DELTA_RX version=1433 {"version":1433,"timestamp":1796924853,"state":{"window":"closed","cmd_origin":"voice"},"metadata":{"window":{"timestamp":1796924853},"cmd_origin":{"timestamp":1796924853}}}
+[872708|2026-12-10T17:47:33.261Z] ACTUATOR_START window=closed origin=voice
+[872815|2026-12-10T17:47:33.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=0
+[873109|2026-12-10T17:47:33.661Z] ACTUATOR_DONE window=closed angle=0
+[873116|2026-12-10T17:47:33.668Z] REPORT_TX seq=19 event=window_changed origin=voice {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"voice","seq":19,"device_ts":1796924853662},"desired":{"window":null,"cmd_origin":null}}}
+[873815|2026-12-10T17:47:34.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[874815|2026-12-10T17:47:35.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[875815|2026-12-10T17:47:36.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[876815|2026-12-10T17:47:37.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[877815|2026-12-10T17:47:38.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[878815|2026-12-10T17:47:39.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[879815|2026-12-10T17:47:40.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[880815|2026-12-10T17:47:41.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[881815|2026-12-10T17:47:42.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[882815|2026-12-10T17:47:43.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[883815|2026-12-10T17:47:44.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[884815|2026-12-10T17:47:45.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[885815|2026-12-10T17:47:46.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[886458|2026-12-10T17:47:47.011Z] DELTA_RX version=1435 {"version":1435,"timestamp":1796924866,"state":{"window":"open","cmd_origin":"voice"},"metadata":{"window":{"timestamp":1796924866},"cmd_origin":{"timestamp":1796924866}}}
+[886469|2026-12-10T17:47:47.022Z] ACTUATOR_START window=open origin=voice
+[886815|2026-12-10T17:47:47.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[886869|2026-12-10T17:47:47.422Z] ACTUATOR_DONE window=open angle=90
+[886876|2026-12-10T17:47:47.428Z] REPORT_TX seq=20 event=window_changed origin=voice {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"voice","seq":20,"device_ts":1796924867422},"desired":{"window":null,"cmd_origin":null}}}
+[887815|2026-12-10T17:47:48.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[888815|2026-12-10T17:47:49.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[889815|2026-12-10T17:47:50.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[890815|2026-12-10T17:47:51.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[891815|2026-12-10T17:47:52.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[892815|2026-12-10T17:47:53.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[893815|2026-12-10T17:47:54.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[894542|2026-12-10T17:47:55.094Z] DELTA_RX version=1437 {"version":1437,"timestamp":1796924874,"state":{"window":"closed","cmd_origin":"voice"},"metadata":{"window":{"timestamp":1796924874},"cmd_origin":{"timestamp":1796924874}}}
+[894553|2026-12-10T17:47:55.106Z] ACTUATOR_START window=closed origin=voice
+[894815|2026-12-10T17:47:55.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=0
+[894953|2026-12-10T17:47:55.506Z] ACTUATOR_DONE window=closed angle=0
+[894960|2026-12-10T17:47:55.512Z] REPORT_TX seq=21 event=window_changed origin=voice {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"voice","seq":21,"device_ts":1796924875507},"desired":{"window":null,"cmd_origin":null}}}
+[895815|2026-12-10T17:47:56.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[896815|2026-12-10T17:47:57.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[897815|2026-12-10T17:47:58.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[898815|2026-12-10T17:47:59.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[899815|2026-12-10T17:48:00.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[900815|2026-12-10T17:48:01.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[901815|2026-12-10T17:48:02.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[902815|2026-12-10T17:48:03.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[903815|2026-12-10T17:48:04.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[904815|2026-12-10T17:48:05.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[905815|2026-12-10T17:48:06.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[906815|2026-12-10T17:48:07.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[907815|2026-12-10T17:48:08.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[908815|2026-12-10T17:48:09.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[909815|2026-12-10T17:48:10.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[910815|2026-12-10T17:48:11.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[911815|2026-12-10T17:48:12.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[912815|2026-12-10T17:48:13.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[913162|2026-12-10T17:48:13.714Z] HEALTH uptime_s=913 heap=178128 min_heap=138808 rssi=-42 wifi_drops=0 mqtt_drops=1 max_loop_ms=39
+[913815|2026-12-10T17:48:14.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[914815|2026-12-10T17:48:15.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[915815|2026-12-10T17:48:16.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[916815|2026-12-10T17:48:17.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[917815|2026-12-10T17:48:18.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[918815|2026-12-10T17:48:19.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[919815|2026-12-10T17:48:20.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[920815|2026-12-10T17:48:21.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[921815|2026-12-10T17:48:22.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[922815|2026-12-10T17:48:23.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[923815|2026-12-10T17:48:24.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[924815|2026-12-10T17:48:25.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[925815|2026-12-10T17:48:26.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[926815|2026-12-10T17:48:27.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[927815|2026-12-10T17:48:28.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[928815|2026-12-10T17:48:29.368Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[929815|2026-12-10T17:48:30.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[930815|2026-12-10T17:48:31.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[931815|2026-12-10T17:48:32.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[932815|2026-12-10T17:48:33.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[933815|2026-12-10T17:48:34.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[934815|2026-12-10T17:48:35.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[935815|2026-12-10T17:48:36.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[936815|2026-12-10T17:48:37.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[937815|2026-12-10T17:48:38.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[938815|2026-12-10T17:48:39.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[939815|2026-12-10T17:48:40.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[940815|2026-12-10T17:48:41.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[941815|2026-12-10T17:48:42.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[942815|2026-12-10T17:48:43.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[943815|2026-12-10T17:48:44.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[944815|2026-12-10T17:48:45.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[945815|2026-12-10T17:48:46.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[946815|2026-12-10T17:48:47.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[947815|2026-12-10T17:48:48.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[948815|2026-12-10T17:48:49.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[949815|2026-12-10T17:48:50.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[950815|2026-12-10T17:48:51.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[951815|2026-12-10T17:48:52.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[952815|2026-12-10T17:48:53.367Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+# 2026-12-10T13:50:11.944 logger start on COM4
+# 2026-12-10T13:50:11.947 port open
+[3989|2026-12-10T17:50:11.539Z] MQTT_TIMING tls_ms=1760 mqtt_ms=253 blocked_ms=2013
+[3989|2026-12-10T17:50:11.540Z] MQTT_CONNECTED
+[4002|2026-12-10T17:50:11.552Z] TIME_SYNCED
+[4004|2026-12-10T17:50:11.554Z] GAS_SAMPLE pin_mv=634 ao_mv=1057 gas_pct=19.8 min_mv=1055 max_mv=1060 n=2 warming_up=1 simulated=0
+[4492|2026-12-10T17:50:12.042Z] GET_TX
+[4910|2026-12-10T17:50:12.460Z] GET_RX version=1469
+[4919|2026-12-10T17:50:12.470Z] REPORT_TX seq=1 event=boot origin=boot {"state":{"reported":{"gas_pct":19.8,"gas_mv":1057,"warming_up":true,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"boot","origin":"boot","seq":1,"device_ts":1796925012464},"desired":{"cmd_origin":null}}}
+[5002|2026-12-10T17:50:12.552Z] GAS_SAMPLE pin_mv=480 ao_mv=800 gas_pct=15.0 min_mv=640 max_mv=1012 n=19 warming_up=1 simulated=0
+[5920|2026-12-10T17:50:13.470Z] REPORT_TX seq=2 event=heartbeat origin=boot {"state":{"reported":{"gas_pct":15,"gas_mv":800,"warming_up":true,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"heartbeat","origin":"boot","seq":2,"device_ts":1796925013464}}}
+[6002|2026-12-10T17:50:13.552Z] GAS_SAMPLE pin_mv=360 ao_mv=600 gas_pct=11.2 min_mv=590 max_mv=628 n=20 warming_up=1 simulated=0
+[7002|2026-12-10T17:50:14.552Z] GAS_SAMPLE pin_mv=350 ao_mv=583 gas_pct=10.9 min_mv=548 max_mv=607 n=20 warming_up=1 simulated=0
+[8002|2026-12-10T17:50:15.552Z] GAS_SAMPLE pin_mv=302 ao_mv=503 gas_pct=9.4 min_mv=455 max_mv=538 n=20 warming_up=1 simulated=0
+[9002|2026-12-10T17:50:16.552Z] GAS_SAMPLE pin_mv=256 ao_mv=427 gas_pct=8.0 min_mv=410 max_mv=448 n=20 warming_up=1 simulated=0
+[10002|2026-12-10T17:50:17.552Z] GAS_SAMPLE pin_mv=280 ao_mv=467 gas_pct=8.7 min_mv=430 max_mv=477 n=20 warming_up=1 simulated=0
+[11002|2026-12-10T17:50:18.552Z] GAS_SAMPLE pin_mv=294 ao_mv=490 gas_pct=9.2 min_mv=475 max_mv=503 n=20 warming_up=1 simulated=0
+[12002|2026-12-10T17:50:19.552Z] GAS_SAMPLE pin_mv=260 ao_mv=433 gas_pct=8.1 min_mv=403 max_mv=477 n=20 warming_up=1 simulated=0
+[13002|2026-12-10T17:50:20.552Z] GAS_SAMPLE pin_mv=240 ao_mv=400 gas_pct=7.5 min_mv=388 max_mv=427 n=20 warming_up=1 simulated=0
+[14002|2026-12-10T17:50:21.552Z] GAS_SAMPLE pin_mv=245 ao_mv=408 gas_pct=7.6 min_mv=383 max_mv=427 n=20 warming_up=1 simulated=0
+[15002|2026-12-10T17:50:22.552Z] GAS_SAMPLE pin_mv=236 ao_mv=393 gas_pct=7.4 min_mv=327 max_mv=455 n=20 warming_up=1 simulated=0
+[16002|2026-12-10T17:50:23.552Z] GAS_SAMPLE pin_mv=673 ao_mv=1122 gas_pct=21.0 min_mv=475 max_mv=1572 n=20 warming_up=1 simulated=0
+[17002|2026-12-10T17:50:24.552Z] GAS_SAMPLE pin_mv=1954 ao_mv=3257 gas_pct=61.0 min_mv=1652 max_mv=4310 n=20 warming_up=1 simulated=0
+[18002|2026-12-10T17:50:25.552Z] GAS_SAMPLE pin_mv=2600 ao_mv=4333 gas_pct=81.1 min_mv=4282 max_mv=4363 n=20 warming_up=1 simulated=0
+[19002|2026-12-10T17:50:26.552Z] GAS_SAMPLE pin_mv=1360 ao_mv=2267 gas_pct=42.5 min_mv=1112 max_mv=4205 n=20 warming_up=1 simulated=0
+[20002|2026-12-10T17:50:27.552Z] GAS_SAMPLE pin_mv=2648 ao_mv=4413 gas_pct=82.6 min_mv=3630 max_mv=4593 n=20 warming_up=1 simulated=0
+[21002|2026-12-10T17:50:28.552Z] GAS_SAMPLE pin_mv=2766 ao_mv=4610 gas_pct=86.3 min_mv=4593 max_mv=4665 n=20 warming_up=1 simulated=0
+[22002|2026-12-10T17:50:29.552Z] GAS_SAMPLE pin_mv=2769 ao_mv=4615 gas_pct=86.4 min_mv=4607 max_mv=4628 n=20 warming_up=1 simulated=0
+[23002|2026-12-10T17:50:30.552Z] GAS_SAMPLE pin_mv=2769 ao_mv=4615 gas_pct=86.4 min_mv=4600 max_mv=4625 n=20 warming_up=1 simulated=0
+[24002|2026-12-10T17:50:31.552Z] GAS_SAMPLE pin_mv=2758 ao_mv=4597 gas_pct=86.1 min_mv=4560 max_mv=4628 n=20 warming_up=1 simulated=0
+[25002|2026-12-10T17:50:32.552Z] GAS_SAMPLE pin_mv=2774 ao_mv=4623 gas_pct=86.6 min_mv=4605 max_mv=4635 n=20 warming_up=1 simulated=0
+[26002|2026-12-10T17:50:33.552Z] GAS_SAMPLE pin_mv=2774 ao_mv=4623 gas_pct=86.6 min_mv=4617 max_mv=4630 n=20 warming_up=1 simulated=0
+[27002|2026-12-10T17:50:34.552Z] GAS_SAMPLE pin_mv=2762 ao_mv=4603 gas_pct=86.2 min_mv=4553 max_mv=4628 n=20 warming_up=1 simulated=0
+[28002|2026-12-10T17:50:35.552Z] GAS_SAMPLE pin_mv=2181 ao_mv=3635 gas_pct=68.1 min_mv=2413 max_mv=4560 n=20 warming_up=1 simulated=0
+[29002|2026-12-10T17:50:36.552Z] GAS_SAMPLE pin_mv=2491 ao_mv=4152 gas_pct=77.8 min_mv=3697 max_mv=4593 n=20 warming_up=1 simulated=0
+[30002|2026-12-10T17:50:37.552Z] GAS_SAMPLE pin_mv=2756 ao_mv=4593 gas_pct=86.0 min_mv=4473 max_mv=4623 n=20 warming_up=1 simulated=0
+[31002|2026-12-10T17:50:38.552Z] GAS_SAMPLE pin_mv=1604 ao_mv=2673 gas_pct=50.1 min_mv=1523 max_mv=4417 n=20 warming_up=1 simulated=0
+[32002|2026-12-10T17:50:39.552Z] GAS_SAMPLE pin_mv=793 ao_mv=1322 gas_pct=24.8 min_mv=1182 max_mv=1488 n=20 warming_up=1 simulated=0
+[33002|2026-12-10T17:50:40.552Z] GAS_SAMPLE pin_mv=1974 ao_mv=3290 gas_pct=61.6 min_mv=1370 max_mv=4588 n=20 warming_up=1 simulated=0
+[34002|2026-12-10T17:50:41.552Z] GAS_SAMPLE pin_mv=2764 ao_mv=4607 gas_pct=86.3 min_mv=4590 max_mv=4615 n=20 warming_up=1 simulated=0
+[35002|2026-12-10T17:50:42.552Z] GAS_SAMPLE pin_mv=2738 ao_mv=4563 gas_pct=85.4 min_mv=4438 max_mv=4613 n=20 warming_up=1 simulated=0
+[36002|2026-12-10T17:50:43.552Z] GAS_SAMPLE pin_mv=1713 ao_mv=2855 gas_pct=53.5 min_mv=1497 max_mv=4377 n=20 warming_up=1 simulated=0
+[37002|2026-12-10T17:50:44.552Z] GAS_SAMPLE pin_mv=735 ao_mv=1225 gas_pct=22.9 min_mv=1013 max_mv=1458 n=20 warming_up=1 simulated=0
+[38002|2026-12-10T17:50:45.552Z] GAS_SAMPLE pin_mv=501 ao_mv=835 gas_pct=15.6 min_mv=703 max_mv=1005 n=20 warming_up=1 simulated=0
+[39002|2026-12-10T17:50:46.552Z] GAS_SAMPLE pin_mv=360 ao_mv=600 gas_pct=11.2 min_mv=522 max_mv=692 n=20 warming_up=1 simulated=0
+[40002|2026-12-10T17:50:47.552Z] GAS_SAMPLE pin_mv=274 ao_mv=457 gas_pct=8.6 min_mv=428 max_mv=520 n=20 warming_up=1 simulated=0
+[41002|2026-12-10T17:50:48.552Z] GAS_SAMPLE pin_mv=403 ao_mv=672 gas_pct=12.6 min_mv=447 max_mv=840 n=20 warming_up=1 simulated=0
+[42002|2026-12-10T17:50:49.552Z] GAS_SAMPLE pin_mv=328 ao_mv=547 gas_pct=10.2 min_mv=528 max_mv=567 n=20 warming_up=1 simulated=0
+[43002|2026-12-10T17:50:50.552Z] GAS_SAMPLE pin_mv=351 ao_mv=585 gas_pct=11.0 min_mv=533 max_mv=617 n=20 warming_up=1 simulated=0
+[44002|2026-12-10T17:50:51.552Z] GAS_SAMPLE pin_mv=346 ao_mv=577 gas_pct=10.8 min_mv=508 max_mv=630 n=20 warming_up=1 simulated=0
+[45002|2026-12-10T17:50:52.552Z] GAS_SAMPLE pin_mv=280 ao_mv=467 gas_pct=8.7 min_mv=437 max_mv=502 n=20 warming_up=1 simulated=0
+[46002|2026-12-10T17:50:53.552Z] GAS_SAMPLE pin_mv=248 ao_mv=413 gas_pct=7.7 min_mv=388 max_mv=433 n=20 warming_up=1 simulated=0
+[47002|2026-12-10T17:50:54.552Z] GAS_SAMPLE pin_mv=256 ao_mv=427 gas_pct=8.0 min_mv=388 max_mv=520 n=20 warming_up=1 simulated=0
+[48002|2026-12-10T17:50:55.552Z] GAS_SAMPLE pin_mv=620 ao_mv=1033 gas_pct=19.3 min_mv=522 max_mv=1853 n=20 warming_up=1 simulated=0
+[49002|2026-12-10T17:50:56.552Z] GAS_SAMPLE pin_mv=791 ao_mv=1318 gas_pct=24.7 min_mv=1050 max_mv=1847 n=20 warming_up=1 simulated=0
+[50002|2026-12-10T17:50:57.552Z] GAS_SAMPLE pin_mv=560 ao_mv=933 gas_pct=17.5 min_mv=763 max_mv=1085 n=20 warming_up=1 simulated=0
+[51002|2026-12-10T17:50:58.552Z] GAS_SAMPLE pin_mv=426 ao_mv=710 gas_pct=13.3 min_mv=668 max_mv=747 n=20 warming_up=1 simulated=0
+[52002|2026-12-10T17:50:59.552Z] GAS_SAMPLE pin_mv=368 ao_mv=613 gas_pct=11.5 min_mv=557 max_mv=687 n=20 warming_up=1 simulated=0
+[53002|2026-12-10T17:51:00.552Z] GAS_SAMPLE pin_mv=364 ao_mv=607 gas_pct=11.4 min_mv=555 max_mv=660 n=20 warming_up=1 simulated=0
+[54002|2026-12-10T17:51:01.552Z] GAS_SAMPLE pin_mv=365 ao_mv=608 gas_pct=11.4 min_mv=505 max_mv=685 n=20 warming_up=1 simulated=0
+[55002|2026-12-10T17:51:02.552Z] GAS_SAMPLE pin_mv=279 ao_mv=465 gas_pct=8.7 min_mv=418 max_mv=517 n=20 warming_up=1 simulated=0
+[56002|2026-12-10T17:51:03.552Z] GAS_SAMPLE pin_mv=264 ao_mv=440 gas_pct=8.2 min_mv=388 max_mv=538 n=20 warming_up=1 simulated=0
+[57002|2026-12-10T17:51:04.552Z] GAS_SAMPLE pin_mv=300 ao_mv=500 gas_pct=9.4 min_mv=398 max_mv=585 n=20 warming_up=1 simulated=0
+[58002|2026-12-10T17:51:05.552Z] GAS_SAMPLE pin_mv=210 ao_mv=350 gas_pct=6.6 min_mv=313 max_mv=392 n=20 warming_up=1 simulated=0
+[59002|2026-12-10T17:51:06.552Z] GAS_SAMPLE pin_mv=171 ao_mv=285 gas_pct=5.3 min_mv=260 max_mv=322 n=20 warming_up=1 simulated=0
+[60002|2026-12-10T17:51:07.552Z] GAS_SAMPLE pin_mv=154 ao_mv=257 gas_pct=4.8 min_mv=245 max_mv=287 n=20 warming_up=1 simulated=0
+[61002|2026-12-10T17:51:08.552Z] GAS_SAMPLE pin_mv=149 ao_mv=248 gas_pct=4.6 min_mv=237 max_mv=258 n=20 warming_up=1 simulated=0
+[61002|2026-12-10T17:51:08.553Z] GAS_READY gas_pct=4.6
+[61019|2026-12-10T17:51:08.569Z] REPORT_TX seq=3 event=gas_changed origin=boot {"state":{"reported":{"gas_pct":4.6,"gas_mv":248,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_changed","origin":"boot","seq":3,"device_ts":1796925068563}}}
+[61862|2026-12-10T17:51:09.412Z] HEALTH uptime_s=61 heap=193576 min_heap=178884 rssi=-49 wifi_drops=0 mqtt_drops=0 max_loop_ms=2037
+[62002|2026-12-10T17:51:09.552Z] GAS_SAMPLE pin_mv=432 ao_mv=720 gas_pct=13.5 min_mv=238 max_mv=868 n=20 warming_up=0 simulated=0
+[62019|2026-12-10T17:51:09.569Z] REPORT_TX seq=4 event=gas_changed origin=boot {"state":{"reported":{"gas_pct":13.5,"gas_mv":720,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_changed","origin":"boot","seq":4,"device_ts":1796925069564}}}
+[63002|2026-12-10T17:51:10.552Z] GAS_SAMPLE pin_mv=724 ao_mv=1207 gas_pct=22.6 min_mv=695 max_mv=2448 n=20 warming_up=0 simulated=0
+[63013|2026-12-10T17:51:10.563Z] GAS_ALARM_ON gas_pct=22.6 gas_high_pct=15 mode=auto
+[63013|2026-12-10T17:51:10.564Z] ACTUATOR_START window=open origin=edge
+[63024|2026-12-10T17:51:10.574Z] EDGE_ACTION window=open gas_pct=22.6
+[63025|2026-12-10T17:51:10.575Z] BUZZER_ON
+[63041|2026-12-10T17:51:10.592Z] REPORT_TX seq=5 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":22.6,"gas_mv":1207,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":5,"device_ts":1796925070586}}}
+[63414|2026-12-10T17:51:10.964Z] ACTUATOR_DONE window=open angle=75
+[64002|2026-12-10T17:51:11.552Z] GAS_SAMPLE pin_mv=2170 ao_mv=3617 gas_pct=67.7 min_mv=2412 max_mv=4023 n=19 warming_up=0 simulated=0
+[64042|2026-12-10T17:51:11.592Z] REPORT_TX seq=6 event=window_changed origin=edge {"state":{"reported":{"gas_pct":67.7,"gas_mv":3617,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"window_changed","origin":"edge","seq":6,"device_ts":1796925071586}}}
+[65002|2026-12-10T17:51:12.552Z] GAS_SAMPLE pin_mv=1002 ao_mv=1670 gas_pct=31.3 min_mv=755 max_mv=3627 n=20 warming_up=0 simulated=0
+[65042|2026-12-10T17:51:12.592Z] REPORT_TX seq=7 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":31.3,"gas_mv":1670,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":7,"device_ts":1796925072586}}}
+[66002|2026-12-10T17:51:13.552Z] GAS_SAMPLE pin_mv=1153 ao_mv=1922 gas_pct=36.0 min_mv=490 max_mv=4267 n=20 warming_up=0 simulated=0
+[66042|2026-12-10T17:51:13.592Z] REPORT_TX seq=8 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":36,"gas_mv":1922,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":8,"device_ts":1796925073586}}}
+[67002|2026-12-10T17:51:14.552Z] GAS_SAMPLE pin_mv=2684 ao_mv=4473 gas_pct=83.8 min_mv=4322 max_mv=4535 n=20 warming_up=0 simulated=0
+[67043|2026-12-10T17:51:14.593Z] REPORT_TX seq=9 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":83.8,"gas_mv":4473,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":9,"device_ts":1796925074586}}}
+[68002|2026-12-10T17:51:15.552Z] GAS_SAMPLE pin_mv=2746 ao_mv=4577 gas_pct=85.7 min_mv=4545 max_mv=4600 n=20 warming_up=0 simulated=0
+[69002|2026-12-10T17:51:16.552Z] GAS_SAMPLE pin_mv=2596 ao_mv=4327 gas_pct=81.0 min_mv=3405 max_mv=4595 n=20 warming_up=0 simulated=0
+[70002|2026-12-10T17:51:17.552Z] GAS_SAMPLE pin_mv=1409 ao_mv=2348 gas_pct=44.0 min_mv=1215 max_mv=4347 n=20 warming_up=0 simulated=0
+[70020|2026-12-10T17:51:17.569Z] REPORT_TX seq=10 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":44,"gas_mv":2348,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":10,"device_ts":1796925077563}}}
+[71002|2026-12-10T17:51:18.552Z] GAS_SAMPLE pin_mv=2711 ao_mv=4518 gas_pct=84.6 min_mv=4413 max_mv=4553 n=20 warming_up=0 simulated=0
+[71020|2026-12-10T17:51:18.569Z] REPORT_TX seq=11 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":84.6,"gas_mv":4518,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":11,"device_ts":1796925078564}}}
+[72002|2026-12-10T17:51:19.552Z] GAS_SAMPLE pin_mv=2536 ao_mv=4227 gas_pct=79.2 min_mv=3957 max_mv=4545 n=20 warming_up=0 simulated=0
+[72019|2026-12-10T17:51:19.569Z] REPORT_TX seq=12 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":79.2,"gas_mv":4227,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":12,"device_ts":1796925079564}}}
+[73002|2026-12-10T17:51:20.552Z] GAS_SAMPLE pin_mv=2054 ao_mv=3423 gas_pct=64.1 min_mv=1998 max_mv=3992 n=20 warming_up=0 simulated=0
+[73019|2026-12-10T17:51:20.569Z] REPORT_TX seq=13 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":64.1,"gas_mv":3423,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":13,"device_ts":1796925080564}}}
+[74002|2026-12-10T17:51:21.552Z] GAS_SAMPLE pin_mv=928 ao_mv=1547 gas_pct=29.0 min_mv=1280 max_mv=2100 n=20 warming_up=0 simulated=0
+[74020|2026-12-10T17:51:21.569Z] REPORT_TX seq=14 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":29,"gas_mv":1547,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":14,"device_ts":1796925081564}}}
+[75002|2026-12-10T17:51:22.552Z] GAS_SAMPLE pin_mv=800 ao_mv=1333 gas_pct=25.0 min_mv=1265 max_mv=1500 n=20 warming_up=0 simulated=0
+[75019|2026-12-10T17:51:22.569Z] REPORT_TX seq=15 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":25,"gas_mv":1333,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":15,"device_ts":1796925082564}}}
+[76002|2026-12-10T17:51:23.552Z] GAS_SAMPLE pin_mv=1694 ao_mv=2823 gas_pct=52.9 min_mv=1390 max_mv=3978 n=20 warming_up=0 simulated=0
+[76019|2026-12-10T17:51:23.569Z] REPORT_TX seq=16 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":52.9,"gas_mv":2823,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":16,"device_ts":1796925083564}}}
+[77002|2026-12-10T17:51:24.552Z] GAS_SAMPLE pin_mv=1638 ao_mv=2730 gas_pct=51.1 min_mv=1325 max_mv=3923 n=20 warming_up=0 simulated=0
+[78002|2026-12-10T17:51:25.552Z] GAS_SAMPLE pin_mv=615 ao_mv=1025 gas_pct=19.2 min_mv=873 max_mv=1275 n=20 warming_up=0 simulated=0
+[78019|2026-12-10T17:51:25.569Z] REPORT_TX seq=17 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":19.2,"gas_mv":1025,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":17,"device_ts":1796925085563}}}
+[79002|2026-12-10T17:51:26.552Z] GAS_SAMPLE pin_mv=971 ao_mv=1618 gas_pct=30.3 min_mv=820 max_mv=3217 n=20 warming_up=0 simulated=0
+[79019|2026-12-10T17:51:26.569Z] REPORT_TX seq=18 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":30.3,"gas_mv":1618,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":18,"device_ts":1796925086564}}}
+[80002|2026-12-10T17:51:27.552Z] GAS_SAMPLE pin_mv=2454 ao_mv=4090 gas_pct=76.6 min_mv=2910 max_mv=4615 n=20 warming_up=0 simulated=0
+[80019|2026-12-10T17:51:27.569Z] REPORT_TX seq=19 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":76.6,"gas_mv":4090,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":19,"device_ts":1796925087564}}}
+[81002|2026-12-10T17:51:28.552Z] GAS_SAMPLE pin_mv=2766 ao_mv=4610 gas_pct=86.3 min_mv=4513 max_mv=4663 n=20 warming_up=0 simulated=0
+[81019|2026-12-10T17:51:28.569Z] REPORT_TX seq=20 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":86.3,"gas_mv":4610,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":20,"device_ts":1796925088564}}}
+[82002|2026-12-10T17:51:29.552Z] GAS_SAMPLE pin_mv=1508 ao_mv=2513 gas_pct=47.1 min_mv=1275 max_mv=4440 n=20 warming_up=0 simulated=0
+[82020|2026-12-10T17:51:29.570Z] REPORT_TX seq=21 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":47.1,"gas_mv":2513,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":21,"device_ts":1796925089564}}}
+[83002|2026-12-10T17:51:30.552Z] GAS_SAMPLE pin_mv=885 ao_mv=1475 gas_pct=27.6 min_mv=932 max_mv=3190 n=20 warming_up=0 simulated=0
+[83019|2026-12-10T17:51:30.569Z] REPORT_TX seq=22 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":27.6,"gas_mv":1475,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":22,"device_ts":1796925090564}}}
+[84002|2026-12-10T17:51:31.552Z] GAS_SAMPLE pin_mv=1002 ao_mv=1670 gas_pct=31.3 min_mv=1530 max_mv=2042 n=20 warming_up=0 simulated=0
+[84019|2026-12-10T17:51:31.569Z] REPORT_TX seq=23 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":31.3,"gas_mv":1670,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":23,"device_ts":1796925091564}}}
+[85002|2026-12-10T17:51:32.552Z] GAS_SAMPLE pin_mv=855 ao_mv=1425 gas_pct=26.7 min_mv=1360 max_mv=1518 n=20 warming_up=0 simulated=0
+[85019|2026-12-10T17:51:32.569Z] REPORT_TX seq=24 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":26.7,"gas_mv":1425,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":24,"device_ts":1796925092564}}}
+[86002|2026-12-10T17:51:33.552Z] GAS_SAMPLE pin_mv=732 ao_mv=1220 gas_pct=22.8 min_mv=987 max_mv=1483 n=20 warming_up=0 simulated=0
+[86019|2026-12-10T17:51:33.569Z] REPORT_TX seq=25 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":22.8,"gas_mv":1220,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":25,"device_ts":1796925093564}}}
+[87002|2026-12-10T17:51:34.552Z] GAS_SAMPLE pin_mv=487 ao_mv=812 gas_pct=15.2 min_mv=672 max_mv=963 n=20 warming_up=0 simulated=0
+[87020|2026-12-10T17:51:34.570Z] REPORT_TX seq=26 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":15.2,"gas_mv":812,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":26,"device_ts":1796925094563}}}
+[88002|2026-12-10T17:51:35.552Z] GAS_SAMPLE pin_mv=354 ao_mv=590 gas_pct=11.0 min_mv=520 max_mv=685 n=20 warming_up=0 simulated=0
+[88019|2026-12-10T17:51:35.569Z] REPORT_TX seq=27 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":11,"gas_mv":590,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":27,"device_ts":1796925095563}}}
+[89002|2026-12-10T17:51:36.552Z] GAS_SAMPLE pin_mv=289 ao_mv=482 gas_pct=9.0 min_mv=433 max_mv=528 n=20 warming_up=0 simulated=0
+[90002|2026-12-10T17:51:37.552Z] GAS_SAMPLE pin_mv=247 ao_mv=412 gas_pct=7.7 min_mv=358 max_mv=450 n=20 warming_up=0 simulated=0
+[90003|2026-12-10T17:51:37.553Z] GAS_ALARM_OFF gas_pct=7.7 gas_low_pct=8 mode=auto
+[90013|2026-12-10T17:51:37.564Z] ACTUATOR_START window=closed origin=edge
+[90024|2026-12-10T17:51:37.574Z] EDGE_ACTION window=closed gas_pct=7.7
+[90025|2026-12-10T17:51:37.575Z] BUZZER_OFF
+[90041|2026-12-10T17:51:37.591Z] REPORT_TX seq=28 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":7.7,"gas_mv":412,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":28,"device_ts":1796925097585}}}
+[90413|2026-12-10T17:51:37.964Z] ACTUATOR_DONE window=closed angle=0
+[91002|2026-12-10T17:51:38.552Z] GAS_SAMPLE pin_mv=240 ao_mv=400 gas_pct=7.5 min_mv=280 max_mv=445 n=19 warming_up=0 simulated=0
+[91041|2026-12-10T17:51:38.591Z] REPORT_TX seq=29 event=window_changed origin=edge {"state":{"reported":{"gas_pct":7.5,"gas_mv":400,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"edge","seq":29,"device_ts":1796925098585}}}
+[92002|2026-12-10T17:51:39.552Z] GAS_SAMPLE pin_mv=306 ao_mv=510 gas_pct=9.6 min_mv=397 max_mv=2457 n=20 warming_up=0 simulated=0
+[92041|2026-12-10T17:51:39.591Z] REPORT_TX seq=30 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":9.6,"gas_mv":510,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_changed","origin":"edge","seq":30,"device_ts":1796925099586}}}
+[93002|2026-12-10T17:51:40.552Z] GAS_SAMPLE pin_mv=2069 ao_mv=3448 gas_pct=64.6 min_mv=2608 max_mv=4237 n=20 warming_up=0 simulated=0
+[93013|2026-12-10T17:51:40.563Z] GAS_ALARM_ON gas_pct=64.6 gas_high_pct=15 mode=auto
+[93014|2026-12-10T17:51:40.564Z] ACTUATOR_START window=open origin=edge
+[93024|2026-12-10T17:51:40.575Z] EDGE_ACTION window=open gas_pct=64.6
+[93025|2026-12-10T17:51:40.575Z] BUZZER_ON
+[93043|2026-12-10T17:51:40.593Z] REPORT_TX seq=31 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":64.6,"gas_mv":3448,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":31,"device_ts":1796925100587}}}
+[93413|2026-12-10T17:51:40.964Z] ACTUATOR_DONE window=open angle=75
+[94002|2026-12-10T17:51:41.552Z] GAS_SAMPLE pin_mv=2605 ao_mv=4342 gas_pct=81.3 min_mv=3535 max_mv=4555 n=20 warming_up=0 simulated=0
+[94043|2026-12-10T17:51:41.593Z] REPORT_TX seq=32 event=window_changed origin=edge {"state":{"reported":{"gas_pct":81.3,"gas_mv":4342,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"window_changed","origin":"edge","seq":32,"device_ts":1796925101587}}}
+[95003|2026-12-10T17:51:42.553Z] GAS_SAMPLE pin_mv=1414 ao_mv=2357 gas_pct=44.1 min_mv=1035 max_mv=4152 n=20 warming_up=0 simulated=0
+[95043|2026-12-10T17:51:42.593Z] REPORT_TX seq=33 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":44.1,"gas_mv":2357,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":33,"device_ts":1796925102587}}}
+[96002|2026-12-10T17:51:43.552Z] GAS_SAMPLE pin_mv=541 ao_mv=902 gas_pct=16.9 min_mv=715 max_mv=1022 n=20 warming_up=0 simulated=0
+[96043|2026-12-10T17:51:43.593Z] REPORT_TX seq=34 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":16.9,"gas_mv":902,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":34,"device_ts":1796925103587}}}
+[97002|2026-12-10T17:51:44.552Z] GAS_SAMPLE pin_mv=349 ao_mv=582 gas_pct=10.9 min_mv=515 max_mv=693 n=20 warming_up=0 simulated=0
+[97043|2026-12-10T17:51:44.593Z] REPORT_TX seq=35 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":10.9,"gas_mv":582,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":35,"device_ts":1796925104588}}}
+[98002|2026-12-10T17:51:45.552Z] GAS_SAMPLE pin_mv=278 ao_mv=463 gas_pct=8.7 min_mv=407 max_mv=542 n=20 warming_up=0 simulated=0
+[99002|2026-12-10T17:51:46.552Z] GAS_SAMPLE pin_mv=237 ao_mv=395 gas_pct=7.4 min_mv=368 max_mv=417 n=20 warming_up=0 simulated=0
+[99003|2026-12-10T17:51:46.553Z] GAS_ALARM_OFF gas_pct=7.4 gas_low_pct=8 mode=auto
+[99013|2026-12-10T17:51:46.564Z] ACTUATOR_START window=closed origin=edge
+[99024|2026-12-10T17:51:46.574Z] EDGE_ACTION window=closed gas_pct=7.4
+[99024|2026-12-10T17:51:46.575Z] BUZZER_OFF
+[99041|2026-12-10T17:51:46.591Z] REPORT_TX seq=36 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":7.4,"gas_mv":395,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":36,"device_ts":1796925106585}}}
+[99413|2026-12-10T17:51:46.964Z] ACTUATOR_DONE window=closed angle=0
+[100002|2026-12-10T17:51:47.552Z] GAS_SAMPLE pin_mv=216 ao_mv=360 gas_pct=6.7 min_mv=292 max_mv=410 n=19 warming_up=0 simulated=0
+[100041|2026-12-10T17:51:47.591Z] REPORT_TX seq=37 event=window_changed origin=edge {"state":{"reported":{"gas_pct":6.7,"gas_mv":360,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"edge","seq":37,"device_ts":1796925107585}}}
+[101002|2026-12-10T17:51:48.552Z] GAS_SAMPLE pin_mv=209 ao_mv=348 gas_pct=6.5 min_mv=332 max_mv=368 n=20 warming_up=0 simulated=0
+[101041|2026-12-10T17:51:48.591Z] REPORT_TX seq=38 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":6.5,"gas_mv":348,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_changed","origin":"edge","seq":38,"device_ts":1796925108586}}}
+[102002|2026-12-10T17:51:49.552Z] GAS_SAMPLE pin_mv=1811 ao_mv=3018 gas_pct=56.5 min_mv=342 max_mv=4407 n=20 warming_up=0 simulated=0
+[102013|2026-12-10T17:51:49.563Z] GAS_ALARM_ON gas_pct=56.5 gas_high_pct=15 mode=auto
+[102014|2026-12-10T17:51:49.564Z] ACTUATOR_START window=open origin=edge
+[102024|2026-12-10T17:51:49.575Z] EDGE_ACTION window=open gas_pct=56.5
+[102025|2026-12-10T17:51:49.575Z] BUZZER_ON
+[102043|2026-12-10T17:51:49.593Z] REPORT_TX seq=39 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":56.5,"gas_mv":3018,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":39,"device_ts":1796925109587}}}
+[102413|2026-12-10T17:51:49.963Z] ACTUATOR_DONE window=open angle=75
+[103002|2026-12-10T17:51:50.552Z] GAS_SAMPLE pin_mv=2706 ao_mv=4510 gas_pct=84.5 min_mv=3688 max_mv=4663 n=20 warming_up=0 simulated=0
+[103043|2026-12-10T17:51:50.593Z] REPORT_TX seq=40 event=window_changed origin=edge {"state":{"reported":{"gas_pct":84.5,"gas_mv":4510,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"window_changed","origin":"edge","seq":40,"device_ts":1796925110587}}}
+[104002|2026-12-10T17:51:51.552Z] GAS_SAMPLE pin_mv=2409 ao_mv=4015 gas_pct=75.2 min_mv=1825 max_mv=4615 n=20 warming_up=0 simulated=0
+[104043|2026-12-10T17:51:51.593Z] REPORT_TX seq=41 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":75.2,"gas_mv":4015,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":41,"device_ts":1796925111587}}}
+[105002|2026-12-10T17:51:52.552Z] GAS_SAMPLE pin_mv=613 ao_mv=1022 gas_pct=19.1 min_mv=793 max_mv=1520 n=20 warming_up=0 simulated=0
+[105044|2026-12-10T17:51:52.593Z] REPORT_TX seq=42 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":19.1,"gas_mv":1022,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":42,"device_ts":1796925112588}}}
+[106002|2026-12-10T17:51:53.552Z] GAS_SAMPLE pin_mv=382 ao_mv=637 gas_pct=11.9 min_mv=540 max_mv=772 n=20 warming_up=0 simulated=0
+[106043|2026-12-10T17:51:53.593Z] REPORT_TX seq=43 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":11.9,"gas_mv":637,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":43,"device_ts":1796925113587}}}
+[107002|2026-12-10T17:51:54.552Z] GAS_SAMPLE pin_mv=285 ao_mv=475 gas_pct=8.9 min_mv=418 max_mv=547 n=20 warming_up=0 simulated=0
+[107043|2026-12-10T17:51:54.593Z] REPORT_TX seq=44 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":8.9,"gas_mv":475,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":44,"device_ts":1796925114587}}}
+[108002|2026-12-10T17:51:55.552Z] GAS_SAMPLE pin_mv=243 ao_mv=405 gas_pct=7.6 min_mv=377 max_mv=433 n=20 warming_up=0 simulated=0
+[108003|2026-12-10T17:51:55.553Z] GAS_ALARM_OFF gas_pct=7.6 gas_low_pct=8 mode=auto
+[108014|2026-12-10T17:51:55.564Z] ACTUATOR_START window=closed origin=edge
+[108025|2026-12-10T17:51:55.575Z] EDGE_ACTION window=closed gas_pct=7.6
+[108025|2026-12-10T17:51:55.575Z] BUZZER_OFF
+[108044|2026-12-10T17:51:55.593Z] REPORT_TX seq=45 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":7.6,"gas_mv":405,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":45,"device_ts":1796925115588}}}
+[108414|2026-12-10T17:51:55.964Z] ACTUATOR_DONE window=closed angle=0
+[109002|2026-12-10T17:51:56.552Z] GAS_SAMPLE pin_mv=206 ao_mv=343 gas_pct=6.4 min_mv=278 max_mv=370 n=20 warming_up=0 simulated=0
+[109044|2026-12-10T17:51:56.593Z] REPORT_TX seq=46 event=window_changed origin=edge {"state":{"reported":{"gas_pct":6.4,"gas_mv":343,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"edge","seq":46,"device_ts":1796925116588}}}
+[110002|2026-12-10T17:51:57.552Z] GAS_SAMPLE pin_mv=195 ao_mv=325 gas_pct=6.1 min_mv=263 max_mv=375 n=20 warming_up=0 simulated=0
+[111002|2026-12-10T17:51:58.552Z] GAS_SAMPLE pin_mv=251 ao_mv=418 gas_pct=7.8 min_mv=332 max_mv=483 n=20 warming_up=0 simulated=0
+[112002|2026-12-10T17:51:59.552Z] GAS_SAMPLE pin_mv=260 ao_mv=433 gas_pct=8.1 min_mv=327 max_mv=543 n=20 warming_up=0 simulated=0
+[113002|2026-12-10T17:52:00.552Z] GAS_SAMPLE pin_mv=1894 ao_mv=3157 gas_pct=59.1 min_mv=673 max_mv=4435 n=20 warming_up=0 simulated=0
+[113013|2026-12-10T17:52:00.563Z] GAS_ALARM_ON gas_pct=59.1 gas_high_pct=15 mode=auto
+[113013|2026-12-10T17:52:00.564Z] ACTUATOR_START window=open origin=edge
+[113024|2026-12-10T17:52:00.575Z] EDGE_ACTION window=open gas_pct=59.1
+[113025|2026-12-10T17:52:00.575Z] BUZZER_ON
+[113041|2026-12-10T17:52:00.591Z] REPORT_TX seq=47 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":59.1,"gas_mv":3157,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":47,"device_ts":1796925120586}}}
+[113414|2026-12-10T17:52:00.964Z] ACTUATOR_DONE window=open angle=75
+[114002|2026-12-10T17:52:01.552Z] GAS_SAMPLE pin_mv=1946 ao_mv=3243 gas_pct=60.7 min_mv=1042 max_mv=4417 n=19 warming_up=0 simulated=0
+[114041|2026-12-10T17:52:01.591Z] REPORT_TX seq=48 event=window_changed origin=edge {"state":{"reported":{"gas_pct":60.7,"gas_mv":3243,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"window_changed","origin":"edge","seq":48,"device_ts":1796925121585}}}
+[115002|2026-12-10T17:52:02.552Z] GAS_SAMPLE pin_mv=466 ao_mv=777 gas_pct=14.6 min_mv=600 max_mv=1002 n=20 warming_up=0 simulated=0
+[115041|2026-12-10T17:52:02.591Z] REPORT_TX seq=49 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":14.6,"gas_mv":777,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":49,"device_ts":1796925122586}}}
+[116002|2026-12-10T17:52:03.552Z] GAS_SAMPLE pin_mv=279 ao_mv=465 gas_pct=8.7 min_mv=388 max_mv=563 n=20 warming_up=0 simulated=0
+[116041|2026-12-10T17:52:03.591Z] REPORT_TX seq=50 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":8.7,"gas_mv":465,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":50,"device_ts":1796925123585}}}
+[117002|2026-12-10T17:52:04.552Z] GAS_SAMPLE pin_mv=209 ao_mv=348 gas_pct=6.5 min_mv=310 max_mv=388 n=20 warming_up=0 simulated=0
+[117003|2026-12-10T17:52:04.553Z] GAS_ALARM_OFF gas_pct=6.5 gas_low_pct=8 mode=auto
+[117014|2026-12-10T17:52:04.564Z] ACTUATOR_START window=closed origin=edge
+[117024|2026-12-10T17:52:04.575Z] EDGE_ACTION window=closed gas_pct=6.5
+[117025|2026-12-10T17:52:04.575Z] BUZZER_OFF
+[117043|2026-12-10T17:52:04.593Z] REPORT_TX seq=51 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":6.5,"gas_mv":348,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":51,"device_ts":1796925124587}}}
+[117414|2026-12-10T17:52:04.964Z] ACTUATOR_DONE window=closed angle=0
+[118002|2026-12-10T17:52:05.552Z] GAS_SAMPLE pin_mv=183 ao_mv=305 gas_pct=5.7 min_mv=237 max_mv=437 n=20 warming_up=0 simulated=0
+[118045|2026-12-10T17:52:05.595Z] REPORT_TX seq=52 event=window_changed origin=edge {"state":{"reported":{"gas_pct":5.7,"gas_mv":305,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"edge","seq":52,"device_ts":1796925125588}}}
+[119002|2026-12-10T17:52:06.552Z] GAS_SAMPLE pin_mv=285 ao_mv=475 gas_pct=8.9 min_mv=393 max_mv=545 n=20 warming_up=0 simulated=0
+[119043|2026-12-10T17:52:06.593Z] REPORT_TX seq=53 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":8.9,"gas_mv":475,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_changed","origin":"edge","seq":53,"device_ts":1796925126588}}}
+[120002|2026-12-10T17:52:07.552Z] GAS_SAMPLE pin_mv=306 ao_mv=510 gas_pct=9.6 min_mv=427 max_mv=580 n=20 warming_up=0 simulated=0
+[121002|2026-12-10T17:52:08.552Z] GAS_SAMPLE pin_mv=320 ao_mv=533 gas_pct=10.0 min_mv=498 max_mv=580 n=20 warming_up=0 simulated=0
+[121862|2026-12-10T17:52:09.412Z] HEALTH uptime_s=121 heap=193604 min_heap=178884 rssi=-46 wifi_drops=0 mqtt_drops=0 max_loop_ms=62
+[122002|2026-12-10T17:52:09.552Z] GAS_SAMPLE pin_mv=279 ao_mv=465 gas_pct=8.7 min_mv=442 max_mv=520 n=20 warming_up=0 simulated=0
+[123002|2026-12-10T17:52:10.552Z] GAS_SAMPLE pin_mv=315 ao_mv=525 gas_pct=9.8 min_mv=467 max_mv=582 n=20 warming_up=0 simulated=0
+[124002|2026-12-10T17:52:11.552Z] GAS_SAMPLE pin_mv=329 ao_mv=548 gas_pct=10.3 min_mv=458 max_mv=600 n=20 warming_up=0 simulated=0
+[125002|2026-12-10T17:52:12.552Z] GAS_SAMPLE pin_mv=231 ao_mv=385 gas_pct=7.2 min_mv=273 max_mv=477 n=20 warming_up=0 simulated=0
+[126002|2026-12-10T17:52:13.552Z] GAS_SAMPLE pin_mv=221 ao_mv=368 gas_pct=6.9 min_mv=255 max_mv=580 n=20 warming_up=0 simulated=0
+[127002|2026-12-10T17:52:14.552Z] GAS_SAMPLE pin_mv=273 ao_mv=455 gas_pct=8.5 min_mv=292 max_mv=587 n=20 warming_up=0 simulated=0
+[128002|2026-12-10T17:52:15.552Z] GAS_SAMPLE pin_mv=204 ao_mv=340 gas_pct=6.4 min_mv=272 max_mv=537 n=20 warming_up=0 simulated=0
+[129002|2026-12-10T17:52:16.552Z] GAS_SAMPLE pin_mv=563 ao_mv=938 gas_pct=17.6 min_mv=555 max_mv=1457 n=20 warming_up=0 simulated=0
+[129013|2026-12-10T17:52:16.563Z] GAS_ALARM_ON gas_pct=17.6 gas_high_pct=15 mode=auto
+[129013|2026-12-10T17:52:16.564Z] ACTUATOR_START window=open origin=edge
+[129024|2026-12-10T17:52:16.574Z] EDGE_ACTION window=open gas_pct=17.6
+[129024|2026-12-10T17:52:16.575Z] BUZZER_ON
+[129041|2026-12-10T17:52:16.591Z] REPORT_TX seq=54 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":17.6,"gas_mv":938,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":54,"device_ts":1796925136585}}}
+[129414|2026-12-10T17:52:16.964Z] ACTUATOR_DONE window=open angle=75
+[130002|2026-12-10T17:52:17.552Z] GAS_SAMPLE pin_mv=1947 ao_mv=3245 gas_pct=60.8 min_mv=1487 max_mv=4057 n=19 warming_up=0 simulated=0
+[130041|2026-12-10T17:52:17.591Z] REPORT_TX seq=55 event=window_changed origin=edge {"state":{"reported":{"gas_pct":60.8,"gas_mv":3245,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"window_changed","origin":"edge","seq":55,"device_ts":1796925137586}}}
+[131002|2026-12-10T17:52:18.552Z] GAS_SAMPLE pin_mv=2377 ao_mv=3962 gas_pct=74.2 min_mv=2547 max_mv=4260 n=20 warming_up=0 simulated=0
+[131041|2026-12-10T17:52:18.591Z] REPORT_TX seq=56 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":74.2,"gas_mv":3962,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":56,"device_ts":1796925138585}}}
+[132002|2026-12-10T17:52:19.552Z] GAS_SAMPLE pin_mv=536 ao_mv=893 gas_pct=16.7 min_mv=607 max_mv=1948 n=20 warming_up=0 simulated=0
+[132041|2026-12-10T17:52:19.591Z] REPORT_TX seq=57 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":16.7,"gas_mv":893,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":57,"device_ts":1796925139585}}}
+[133002|2026-12-10T17:52:20.552Z] GAS_SAMPLE pin_mv=289 ao_mv=482 gas_pct=9.0 min_mv=402 max_mv=605 n=20 warming_up=0 simulated=0
+[133041|2026-12-10T17:52:20.591Z] REPORT_TX seq=58 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":9,"gas_mv":482,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":true,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"on","event":"gas_changed","origin":"edge","seq":58,"device_ts":1796925140585}}}
+[134002|2026-12-10T17:52:21.552Z] GAS_SAMPLE pin_mv=223 ao_mv=372 gas_pct=7.0 min_mv=338 max_mv=410 n=20 warming_up=0 simulated=0
+[134003|2026-12-10T17:52:21.553Z] GAS_ALARM_OFF gas_pct=7.0 gas_low_pct=8 mode=auto
+[134013|2026-12-10T17:52:21.564Z] ACTUATOR_START window=closed origin=edge
+[134024|2026-12-10T17:52:21.574Z] EDGE_ACTION window=closed gas_pct=7.0
+[134024|2026-12-10T17:52:21.575Z] BUZZER_OFF
+[134043|2026-12-10T17:52:21.593Z] REPORT_TX seq=59 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":7,"gas_mv":372,"warming_up":false,"window":"open","servo_angle":75,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":59,"device_ts":1796925141587}}}
+[134414|2026-12-10T17:52:21.964Z] ACTUATOR_DONE window=closed angle=0
+[135002|2026-12-10T17:52:22.552Z] GAS_SAMPLE pin_mv=174 ao_mv=290 gas_pct=5.4 min_mv=237 max_mv=323 n=20 warming_up=0 simulated=0
+[135044|2026-12-10T17:52:22.594Z] REPORT_TX seq=60 event=window_changed origin=edge {"state":{"reported":{"gas_pct":5.4,"gas_mv":290,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"window_changed","origin":"edge","seq":60,"device_ts":1796925142586}}}
+[136002|2026-12-10T17:52:23.552Z] GAS_SAMPLE pin_mv=153 ao_mv=255 gas_pct=4.8 min_mv=237 max_mv=280 n=20 warming_up=0 simulated=0
+[136042|2026-12-10T17:52:23.592Z] REPORT_TX seq=61 event=gas_changed origin=edge {"state":{"reported":{"gas_pct":4.8,"gas_mv":255,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_changed","origin":"edge","seq":61,"device_ts":1796925143587}}}
+[137002|2026-12-10T17:52:24.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=262 n=20 warming_up=0 simulated=0
+[138002|2026-12-10T17:52:25.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[139002|2026-12-10T17:52:26.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[140002|2026-12-10T17:52:27.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[141002|2026-12-10T17:52:28.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[142002|2026-12-10T17:52:29.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[143002|2026-12-10T17:52:30.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[144002|2026-12-10T17:52:31.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[145002|2026-12-10T17:52:32.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[146002|2026-12-10T17:52:33.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[147002|2026-12-10T17:52:34.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[148002|2026-12-10T17:52:35.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[149002|2026-12-10T17:52:36.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[150002|2026-12-10T17:52:37.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[151002|2026-12-10T17:52:38.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[152002|2026-12-10T17:52:39.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[153002|2026-12-10T17:52:40.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[154002|2026-12-10T17:52:41.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[155002|2026-12-10T17:52:42.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[156002|2026-12-10T17:52:43.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[157002|2026-12-10T17:52:44.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[158002|2026-12-10T17:52:45.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[159002|2026-12-10T17:52:46.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[160002|2026-12-10T17:52:47.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[161002|2026-12-10T17:52:48.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[162002|2026-12-10T17:52:49.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[163002|2026-12-10T17:52:50.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[164002|2026-12-10T17:52:51.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[165002|2026-12-10T17:52:52.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[166002|2026-12-10T17:52:53.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[167002|2026-12-10T17:52:54.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[168002|2026-12-10T17:52:55.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[169002|2026-12-10T17:52:56.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[170002|2026-12-10T17:52:57.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[171002|2026-12-10T17:52:58.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[172002|2026-12-10T17:52:59.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[173002|2026-12-10T17:53:00.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[174002|2026-12-10T17:53:01.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[175002|2026-12-10T17:53:02.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[176002|2026-12-10T17:53:03.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[177002|2026-12-10T17:53:04.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[178002|2026-12-10T17:53:05.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[179002|2026-12-10T17:53:06.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[180002|2026-12-10T17:53:07.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[181002|2026-12-10T17:53:08.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[181862|2026-12-10T17:53:09.412Z] HEALTH uptime_s=181 heap=193604 min_heap=178884 rssi=-44 wifi_drops=0 mqtt_drops=0 max_loop_ms=61
+[182002|2026-12-10T17:53:09.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[183002|2026-12-10T17:53:10.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[184002|2026-12-10T17:53:11.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[185002|2026-12-10T17:53:12.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[186002|2026-12-10T17:53:13.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[187002|2026-12-10T17:53:14.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[188002|2026-12-10T17:53:15.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[189002|2026-12-10T17:53:16.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[190002|2026-12-10T17:53:17.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[191002|2026-12-10T17:53:18.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[192002|2026-12-10T17:53:19.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[193002|2026-12-10T17:53:20.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[194002|2026-12-10T17:53:21.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[195002|2026-12-10T17:53:22.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[196002|2026-12-10T17:53:23.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[196043|2026-12-10T17:53:23.593Z] REPORT_TX seq=62 event=heartbeat origin=edge {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"heartbeat","origin":"edge","seq":62,"device_ts":1796925203587}}}
+[197002|2026-12-10T17:53:24.552Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0

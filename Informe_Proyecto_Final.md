@@ -28,10 +28,10 @@ SmartLoft pasa de la Práctica 4 a dos productos que se vinculan por separado co
 | Estabilidad (RNF-PF1) | ≥ 30 min, 0 reinicios | 30.7 y 30.9 min con las dos placas, 0 reinicios, 0 reportes fallidos | PASS |
 | Orden pendiente al reconectar | Se aplica sola | 795 y 786 ms después de reconectar | PASS |
 | Pruebas unitarias | 100 % | 135/135 | PASS |
-| Actualidad de los reportes (RNF-PF3) | ≤ 120 s | <!-- Completar con PF-A08. --> | <!-- Completar --> |
-| Gas sin Internet (RNF-PF6) | Hueco < 3 s | <!-- Completar con PF-A10. --> | <!-- Completar --> |
+| Actualidad de los reportes (RNF-PF3) | ≤ 120 s | No verificado: no se corrió la exportación con los datos del periodo de estabilidad antes de la entrega | No verificado |
+| Gas sin Internet (RNF-PF6) | Hueco < 3 s | 4013 ms (en la P4, 10 809 ms) | FAIL, mejoró 2.7 veces |
 
-Las pruebas encontraron siete defectos, todos corregidos (§4.10). Queda abierto un resultado negativo: una caída de MQTT dejó el gas 18.5 s sin muestrear (§4.4).
+Las pruebas encontraron siete defectos, todos corregidos (§4.11). Quedan abiertos dos resultados negativos: sin Internet el gas queda hasta 4 s sin muestrear (objetivo < 3 s, §4.10), y una caída de MQTT con Internet lo dejó 18.5 s sin muestrear (§4.4).
 
 ---
 ## Contenido
@@ -47,6 +47,7 @@ Las pruebas encontraron siete defectos, todos corregidos (§4.10). Queda abierto
 6. [Observaciones de la revisión de la P4 (RF19)](#6-observaciones-de-la-revisión-de-la-p4-rf19)
 7. [Conclusiones](#7-conclusiones)
 8. [Recomendaciones](#8-recomendaciones)
+- [Anexo A. Diseño completo actualizado](#anexo-a-diseño-completo-actualizado-p4-42--proyecto-final)
 9. [Anexos](#9-anexos)
 
 ---
@@ -108,6 +109,8 @@ RNF1–RNF12 son los de la P4 ([Informe_P4 §1.5](Informe_P4.md#15-requerimiento
 ---
 ## 2. Análisis y diseño
 
+Los diagramas y especificaciones completos de la P4 (bloques, clases, secuencias, lógica de control, Shadow, DynamoDB, reglas SQL y skill), actualizados al proyecto final, están en el [Anexo A](#anexo-a-diseño-completo-actualizado-p4-42--proyecto-final). Esta sección describe solo lo nuevo.
+
 ### 2.1 Arquitectura del sistema
 
 ```text
@@ -152,7 +155,12 @@ Esquemáticos: [placa 1](docs/img/esquematico_vent.svg) y [placa 2](docs/img/esq
 
 La corriente no se midió: no se contó con un multímetro. Los valores son calculados con la Vf típica de cada color, y quedan entre 1 y 7 mA por LED, lejos de los 40 mA máximos de un GPIO del ESP32.
 
-<!-- Completar: fotos de la maqueta en docs/img/. -->
+
+**Maqueta.** Planta del monoambiente, las cinco luces amarillas encendidas por zona y la ventana que mueve el servo de la placa 1:
+
+| Planta | Luces encendidas | Luces de noche | Ventana del servo |
+|---|---|---|---|
+| ![Planta de la maqueta](docs/img/pf_maqueta_planta.jpg) | ![Luces de la maqueta encendidas](docs/img/pf_maqueta_luces.jpg) | ![Luces de la maqueta de noche](docs/img/pf_maqueta_luces_noche.jpg) | ![Ventana de la maqueta](docs/img/pf_ventana.jpg) |
 
 ### 2.3 Diagrama de estados de arranque y red
 
@@ -266,6 +274,8 @@ Si no encuentra la luz, responde con los nombres vigentes: "No reconocí esa luz
 
 ### 2.7 Diseño de reportes
 
+**Por qué una página propia y no QuickSight ni Grafana.** QuickSight cobra por usuario y por sesión desde el primer lector y necesita un dataset intermedio (S3 o Athena); Grafana necesita un servidor o una cuenta en la nube y credenciales de AWS guardadas en ese servicio. La página propia ([reports/dashboard.html](reports/dashboard.html)) no tiene costo de alojamiento, no guarda claves en el navegador, se abre con doble clic (`file://`) y reutiliza los mockups de la P4. Los datos le llegan por [tools/export_dynamo.py](tools/export_dynamo.py), que solo hace `Query` sobre `smartloft-data`. El costo de esta decisión: la actualidad depende de que la exportación esté corriendo (`--watch 60`), por eso RNF-PF3 admite hasta 120 s.
+
 Los mockups de la P4 ([docs/mockups/](docs/mockups/)) pasaron a un dashboard implementado. Cada indicador responde una pregunta y apoya una decisión:
 
 | Indicador | Pregunta | Decisión que apoya | Cómo se calcula con los ítems de `smartloft-data` |
@@ -324,7 +334,7 @@ La llamada más larga posible queda en 21 s (TCP 3 + TLS 8 + MQTT 10); el DNS va
 
 **Limitación.** Si la placa arranca sin Internet, todavía no tiene la IP guardada y cada intento espera la respuesta del DNS. La solución completa es mover la conexión a una tarea de FreeRTOS (§8).
 
-<!-- Completar con PF-A10: hueco máximo entre GAS_SAMPLE y blocked_ms, antes (log A09 de la P4: 10 809 ms) y después. -->
+**Resultado (PF-A10, §4.10).** Sin Internet, cada intento de TLS se cortó a los 3012 ms (antes, unos 7 s) y el hueco máximo entre muestras de gas bajó de 10 809 ms a 4013 ms: el segundo de muestreo más el corte de 3 s. Mejoró 2.7 veces, pero no llega al objetivo de < 3 s.
 
 ### 3.3 Buzzer de alarma
 
@@ -379,9 +389,9 @@ smartloft-data ──(Query de solo lectura)──> tools/export_dynamo.py ─�
 
 **Permisos.** La exportación corre con la política [aws/report-reader-policy.json](aws/report-reader-policy.json): solo `dynamodb:Query` sobre `smartloft-data`, y una denegación explícita de `PutItem`, `UpdateItem`, `DeleteItem`, `BatchWriteItem`, `UpdateThingShadow` y `DeleteThingShadow`. La página no tiene claves ni llega a AWS: solo lee el `data.js` local.
 
-<!-- Completar (Andrés, fase AWS): con qué credenciales se corrió la exportación y captura del AccessDenied de un PutItem con ese perfil. -->
+**Credenciales usadas.** La exportación se probó con el perfil de Andrés, que tiene permisos amplios. La política mínima [aws/report-reader-policy.json](aws/report-reader-policy.json) está escrita pero no se adjuntó a un usuario propio, así que el `AccessDenied` de un `PutItem` con ese perfil no se verificó. Lo que sí está probado es que el script solo llama a `Query`: la prueba unitaria usa una tabla falsa que falla ante cualquier otra operación (PF-B01).
 
-<!-- Completar con PF-A07/PF-A08: captura del dashboard con los datos del periodo de estabilidad y la actualidad medida. -->
+El [reports/data/data.js](reports/data/data.js) publicado viene del CSV de la P4 (A08, 230 ítems); en la demo se regenera con `python tools/export_dynamo.py --watch 60`. La actualidad del dashboard con los datos del proyecto final (PF-A08) no se midió.
 
 ### 3.7 Nube y skill
 
@@ -393,7 +403,7 @@ smartloft-data ──(Query de solo lectura)──> tools/export_dynamo.py ─�
 | Modelo de interacción | 25 intents. Nuevos: `LinkProduct`, `UnlinkProduct`, `ListDevices`, `RenameLight`, `SetLightName` y `ResetLightNames`. `ZoneType` sin "comedor" y con "escritorio"; tipo nuevo `ProductType` (iluminación, ventilación) | [alexa/interaction-model.es-US.json](alexa/interaction-model.es-US.json) |
 | Pruebas unitarias | 135 pruebas: datos (48), control (13), skill (63, con las cuatro combinaciones de F2 y doce casos de renombre) y exportación (11) | [lambda/tests](lambda/tests/) |
 
-<!-- Completar (Andrés, fase AWS): políticas mínimas aplicadas en cada rol y en IoT (O2), con captura de IAM, y confirmación de que lo desplegado coincide con aws/ y alexa/. -->
+**Políticas mínimas (O2): no aplicadas.** Están escritas en [aws/](aws/) (`lambda-*-policy.json`, `iot-policy.json`, `report-reader-policy.json`), pero los roles desplegados siguen con las políticas amplias de la P4: no hubo tiempo para volver a probar todo con permisos reducidos. Riesgo: una Lambda comprometida podría escribir en otras tablas o en otros Shadows. Lo desplegado coincide con el repositorio: la Lambda de la skill se subió desde el commit `14eeb9d` y el modelo de [alexa/](alexa/) es el que respondió en PF-A04 y PF-A05.
 
 ### 3.8 Credenciales y secretos
 
@@ -538,6 +548,8 @@ La placa 1 también se recuperó sola de un corte de 6 minutos: abrió el portal
 
 La skill da la placa por desconectada recién cuando pasan 2.5 heartbeats sin reportes (unos 150 s); en el corte corto todavía la veía en línea y respondió que esperaba la confirmación. En los dos casos la orden quedó en `desired` y la placa la aplicó al leer su Shadow (`GET_RX`), menos de 1 s después de reconectarse. En el corte largo la placa abrió el portal a los 2 minutos sin red (13:06:02), lo cerró por tiempo a los 3 minutos y volvió a la red guardada en 3 s, sin reiniciarse.
 
+**E1 con el servo** (firmware con apertura a 75°, gas real del encendedor sin llama, modo `auto`, [log](docs/evidencias_pf/PF-A09/PF-A09_E1_servo_vent_ESP32.log)): 5 ciclos. Alarma (picos de 17.6 a 64.6 %) → `ACTUATOR_DONE angle=75` en 400–401 ms, promedio 401 ms; fin de la alarma → `ACTUATOR_DONE angle=0` en 410–411 ms. El tiempo es casi todo `SETTLE_TIME_MS` (400 ms) del servo: la decisión se toma en la misma vuelta del bucle. Antes, por voz en `manual` y con el ángulo anterior de 90°, la ventana abrió y cerró en todas las órdenes; después de probarla montada, el grupo fijó la apertura en 75° (O7).
+
 ### 4.6 PF-A03 — LED de presencia (placa 2)
 
 Firmware `bf28d32`: el LED de la puerta (GPIO32) como LED de presencia. 13 pasadas frente al PIR, alejándose después de cada una hasta que el LED se apagara. Carpeta: [docs/evidencias_pf/PF-A03/](docs/evidencias_pf/PF-A03/) ([log](docs/evidencias_pf/PF-A03/PF-A03_lights_ESP32.log), [análisis](docs/evidencias_pf/PF-A03/PF-A03_analisis.txt), [video](docs/evidencias_pf/PF-A03/PF-A03_video.mp4)).
@@ -574,7 +586,7 @@ Firmware `bf28d32`, MQ-2 encendido 56 min antes de empezar. Cada ciclo: "ventila
 | Ciclos 4 a 10 (Lambda en uso continuo) | 7 | 476 ms | 543 ms | 498 ms | ≤ 5000 ms | PASS |
 | C1 → `BUZZER_ON` | 10 | — | 26 ms | — | ≤ 100 ms | PASS |
 
-Los tres primeros ciclos tardaron entre 1.8 y 4.2 s y los siete siguientes, con menos de 40 s entre uno y otro, se mantuvieron en unos 0.5 s. El ciclo 1 llegó después de más de 20 minutos sin invocaciones, así que lo más probable es que haya sido un arranque en frío de la Lambda de control; la separación exacta entre frías y calientes se confirma con el `Init Duration` de CloudWatch. Aun el caso más lento quedó 0.75 s por debajo del criterio. Sin reinicios ni caídas de WiFi o MQTT durante los 8.9 min del log. Con este resultado, C1 pasa de dos mediciones en la P4 a diez (O4).
+Los tres primeros ciclos tardaron entre 1.8 y 4.2 s y los siete siguientes, con menos de 40 s entre uno y otro, se mantuvieron en unos 0.5 s. CloudWatch lo confirma: los ciclos 1 y 2 fueron arranques en frío de la Lambda de control (`INIT_START`, y 3353 y 3431 ms de ejecución), aunque entre ellos pasó poco más de un minuto, porque AWS creó un contenedor nuevo; desde el ciclo 3 la Lambda ya estaba caliente y tardó entre 115 y 335 ms ([ciclo 1](docs/evidencias_pf/PF-A06/PF-A06_cloudwatch_ciclo1_frio.png), [ciclo 2](docs/evidencias_pf/PF-A06/PF-A06_cloudwatch_ciclo2_frio.png), [ciclo 3](docs/evidencias_pf/PF-A06/PF-A06_cloudwatch_ciclo3_caliente.png)). El resto de C1 es la regla de IoT, la entrega del delta y la red. Aun el caso más lento quedó 0.75 s por debajo del criterio. Sin reinicios ni caídas de WiFi o MQTT durante los 8.9 min del log. Con este resultado, C1 pasa de dos mediciones en la P4 a diez (O4).
 
 ### 4.8 PF-B01 — Pruebas unitarias de las Lambdas
 
@@ -604,7 +616,21 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 
 15 de 15 respuestas correctas: cada orden llega solo al producto vinculado, y para el que falta la skill explica cuál es y cómo vincularlo. Vincular la casa no vincula productos por sí solo, y "desvincula mi casa" quita la casa y sus productos. Al terminar quedaron vinculados los dos productos. El segundo usuario con otra cuenta de Alexa (O5) no se probó: el grupo no tiene una segunda cuenta; el aislamiento entre usuarios queda cubierto por las pruebas unitarias, donde cada `userId` solo ve sus propios vínculos.
 
-### 4.10 Correcciones hechas durante las pruebas
+### 4.10 PF-A10 — Muestreo del gas sin Internet (placa 1)
+
+Firmware `6da2411` (sin cambios en la placa desde `bf28d32`), placa 1 en un hotspot Android que sigue encendido con los datos móviles apagados. Datos apagados de 13:41:38 a 13:44:28 (2.9 min); la placa siguió conectada al WiFi todo el tiempo. Carpeta: [docs/evidencias_pf/PF-A10/](docs/evidencias_pf/PF-A10/) ([log](docs/evidencias_pf/PF-A10/PF-A10_vent_ESP32.log), [análisis](docs/evidencias_pf/PF-A10/PF-A10_analisis.txt)).
+
+| Medición | P4 (antes, log A09) | Proyecto final (después) | Criterio | Veredicto |
+|---|---|---|---|---|
+| Bloqueo por intento de TLS sin Internet | ~7 s | 3011–3012 ms (n = 5) | — | Mejora |
+| Intentos con el DNS ya fallando | — | 19 ms (n = 2) | — | — |
+| Hueco máximo entre `GAS_SAMPLE` | 10 809 ms | 4013 ms | < 3000 ms | FAIL |
+| Muestras de gas durante el corte | — | 164 | — | — |
+| Reconexión al volver los datos | — | `MQTT_CONNECTED` en 1942 ms de bloqueo | Sola | PASS |
+
+**Resultado negativo.** El límite de 3 s del TCP y TLS (D-08) funciona y cada intento se corta a los 3012 ms, pero como el gas se muestrea cada 1 s, el hueco entre muestras llega a 4013 ms. La espera entre intentos crece hasta 30 s, así que en estos 2.9 min hubo solo 7 intentos y 5 huecos de unos 4 s; el resto del tiempo el muestreo fue normal. Para bajar de 3 s, la conexión tiene que salir del bucle principal (§8). Antes de empezar, con el hotspot recién configurado y sin hora de NTP, el TLS falló a los 8.2 s por intento: sin hora válida el certificado no se puede validar y el límite de 3 s no aplica a ese caso. Por eso el análisis del log completo da un hueco de 14 243 ms: es el arranque (guardar la red en el portal más ese primer TLS), no el corte de datos.
+
+### 4.11 Correcciones hechas durante las pruebas
 
 | ID | Síntoma | Causa | Corrección | Commit |
 |---|---|---|---|---|
@@ -616,7 +642,13 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 | D-PF6 | Las frases escritas sin tilde ("que luces estan encendidas") no se entendían | El modelo solo tenía muestras con tilde | 31 muestras y 4 sinónimos sin tilde | `65c82a5` |
 | D-PF7 | Después de renombrar la sala a "carlos", "enciende sala" seguía encendiendo esa luz | Si el nombre dicho no era un nombre vigente, la skill probaba con el nombre por defecto de cada luz, aunque esa luz ya tuviera otro nombre | El nombre por defecto y sus sinónimos solo valen para una luz que conserva su nombre por defecto (§2.6); dos pruebas unitarias nuevas | `14eeb9d` |
 
-<!-- Completar: PF-A07 con las dos placas y el dashboard, PF-A08, PF-A10, PF-B02, PF-B03, y E1 ×10 con el servo. PF-A10 necesita un hotspot que siga encendido sin datos: el iPhone apaga el hotspot al apagar los datos móviles. -->
+### 4.12 PF-B02 y PF-B03 — Secretos y costo
+
+**PF-B02** ([salida](docs/evidencias_pf/PF-B02/PF-B02_check_secrets.txt)): `check_secrets.py` encontró **0 secretos en los archivos versionados** y los 9 archivos de secretos ignorados por Git. En el historial siguen los 3 hallazgos del endpoint de la P4, que no se reescribió (O3, §6).
+
+**PF-B03** (estimado con los precios de lista de B04 y 0.125 USD por millón de lecturas on-demand): cada ítem de `smartloft-data` ocupa ≈ 0.4 KB (230 ítems en 93 KB en `data.js`). Una exportación de los últimos 7 días de las dos placas lee ≈ 2 × 7 × 1 500 = 21 000 ítems ≈ 8.4 MB ≈ 1 050 RRU con lectura eventual. Con `--watch 60`, una hora de dashboard son ≈ 63 000 RRU ≈ 0.008 USD; una hora por día durante un mes, ≈ 1.9 millones de RRU ≈ 0.24 USD. La página es un archivo local y no cuesta nada. RNF-PF4 pedía no salir de la capa gratuita: como la tabla es on-demand, que no tiene capa gratuita, el costo no es 0 aunque sea marginal. Bajaría exportando solo el día actual (`--from`) o con capacidad provisionada.
+
+No se ejecutaron: PF-A08 (actualidad del dashboard) y la captura del dashboard con los datos del proyecto final; se reportan como "No verificado" en §5.
 
 ---
 ## 5. Resultados
@@ -625,12 +657,12 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 
 | ID | Declarado | Medido | Prueba | Veredicto |
 |---|---|---|---|---|
-| RNF-PF1 | ≥ 30 min con 0 reinicios, integridad ≥ 99 % por `seq`, almacenamiento ≤ 5 s | Placa 2 sola: 30.8 min, 0 reinicios, 102 `seq` publicados y 0 fallidos. Las dos placas a la vez: 30.7 y 30.9 min, 0 reinicios, 46/0 y 36/0 `seq`; la placa 1 tuvo 2 caídas de MQTT y se reconectó sola | PF-A07 | PASS en las placas <!-- Completar con PF-A07 --dynamo: integridad y latencia de almacenamiento medidas en DynamoDB. --> |
+| RNF-PF1 | ≥ 30 min con 0 reinicios, integridad ≥ 99 % por `seq`, almacenamiento ≤ 5 s | Placa 2 sola: 30.8 min, 0 reinicios, 102 `seq` publicados y 0 fallidos. Las dos placas a la vez: 30.7 y 30.9 min, 0 reinicios, 46/0 y 36/0 `seq`; la placa 1 tuvo 2 caídas de MQTT y se reconectó sola | PF-A07 | PASS en las placas; integridad y latencia en DynamoDB no verificadas (no se corrió `--dynamo`) |
 | RNF-PF2 | Portal ≤ 120 s; contraseña incorrecta: el portal sigue abierto; E1 con el portal abierto | 10 configuraciones de 46.3 a 116.7 s (promedio 67.2 s); la contraseña incorrecta dejó el portal abierto; con el portal abierto, 11 de 11 alarmas de gas simulado (`vent_local_test`) movieron la ventana, en 430 ms como máximo | PF-A01, PF-A02 | PASS |
-| RNF-PF3 | ≤ 120 s de `storedTs` al dashboard | <!-- Completar con PF-A08. --> | PF-A08 | <!-- Completar --> |
-| RNF-PF4 | La exportación y el dashboard no salen de la capa gratuita | <!-- Completar con PF-B03. --> | PF-B03 | <!-- Completar --> |
+| RNF-PF3 | ≤ 120 s de `storedTs` al dashboard | No verificado: no se corrió la exportación con los datos del periodo de estabilidad antes de la entrega | PF-A08 | No verificado |
+| RNF-PF4 | La exportación y el dashboard no salen de la capa gratuita | Estimado (PF-B03, §4.12): una exportación de 7 días lee ≈ 21 000 ítems ≈ 1 050 RRU; con `--watch 60`, ≈ 63 000 RRU por hora de dashboard ≈ 0.008 USD. DynamoDB on-demand no tiene capa gratuita, así que no es 0: ≈ 0.24 USD/mes con una hora diaria de dashboard, más los ≈ 0.10 USD/mes de B04. La página no tiene costo | PF-B03 | FAIL como está declarado (costo marginal, sin factura medida) |
 | RNF-PF5 | Alarma → buzzer y PIR → LED de presencia ≤ 100 ms; el buzzer nunca suena en `manual` | Buzzer: 0 a 22 ms al encender (n = 21) y 11 a 22 ms al apagar (n = 20); con gas real, 11 a 12 ms; 0 `BUZZER_ON` en `manual` en 10 ciclos. LED de presencia: 1 ms como máximo (n = 27 en PF-A03 y 37 en PF-A07) | PF-A02, PF-A03, PF-A07 | PASS |
-| RNF-PF6 | Hueco máximo entre `GAS_SAMPLE` < 3 s mientras fallan los intentos de MQTT | <!-- Completar con PF-A10. --> En PF-A07, con Internet, una caída de MQTT dejó el gas 18.5 s sin muestrear (§4.4) | PF-A10, PF-A07 | <!-- Completar --> |
+| RNF-PF6 | Hueco máximo entre `GAS_SAMPLE` < 3 s mientras fallan los intentos de MQTT | 4013 ms sin Internet (en la P4, 10 809 ms); cada intento de TLS se corta a los 3012 ms. En PF-A07, con Internet, una caída de MQTT dejó el gas 18.5 s sin muestrear (§4.4) | PF-A10, PF-A07 | FAIL (mejoró 2.7 veces) |
 
 **Regresión de la P4** (mismos criterios que en la P4):
 
@@ -641,7 +673,7 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 | Reconexión | Vuelve sola y sin perder reportes | 3 cortes de 33 a 38 s: MQTT a los 2.1–2.5 s de volver el WiFi, 0 `seq` perdidos | PF-A09 | PASS |
 | Orden pendiente | Se aplica al reconectarse | Cortes de 27 s y de 5 min: aplicada a los 795 y 786 ms de `MQTT_CONNECTED` | PF-A09 | PASS |
 | Separación entre reportes (RNF4) | ≥ 1 s | 954 ms en la primera medición; 999 ms después de corregir D-PF4 | PF-A07 | PASS después de la corrección |
-| E1 con el servo | La ventana se abre y se cierra sola | <!-- Completar con E1 ×10 con el servo. --> | PF-A09 | <!-- Completar --> |
+| E1 con el servo | La ventana se abre y se cierra sola | n = 5 con gas real y la ventana a 75°: alarma → ventana abierta en 400–401 ms (promedio 401 ms); fin de la alarma → ventana cerrada en 410–411 ms. Todas las alarmas movieron la ventana | PF-A09 | PASS (5 de 10 ciclos) |
 
 ### 5.2 Requerimientos funcionales
 
@@ -652,13 +684,13 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 | RF16 (F3): portal WiFi | Ver RNF-PF2; las credenciales sobrevivieron al reinicio y la placa volvió sola a la red guardada después de D-PF1 a D-PF3 | PF-A01 | PASS |
 | F4: buzzer de alarma | 64 de 64 casos automáticos y gas real en `auto` y en `manual` | PF-A02 | PASS |
 | F6: LED de presencia | 14 detecciones, LED fijo durante toda la presencia, sin parpadeos | PF-A03 | PASS |
-| RF17: reportes con datos reales | Dashboard con filtros por *Thing* y fechas y nueve indicadores (§2.7) <!-- Completar con la captura del dashboard (PF-A07/PF-A08). --> | §3.6 | <!-- Completar --> |
-| RF18: flujo DynamoDB → reportes | Exportación solo con `Query` (11 de 11 pruebas unitarias; cualquier otra operación falla); recarga cada 60 s <!-- Completar con PF-A08 y el AccessDenied de §3.6. --> | PF-B01, PF-A08 | <!-- Completar --> |
-| RF19: observaciones de la P4 | Atendidas O1, O3, O4, O6 y O8; parcialmente O5 y O9 <!-- Completar con O2 y O7. --> | §6 | — |
+| RF17: reportes con datos reales | Dashboard con filtros por *Thing* y fechas y nueve indicadores (§2.7), probado con los datos reales de la P4; no se capturó con los datos del proyecto final | §3.6 | PASS parcial |
+| RF18: flujo DynamoDB → reportes | Exportación solo con `Query` (11 de 11 pruebas unitarias; cualquier otra operación falla); recarga cada 60 s ; actualidad y `AccessDenied` no verificados (§3.6) | PF-B01 | PASS parcial |
+| RF19: observaciones de la P4 | Atendidas O1, O3, O4, O6 y O8; parcialmente O5 y O9; atendida O7; no atendida O2 | §6 | — |
 
 ### 5.3 Análisis crítico
 
-- **Las pruebas encontraron siete defectos que no aparecían en las pruebas unitarias ni en la compilación** (§4.10): un reinicio al guardar la red, una reconexión que no ocurría con el hotspot del iPhone, la respuesta del Shadow perdida por el tamaño del búfer y una luz renombrada que seguía respondiendo a su nombre anterior, entre otros. Todos quedaron corregidos y con su commit; cinco de ellos (D-PF1 a D-PF5) aparecieron recién en las placas con la red real.
+- **Las pruebas encontraron siete defectos que no aparecían en las pruebas unitarias ni en la compilación** (§4.11): un reinicio al guardar la red, una reconexión que no ocurría con el hotspot del iPhone, la respuesta del Shadow perdida por el tamaño del búfer y una luz renombrada que seguía respondiendo a su nombre anterior, entre otros. Todos quedaron corregidos y con su commit; cinco de ellos (D-PF1 a D-PF5) aparecieron recién en las placas con la red real.
 - **C1 cumple con margen, pero depende del estado de la Lambda.** Los tres primeros ciclos tardaron entre 1.8 y 4.2 s y los siguientes, unos 0.5 s. El peor caso quedó a 0.75 s del límite: una cadena más larga en la Nube (otra consulta, otra Lambda) lo podría pasar.
 - **El muestreo del gas sigue dependiendo de la conexión MQTT.** D-08 mejoró el caso sin Internet, pero una caída de MQTT con Internet dejó el gas 18.5 s sin muestrear (§4.4). Mientras la conexión siga en el bucle principal, E1 puede quedar ciego unos segundos.
 - **La skill distingue un corte corto de uno largo.** Con menos de 150 s sin reportes no avisa que la casa está desconectada, aunque la orden se aplica igual al reconectarse (PF-A09). Es el diseño de la P3, pero el usuario puede no entender por qué no recibe confirmación.
@@ -669,13 +701,13 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 
 | # | Observación | Acción | Evidencia |
 |---|---|---|---|
-| O1 | Sin Internet, la conexión MQTT bloqueaba el bucle unos 7 s y el gas quedó hasta 10.8 s sin muestrear (D-08) | DNS en una llamada aparte con la IP guardada, límite de TCP de 3 s, espera creciente entre intentos y tiempo de cada etapa en el log (§3.2) | Commit `008d7f8`; PF-A10 antes y después |
-| O2 | Políticas mínimas escritas pero no aplicadas | <!-- Completar (Andrés) --> | <!-- Completar (Andrés) --> |
+| O1 | Sin Internet, la conexión MQTT bloqueaba el bucle unos 7 s y el gas quedó hasta 10.8 s sin muestrear (D-08) | DNS en una llamada aparte con la IP guardada, límite de TCP de 3 s, espera creciente entre intentos y tiempo de cada etapa en el log (§3.2) | Commit `008d7f8`; PF-A10: hueco de 10 809 → 4013 ms, sin llegar al objetivo de 3 s (§4.10) |
+| O2 | Políticas mínimas escritas pero no aplicadas | No atendida: las políticas siguen escritas en `aws/` y sin aplicar, por falta de tiempo para volver a probar todo con permisos reducidos (§3.7) | [aws/](aws/) |
 | O3 | `check_secrets` se corrió antes de subir tres logs que contenían el endpoint | Se reemplazó el endpoint en los tres logs (61 líneas) y se volvió a correr `check_secrets` después del último commit. El endpoint sigue en dos commits de la P4 (`467c6a3`, `93cea4f`) y en las líneas borradas del commit que lo reemplazó (`20e4c15`): no se reescribió el historial porque eso cambia los hashes y borra la evidencia de autoría. Según la revisión, el endpoint no es una credencial: sin el certificado y la clave de una placa no da acceso | Commit `20e4c15`; salida de `check_secrets` en PF-B02 (0 hallazgos en los archivos, 3 en el historial, con esta causa) |
 | O4 | C1 medido solo dos veces | Diez ciclos con gas real en `manual`: C1 entre 476 y 4249 ms, todos ≤ 5000 ms; los siete ciclos seguidos, unos 0.5 s (§4.7) | PF-A06 |
 | O5 | Segundo usuario probado sin otra cuenta de Alexa | No se atendió del todo: el grupo no consiguió una segunda cuenta de Alexa. Las cuatro combinaciones de productos se probaron en el simulador (15/15), y el aislamiento entre usuarios con un segundo `userId` en las pruebas unitarias | PF-A05 (§4.9), PF-B01 |
 | O6 | Los comentarios del código citaban una "technical guide" que no está en el repositorio | Se quitaron las citas en 12 archivos de `include/`, `lib/`, `src/`, `lambda/` y `tools/` | Commit `9ec1d9f` |
-| O7 | Ángulo del servo no medido | <!-- Completar (Andrés) --> | <!-- Completar --> |
+| O7 | Ángulo del servo no medido | Se ajustó sobre la ventana montada en la maqueta y se fijó la apertura en 75° y el cierre en 0° (`OPEN_ANGLE_DEG`, `CLOSED_ANGLE_DEG`); E1 la abrió y la cerró en todos los ciclos | PF-A09 (§4.5), [foto de la ventana](docs/img/pf_ventana.jpg) |
 | O8 | Una placa que dejaba de reportar solo se notaba al preguntar | Indicador "última conexión por placa" en el dashboard: «sin conexión» si no reportó en los 150 s previos a la exportación (§2.7) | Commit `86410ec`; captura del dashboard en PF-A07 |
 | O9 | Trabajo concentrado en las últimas horas | Un commit por tarea, del integrante que la hizo, desde el inicio del proyecto final. No se atendió del todo: el proyecto se hizo con un día de plazo efectivo | Historial de commits |
 
@@ -685,9 +717,9 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 - **Los dos pedidos del docente funcionan de punta a punta.** Renombrar una luz pasa por la skill, el Shadow, la NVS de la placa y vuelve en `reported.light_names`; un renombre sobrevive a un reinicio (PF-A04). Los productos se vinculan por separado, y cada orden llega solo al producto vinculado: 15 de 15 respuestas correctas (PF-A05).
 - **La placa ya no necesita reprogramarse para cambiar de red.** El portal configuró la red en 67.2 s de promedio y nunca pasó de 120 s (PF-A01), y con el portal abierto la ventilación siguió reaccionando a las alarmas (gas simulado) en 430 ms como máximo.
 - **La lógica en el Edge es rápida y no depende de la Nube.** Buzzer en 22 ms y LED de presencia en 1 ms como máximo (PF-A02, PF-A03); la orden pendiente se aplicó en menos de 1 s al volver la red, aun después de 5 minutos sin Internet (PF-A09).
-- **C1 cumple, pero con poco margen en frío.** Diez mediciones entre 476 y 4249 ms (PF-A06): en uso continuo, unos 0.5 s; después de un rato sin uso, hasta 4.2 s.
-- **Probar en las placas fue lo que más encontró.** De siete defectos, cinco aparecieron recién con las placas y la red real (§4.10); las pruebas unitarias (135/135) cubren la lógica de la Nube, no el WiFi ni el MQTT.
-- **El punto débil sigue siendo la conexión MQTT en el bucle principal**: una caída dejó el gas 18.5 s sin muestrear (§4.4). <!-- Completar con el resultado de PF-A10. -->
+- **C1 cumple, pero con poco margen en frío.** Diez mediciones entre 476 y 4249 ms (PF-A06): en uso continuo, unos 0.5 s; con la Lambda en frío (confirmado en CloudWatch), hasta 4.2 s.
+- **Probar en las placas fue lo que más encontró.** De siete defectos, cinco aparecieron recién con las placas y la red real (§4.11); las pruebas unitarias (135/135) cubren la lógica de la Nube, no el WiFi ni el MQTT.
+- **El punto débil sigue siendo la conexión MQTT en el bucle principal**: una caída dejó el gas 18.5 s sin muestrear (§4.4), y sin Internet el hueco bajó de 10.8 s a 4.0 s, sin llegar a los 3 s (§4.10).
 
 ## 8. Recomendaciones
 
@@ -695,10 +727,753 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 - Probar la red enviada desde el portal sin bloquear el bucle: hoy se detiene entre 5.6 y 12 s al guardar (§4.1).
 - Registrar en el log cuando PubSubClient descarta un mensaje por tamaño, o validar el tamaño del Shadow en la nube: D-PF5 pasó sin ningún error visible.
 - Calentar el MQ-2 al menos 15 minutos antes de una demostración con gas real: con menos tiempo, el mismo gas dio la mitad de la lectura (§4.2).
-- Mantener caliente la Lambda de control, o medir su arranque en frío con el `Init Duration` de CloudWatch: el primer C1 tardó 4.2 s, a 0.75 s del límite (§4.7).
+- Reducir el arranque en frío de la Lambda de control (los clientes de AWS ya se crean una vez por contenedor; faltaría concurrencia aprovisionada o una invocación periódica que la mantenga caliente): los dos C1 en frío tardaron 3.9 y 4.2 s, a 0.75 s del límite (§4.7).
 - Avisar al usuario cuando la placa no confirma una orden aunque todavía no se la considere desconectada: con un corte de 27 s, Alexa solo dijo que no recibía la confirmación (§4.5).
 - Conseguir una segunda cuenta de Alexa para probar el aislamiento entre usuarios con la voz y no solo con las pruebas unitarias (O5).
 - Usar en las pruebas sin Internet un hotspot que siga encendido sin datos móviles: el del iPhone se apaga al cortar los datos.
+
+## Anexo A. Diseño completo actualizado (P4 §4.2 → proyecto final)
+
+Diagramas y especificaciones de la Práctica 4 actualizados al proyecto final: zona `desk` (escritorio) en lugar de `dining` (comedor), `light_names` (F1), `buzzer` (F4), LED de presencia (F6), vinculación por producto (F2, §2.6) y la secuencia nueva de renombre (A.4.7). El circuito está en §2.2, el arranque y la red en §2.3 y los reportes en §2.7.
+
+### A.1 Diagrama de bloques del objeto inteligente
+
+```mermaid
+flowchart LR
+    subgraph P1["Placa 1 — ventilación (ESP32 DOIT, 30 pines)"]
+        MQ["MQ-2<br/>AO 0–5 V"] -->|"divisor 10k/15k<br/>+ 100 nF"| ADC["GPIO34<br/>ADC1, 11 dB"]
+        ADC --> GS["GasSensor"]
+        GS --> VC["VentilationController<br/>E1 · E2 · E3"]
+        VC --> WA["WindowActuator"]
+        WA -->|"PWM 50 Hz"| SV["Servo SG90<br/>GPIO13"]
+        VC <--> NVS[("NVS<br/>modo y umbrales")]
+        VC --> BZ["AlarmBuzzer"] --> BU["Buzzer<br/>D25"]
+        BZ --> GL["GasIndicatorLed"] --> LG["LED de gas<br/>D32"]
+        ST1["StatusLed"] --> LS1["LED de conexión<br/>D26"]
+    end
+    subgraph P2["Placa 2 — luces y entrada (ESP32-DevKitC, 38 pines)"]
+        PIR["PIR AM312<br/>GPIO26"] --> PS["PresenceSensor"]
+        ZL["ZoneLight ×5"] --> LED["5 LEDs<br/>GPIO 22/21/23/19/18"]
+        PS --> PL["PresenceIndicatorLed"] --> LP["LED de presencia<br/>GPIO32 (puerta)"]
+        ST["StatusLed"] -.-> LS["LED de conexión opcional<br/>GPIO33, sin cablear"]
+    end
+    FUENTE["Fuente 5 V / 2 A"] --> MQ
+    FUENTE --> SV
+    P1 <-->|"MQTT/TLS 8883<br/>Shadow -vent"| AWS["AWS IoT Core"]
+    P2 <-->|"MQTT/TLS 8883<br/>Shadow -lights"| AWS
+```
+
+Las placas **no se comunican entre sí ni comparten GND**: todo pasa por sus Shadows. Las dos ESP32 se alimentan por USB. El servo y el MQ-2 se alimentan de una fuente externa de 5 V / 2 A, con GND común con la placa 1; ningún pin de la ESP32 (VIN, 3V3 ni GPIO) va a la línea de 5 V. Se eligió la fuente externa en lugar de VIN porque en la P4 se suma el calefactor del MQ-2 (unos 150 mA permanentes) y así el sensor se calibra con la misma alimentación que usa al final.
+
+**Indicadores** (detalle en §2.4). En la placa 1, el LED de D32 parpadea con el buzzer (2 s / 2 s) durante una alarma en `auto` y queda apagado en los demás casos; el LED blanco de D26 muestra la conexión. En la placa 2, el LED de la puerta (GPIO32) se enciende mientras el PIR detecta a alguien; el LED de conexión de esa placa quedó en GPIO33, opcional y sin cablear.
+
+### A.2 Diagrama de arquitectura del sistema
+
+```mermaid
+flowchart TB
+    U(["Usuario"])
+    AX["Skill de Alexa<br/>monoambiente inteligente<br/>(simulador)"]
+    LSK["smartloft_skill_lambda"]
+    DBU[("DynamoDB<br/>smartloft-user-thing")]
+    subgraph IOT["AWS IoT Core (us-east-2)"]
+        SHV[("Shadow<br/>smartloft-739264-vent")]
+        SHL[("Shadow<br/>smartloft-739264-lights")]
+        RD{{"smartloft_data_rule"}}
+        RC{{"smartloft_control_rule"}}
+    end
+    LD["smartloft_data_lambda"]
+    LC["smartloft_control_lambda"]
+    DBD[("DynamoDB<br/>smartloft-data<br/>+ event-index")]
+    P1["Placa 1 ventilación<br/>MQ-2 + servo + LED de gas<br/>Lógica Edge E1–E3"]
+    P2["Placa 2 luces y entrada<br/>5 LEDs + PIR"]
+
+    U -->|"texto en el simulador"| AX
+    AX -->|"intent + slots + userId"| LSK
+    LSK -->|"Query / PutItem / DeleteItem"| DBU
+    LSK -->|"Get / UpdateThingShadow<br/>desired + cmd_origin = voice"| SHV
+    LSK -->|"Get / UpdateThingShadow"| SHL
+    P1 <-->|"MQTT/TLS 8883: reported / delta"| SHV
+    P2 <-->|"MQTT/TLS 8883: reported / delta"| SHL
+    SHV -->|"update/accepted"| RD
+    SHL -->|"update/accepted"| RD
+    RD --> LD
+    LD -->|"PutItem"| DBD
+    SHV -->|"update/accepted<br/>solo event = gas_alarm_on"| RC
+    RC --> LC
+    LC -->|"Query event-index"| DBD
+    LC -->|"UpdateThingShadow<br/>desired.mode = auto, cmd_origin = cloud"| SHV
+```
+
+Tres flujos, como en el ejemplo del docente:
+
+| Flujo | Recorrido |
+|---|---|
+| **Voz** | Usuario → skill → `smartloft_skill_lambda` resuelve los *Things* del `userId` en `smartloft-user-thing` → lee `reported` o escribe `desired` en el Shadow → `delta` a la placa → la placa aplica y reporta → la Lambda ve la confirmación y responde |
+| **Almacenamiento** | Cada reporte aceptado por el Shadow → `smartloft_data_rule` → `smartloft_data_lambda` valida, enriquece y guarda en `smartloft-data` |
+| **Control en la Nube (C1)** | El reporte del inicio de una alarma → `smartloft_control_rule` → `smartloft_control_lambda` cuenta las alarmas de 24 h en `event-index` → si son ≥ 3 y el modo es `manual`, escribe `desired.mode = auto` → la placa lo aplica y E1 abre la ventana si el gas sigue alto |
+
+**Alexa y la Nube nunca hablan con las placas:** todo pasa por los Shadows. Las placas no se comunican entre sí.
+
+**Por qué esta arquitectura:**
+- **Lo urgente en el Edge, lo que necesita historia en la Nube.** Gas → ventana se decide en la placa en ≈ 0.4 s y funciona sin Internet (A05). Contar alarmas del día necesita el histórico de DynamoDB, que la placa no tiene.
+- **Dos reglas y dos Lambdas, no una.** La de datos se dispara con cada reporte (~1 por minuto por placa) y solo necesita `dynamodb:PutItem`; la de control se dispara pocas veces al día y necesita `dynamodb:Query` e `iot:UpdateThingShadow`. Juntas, la función que guarda cada heartbeat tendría permiso para mover la ventana y la lógica de C1 correría con cada mensaje (más costo y más riesgo).
+- **Un *Thing* por placa.** Cada placa tiene su certificado y su Shadow; un usuario tiene dos *Things*, uno por `place`.
+
+### A.3 Diagramas de clases
+
+#### A.3.1 Firmware de los objetos inteligentes (ESP32)
+
+```mermaid
+classDiagram
+    direction LR
+    class SmartObjectApp {
+      +begin()
+      +update(nowMs)
+      -applyDesired(desired, source)
+    }
+    class DeviceComponent {
+      <<abstract>>
+      +begin()*
+      +update(nowMs)*
+      +fillReported(reported)*
+      +applyDesired(desired, source)
+      +consumeReportRequest(request) bool
+      +fillConsumedDesired(desired)
+      #requestReport(event, priority, origin)
+      #requestConfirmation()
+      #markDesiredConsumed(key)
+      #commandOrigin(desired, source)$
+    }
+    class ReportQueue {
+      +add(request)
+      +popHighest(request) bool
+    }
+    class ShadowReporter {
+      +update(nowMs)
+      +requestReport()
+      -publish(nowMs) bool
+    }
+    class ShadowTransport {
+      <<abstract>>
+      +publishReported(payload)*
+      #handleDelta()
+      #handleGetAccepted()
+    }
+    class ShadowClient
+    class SerialShadowClient
+    class WifiConnection
+    class TimeSync
+    class HealthMonitor
+    class StatusLed
+    class GasSensor {
+      +gasPct() float
+      +isWarmingUp() bool
+    }
+    class WindowActuator {
+      +moveTo(open, origin) bool
+    }
+    class VentilationController {
+      -updateAlarm()
+      -enforceEdgeRule()
+      -applyMode()
+      -applyThresholds()
+      -applyWindow()
+    }
+    class SettingsStore {
+      +load(settings) bool
+      +save(settings)
+    }
+    class GasIndicatorLed
+    class ZoneLight
+    class PresenceSensor
+    class AlarmBuzzer
+    class PresenceIndicatorLed
+    class LightNameStore {
+      +load(names) bool
+      +save(names)
+    }
+
+    SmartObjectApp *-- WifiConnection
+    SmartObjectApp *-- TimeSync
+    SmartObjectApp *-- HealthMonitor
+    SmartObjectApp *-- StatusLed
+    SmartObjectApp *-- ShadowReporter
+    SmartObjectApp *-- ShadowTransport
+    SmartObjectApp o-- DeviceComponent : componentes de la placa
+    ShadowTransport <|-- ShadowClient
+    ShadowTransport <|-- SerialShadowClient
+    ShadowReporter --> ShadowTransport
+    ShadowReporter *-- ReportQueue
+    DeviceComponent *-- ReportQueue
+    DeviceComponent <|-- GasSensor
+    DeviceComponent <|-- WindowActuator
+    DeviceComponent <|-- VentilationController
+    DeviceComponent <|-- ZoneLight
+    DeviceComponent <|-- PresenceSensor
+    DeviceComponent <|-- GasIndicatorLed
+    DeviceComponent <|-- AlarmBuzzer
+    DeviceComponent <|-- PresenceIndicatorLed
+    AlarmBuzzer --> VentilationController
+    PresenceIndicatorLed --> PresenceSensor
+    ZoneLight --> LightNameStore : nombres en NVS
+    GasIndicatorLed --> AlarmBuzzer
+    VentilationController --> GasSensor
+    VentilationController --> WindowActuator
+    VentilationController --> SettingsStore
+```
+
+- **[lib/SmartObjectCore/](lib/SmartObjectCore/)** contiene el código común a las dos placas, sin duplicar: conexión, Shadow, reporte, log y salud. `SmartObjectApp` escribe una sola vez la secuencia de `setup()` y `loop()`; cada `main.cpp` solo declara sus componentes y sus credenciales. La librería no lee archivos de secretos: las credenciales se le pasan desde `main.cpp`.
+- **[src/vent/](src/vent/)** y **[src/lights/](src/lights/)** tienen los componentes de cada placa. Agregar un sensor o actuador es escribir una clase `DeviceComponent` y sumarla al arreglo `components[]` de su `main.cpp`.
+- `VentilationController` es el único que decide quién mueve la ventana (voz en `manual`, E1 en `auto`); `WindowActuator` solo obedece y confirma.
+- En los entornos `*_local_test`, `SerialShadowClient` reemplaza a AWS: el mismo código se prueba por el puerto serie (B02).
+
+#### A.3.2 Funciones Lambda
+
+Cada Lambda separa la lógica (clases y funciones puras) de los clientes de AWS, que se crean una vez por contenedor y se inyectan; así las pruebas unitarias (B01) reemplazan DynamoDB, AWS IoT y el reloj por dobles.
+
+```mermaid
+classDiagram
+    direction LR
+    class ReportValidator {
+      +validate(payload)
+      -_check_common()
+      -_check_vent()
+      -_check_lights()
+    }
+    class ItemBuilder {
+      +build(thing_parts, timestamp, reported, stored_ms) item
+    }
+    class DataRecorder {
+      +record(payload)
+    }
+    DataRecorder --> ReportValidator
+    DataRecorder --> ItemBuilder
+
+    class AlarmCounter {
+      +stored_alarms(thing, from_ms, to_ms)
+    }
+    class ShadowWriter {
+      +force_auto(thing)
+    }
+    class GasControl {
+      +handle(payload)
+      -_decide(fields, action, reason)
+    }
+    GasControl --> AlarmCounter
+    GasControl --> ShadowWriter
+
+    class LinkRepository {
+      +find_things(user_id)
+      +save(user_id, code)
+      +delete(user_id)
+    }
+    class ThingGateway {
+      +exists(name)
+      +get_state(name) ShadowState
+      +set_desired(name, attributes)
+      +wait_for(name, expected)
+    }
+    class ShadowState {
+      +reported
+      +desired
+      +online
+      +wanted(key)
+      +offline_note()
+    }
+    class LinkedHandler {
+      <<abstract>>
+      +handle(handler_input)
+      +handle_thing(handler_input, name, record)*
+    }
+    LinkedHandler --> LinkRepository
+    LinkedHandler --> ThingGateway
+    ThingGateway --> ShadowState
+    LinkedHandler <|-- LightCommandHandler
+    LinkedHandler <|-- WindowCommandHandler
+    LinkedHandler <|-- GetGasLevelHandler
+    LinkedHandler <|-- SetModeHandler
+    LinkedHandler <|-- SetThresholdHandler
+    LinkedHandler <|-- GetPresenceHandler
+```
+
+| Lambda | Clase | Responsabilidad |
+|---|---|---|
+| [data](lambda/data/lambda_function.py) | `ReportValidator` | Tipos y rangos de cada atributo según la placa; lanza `InvalidReport` con el motivo |
+| | `ItemBuilder` | Clasifica (`reading` / `event`), arma `eventKey` solo en eventos, calcula `expiresAt` (TTL) |
+| | `DataRecorder` | Coordina: valida, arma, `PutItem` y una línea `DATA_STORED` o `DATA_DISCARDED` |
+| [control](lambda/control/lambda_function.py) | `AlarmCounter` | `Query` en `event-index` de las `gas_alarm_on` de la ventana de tiempo |
+| | `ShadowWriter` | `UpdateThingShadow` con `{"desired": {"mode": "auto", "cmd_origin": "cloud"}}` |
+| | `GasControl` | Decide C1 y escribe una línea `CONTROL_DECISION` |
+| [skill](lambda/skill/lambda_function.py) | `LinkRepository` | Los dos ítems del usuario en `smartloft-user-thing` |
+| | `ThingGateway`, `ShadowState` | `DescribeThing`, `GetThingShadow`, `UpdateThingShadow`; lectura del documento, antigüedad del último reporte y orden pendiente |
+| | `LinkedHandler` y un handler por intent | Resuelve los *Things* del usuario antes de cada consulta o comando; un handler por intent |
+| | `RequestTimer`, `RequestLogger` | Una línea `SKILL_REQUEST` por solicitud, con el `userId` reducido a un hash |
+
+### A.4 Diagramas de secuencia
+
+#### A.4.1 Consulta del sensor: "¿hay gas en la cocina?"
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant AX as Alexa
+    participant SK as smartloft_skill_lambda
+    participant DB as smartloft-user-thing
+    participant SH as Shadow -vent
+
+    U->>AX: "hay gas en la cocina"
+    AX->>SK: GetGasLevel + userId
+    SK->>DB: Query userId
+    DB-->>SK: {vent: smartloft-739264-vent, lights: …}
+    SK->>SH: GetThingShadow
+    SH-->>SK: reported (gas_pct, gas_alarm, warming_up) + metadata
+    alt warming_up = true
+        SK-->>AX: "El sensor se está calentando…"
+    else último reporte hace > 150 s
+        SK-->>AX: valor + aviso de que la casa no reporta
+    else
+        SK-->>AX: "El índice de gas es N por ciento, sin alarma / con alarma"
+    end
+    AX-->>U: respuesta
+```
+
+#### A.4.2 Comando sobre un actuador: "enciende la luz de la cocina"
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant SK as smartloft_skill_lambda
+    participant SH as Shadow -lights
+    participant P2 as Placa 2
+    participant R as smartloft_data_rule
+    participant LD as smartloft_data_lambda
+    participant DD as smartloft-data
+
+    U->>SK: TurnOnLight(zone = kitchen)
+    SK->>SH: UpdateThingShadow desired {light_kitchen: on, cmd_origin: voice}
+    SH-->>P2: delta (MQTT)
+    P2->>P2: LIGHT_APPLIED zone=kitchen origin=voice
+    P2->>SH: reported {…, light_kitchen: on, event: light_changed, origin: voice}<br/>+ desired {cmd_origin: null}
+    loop cada 0.25 s, hasta 3 s
+        SK->>SH: GetThingShadow
+    end
+    SK-->>U: "Listo, la luz de la cocina está encendida"
+    SH->>R: update/accepted
+    R->>LD: thingName, timestamp, reported
+    LD->>DD: PutItem (event light_changed, origin voice)
+```
+
+#### A.4.3 Almacenamiento de un dato
+
+```mermaid
+sequenceDiagram
+    participant P as Placa
+    participant SH as Shadow
+    participant R as smartloft_data_rule
+    participant LD as smartloft_data_lambda
+    participant DD as smartloft-data
+    participant CW as CloudWatch
+
+    P->>SH: shadow/update con state.reported completo (seq, device_ts)
+    SH->>R: update/accepted (solo si trae state.reported)
+    R->>LD: thingName, timestamp (AWS), thingType, serialNumber, place, reported
+    LD->>LD: ReportValidator.validate()
+    alt reporte inválido o incompleto
+        LD->>CW: DATA_DISCARDED reason=…
+    else válido
+        LD->>LD: ItemBuilder.build(): recordType, eventKey, storedTs, expiresAt
+        LD->>DD: PutItem
+        LD->>CW: DATA_STORED
+    end
+```
+
+#### A.4.4 Regla C1: alarmas repetidas en modo manual
+
+```mermaid
+sequenceDiagram
+    participant P1 as Placa 1
+    participant SH as Shadow -vent
+    participant RC as smartloft_control_rule
+    participant LC as smartloft_control_lambda
+    participant IX as event-index
+
+    P1->>SH: reported {event: gas_alarm_on, mode: manual, seq, device_ts}
+    SH->>RC: update/accepted, event = gas_alarm_on
+    RC->>LC: thingName, timestamp, reported
+    alt mode ≠ manual
+        LC->>LC: CONTROL_DECISION action=none reason=auto_mode
+    else
+        LC->>IX: Query eventKey = thingName#gas_alarm_on, últimas 24 h
+        IX-->>LC: alarmas guardadas (seq, deviceTs)
+        LC->>LC: excluye la actual y la suma una vez
+        alt total ≥ 3
+            LC->>SH: UpdateThingShadow desired {mode: auto, cmd_origin: cloud}
+            SH-->>P1: delta
+            P1->>P1: MODE_APPLIED origin=cloud → E1 abre la ventana si el gas sigue alto
+            P1->>SH: reported {event: mode_changed, origin: cloud}, luego {event: window_changed, origin: edge}
+        else
+            LC->>LC: CONTROL_DECISION action=none count=N
+        end
+    end
+```
+
+El reporte que produce la orden de la Nube trae `event = mode_changed`, que no pasa el filtro de la regla de control: no hay bucle.
+
+Las dos secuencias siguientes ocurren dentro del objeto.
+
+#### A.4.5 Regla E1: gas en modo automático (Edge)
+
+```mermaid
+sequenceDiagram
+    participant MQ as MQ-2
+    participant GS as GasSensor
+    participant VC as VentilationController
+    participant WA as WindowActuator
+    participant SR as ShadowReporter
+    participant SH as Shadow -vent
+
+    MQ->>GS: AO sube (humo)
+    GS->>GS: promedio de 1 s → gas_pct ≥ gas_high_pct
+    VC->>VC: GAS_ALARM_ON (t0, millis)
+    VC->>WA: moveTo(open, edge) → EDGE_ACTION
+    WA-->>WA: ACTUATOR_DONE tras 400 ms (t1)
+    Note over VC,WA: Respuesta Edge = t1 − t0 (A05), sin pasar por Internet
+    SR->>SH: reported {event: gas_alarm_on, origin: edge, gas_alarm: true, …}
+    SR->>SH: 1 s después: reported {event: window_changed, window: open, …}
+    Note over SH: Las reglas de datos y de control reciben ambos reportes; en modo auto C1 no actúa
+```
+
+#### A.4.6 Operación sin conexión y reconexión
+
+```mermaid
+sequenceDiagram
+    participant U as Usuario (Alexa)
+    participant SH as Shadow -vent
+    participant P1 as Placa 1
+
+    Note over P1: Hotspot apagado
+    P1->>P1: humo → GAS_ALARM_ON → abre la ventana (E1 sigue funcionando)
+    P1--xSH: REPORT_TX_FAILED seq=n (se pierde; no hay buffer)
+    U->>SH: "cambia el umbral alto a 40" → desired.gas_high_pct = 40
+    Note over P1: Vuelve el hotspot
+    P1->>SH: MQTT_CONNECTED → /get
+    SH-->>P1: GET_RX con desired pendiente (cmd_origin = voice)
+    P1->>P1: THRESHOLDS_APPLIED origin=voice y guarda en la NVS (E3)
+    P1->>SH: reported completo, seq = n+k (los huecos de seq miden lo perdido)
+```
+
+#### A.4.7 Renombrar una luz (F1, nuevo)
+
+```mermaid
+sequenceDiagram
+    actor U as Usuario
+    participant A as Alexa
+    participant S as Lambda de la skill
+    participant D as DynamoDB (smartloft-user-thing)
+    participant SH as Shadow (lights)
+    participant P as Placa 2
+    U->>A: "cambia el nombre de la luz de la sala"
+    A->>S: RenameLight(zone)
+    S->>D: GetItem(userId) → Thing de iluminación
+    S-->>A: "¿Qué nombre le pongo?"
+    U->>A: "carlos"
+    A->>S: SetLightName(newName)
+    S->>S: valida el nombre (largo, repetidos)
+    S->>SH: UpdateThingShadow desired.light_names
+    SH->>P: delta light_names
+    P->>P: guarda en NVS (LightNameStore)
+    P->>SH: reported.light_names + evento light_names_changed
+    S-->>A: "Listo, la luz de la sala ahora se llama carlos"
+```
+
+### A.5 Lógica de control: modos, reglas y ubicación
+
+**Modos de la ventilación:**
+- **`auto`** (por defecto): la placa abre y cierra la ventana según el gas. La voz no mueve la ventana; la skill lo rechaza con una explicación.
+- **`manual`**: la ventana se mueve solo por voz. Sirve cuando el usuario conoce la causa (por ejemplo, está cocinando) y no quiere que la ventana se mueva. El gas se sigue midiendo y la alarma se sigue reportando y guardando, y no se permite cerrar la ventana mientras haya alarma.
+
+| ID | Regla | Ubicación | Justificación |
+|---|---|---|---|
+| E1 | En `auto`: `gas_alarm` se enciende con `gas_pct ≥ gas_high_pct` y se apaga con `gas_pct ≤ gas_low_pct` (histéresis); la ventana sigue a la alarma, con origen `edge` | Edge (placa 1) | Respuesta inmediata (≈ 400 ms del servo); sigue funcionando sin Internet; depende solo del dato local |
+| E2 | Durante el calentamiento del MQ-2 (`WARMUP_MS` = 60 000 ms) no hay alarma ni acción automática | Edge | Solo la placa sabe cuándo arrancó el sensor. En A10 un arranque en frío tras 15 min apagado no mostró transitorio; los 60 s quedan como margen |
+| E3 | El modo y los umbrales se guardan en la NVS al aplicarlos | Edge | Si la placa se reinicia sin Internet, E1 sigue con los últimos valores y no con los de compilación |
+| C1 | Al empezar una alarma en `manual`: si hubo ≥ 3 en 24 h, volver a `auto` | Nube (Lambda de control) | Necesita el histórico de DynamoDB, que la placa no tiene; el límite se cambia sin reprogramar. Detalle: **Ricardo** |
+
+**Descartado:** encender luces por presencia (el PIR es solo informativo); "gas → encender luces" (accionar interruptores durante una fuga es justo lo que se recomienda no hacer); detectar placas que dejaron de reportar con una Lambda programada (queda como recomendación, §8).
+
+```mermaid
+stateDiagram-v2
+    [*] --> Calentando : arranque (E2)
+    Calentando --> Auto : WARMUP_MS cumplido y modo guardado = auto
+    Calentando --> Manual : WARMUP_MS cumplido y modo guardado = manual
+
+    state Auto {
+        [*] --> A_SinAlarma
+        A_SinAlarma --> A_Alarma : gas_pct ≥ alto / abrir ventana (edge)
+        A_Alarma --> A_SinAlarma : gas_pct ≤ bajo / cerrar ventana (edge)
+    }
+    state Manual {
+        [*] --> M_SinAlarma
+        M_SinAlarma --> M_Alarma : gas_pct ≥ alto / solo reporta gas_alarm_on
+        M_Alarma --> M_SinAlarma : gas_pct ≤ bajo / reporta gas_alarm_off
+    }
+
+    Auto --> Manual : desired.mode = manual (voz)
+    Manual --> Auto : desired.mode = auto (voz o Nube C1) / borra desired.window y aplica E1 al instante
+```
+
+**Convivencia de la voz con la lógica automática.** La skill aplica estas reglas con una respuesta explicativa (§2.12); la placa las vuelve a aplicar como **defensa en profundidad**, de modo que tampoco un `desired` publicado a mano desde el MQTT test client puede saltárselas:
+
+| Situación | Qué hace la placa | Log |
+|---|---|---|
+| `window` en `auto` | Rechaza y borra `desired.window` | `COMMAND_REJECTED reason=auto_mode` |
+| `window = closed` con alarma (en `manual`) | Rechaza y borra `desired.window` | `COMMAND_REJECTED reason=gas_alarm` |
+| Umbrales fuera de 1–99, bajo ≥ alto o no enteros | Rechaza | `COMMAND_REJECTED reason=invalid_thresholds` |
+| `mode` o `window` con un valor desconocido | Rechaza | `INVALID_VALUE` |
+| `window` en `manual` sin alarma | Mueve, confirma y borra `desired.window` y `cmd_origin` | `ACTUATOR_START origin=voice` → `ACTUATOR_DONE` |
+| `mode = auto` | Aplica, borra `desired.window` y E1 decide la ventana en el mismo ciclo | `MODE_APPLIED`, luego `EDGE_ACTION` si corresponde |
+
+**C1 se vuelve a disparar a propósito.** Si después de que la Nube pone `auto` el usuario vuelve a `manual`, la siguiente alarma dentro de las mismas 24 h encuentra otra vez ≥ 3 alarmas y la Nube devuelve la ventilación a `auto`. Mientras el gas se siga repitiendo, el modo `manual` no se sostiene; es el comportamiento buscado.
+
+### A.6 Especificación de los documentos Shadow
+
+**Placa 1 — `smartloft-739264-vent`:**
+
+| Atributo | Sección | Tipo | Valores válidos | Escribe |
+|---|---|---|---|---|
+| `gas_pct` | reported | number (1 decimal) | 0.0–100.0, índice relativo (no ppm) | Placa |
+| `gas_mv` | reported | int | 0–5000 mV en AO | Placa |
+| `gas_alarm` | reported | bool | Histéresis E1, en los dos modos | Placa |
+| `warming_up` | reported | bool | `true` durante E2 | Placa |
+| `window` | desired / reported | string | `open`, `closed`; en `desired` solo en `manual` y hasta que la placa lo aplica | Skill / placa |
+| `servo_angle` | reported | int | `CLOSED_ANGLE_DEG` = 0, `OPEN_ANGLE_DEG` = 75 (medidos sobre la ventana de la maqueta, O7) | Placa |
+| `mode` | desired / reported | string | `auto`, `manual` | Skill o Lambda de control / placa |
+| `gas_high_pct`, `gas_low_pct` | desired / reported | int | 1–99, bajo < alto; por defecto 15 / 8 (calibración A10) | Skill / placa |
+| `cmd_origin` | desired | string | `voice` (skill) o `cloud` (Lambda de control); la placa lo borra al aplicar la orden | Skill / Lambda de control |
+| `event` | reported | string | `boot`, `heartbeat`, `gas_changed`, `gas_alarm_on`, `gas_alarm_off`, `window_changed`, `mode_changed`, `thresholds_changed` | Placa |
+| `origin` | reported | string | Quién causó el último cambio: `boot`, `voice`, `cloud`, `edge` | Placa |
+| `seq` | reported | int | Contador de reportes desde el arranque; sube en cada intento de publicar, aunque falle | Placa |
+| `device_ts` | reported | int | Epoch UTC en ms (NTP); 0 mientras no hay hora | Placa |
+| `buzzer` (nuevo, F4) | reported | string | `on`, `off`; solo suena en `auto` con alarma | Placa |
+
+```json
+{
+  "state": {
+    "desired": { "mode": "auto", "gas_high_pct": 30, "gas_low_pct": 20 },
+    "reported": {
+      "gas_pct": 8.4, "gas_mv": 420, "gas_alarm": false, "warming_up": false,
+      "window": "closed", "servo_angle": 0,
+      "mode": "auto", "gas_high_pct": 30, "gas_low_pct": 20,
+      "event": "heartbeat", "origin": "boot", "seq": 1532, "device_ts": 1795862400123
+    }
+  }
+}
+```
+
+**Placa 2 — `smartloft-739264-lights`:**
+
+| Atributo | Sección | Tipo | Valores válidos | Escribe |
+|---|---|---|---|---|
+| `light_kitchen`, `light_living`, `light_desk`, `light_bathroom`, `light_bedroom` | desired / reported | string | `on`, `off` | Skill / placa |
+| `presence` | reported | bool | `true` desde un movimiento hasta 10 s después del último | Placa |
+| `light_names` (nuevo, F1) | desired / reported | objeto | Mismas claves que las luces; nombre de 2 a 20 caracteres, sin repetidos ni "todas" | Skill / placa (guardado en NVS) |
+| `event` | reported | string | `boot`, `heartbeat`, `light_changed`, `light_names_changed`, `presence_detected`, `presence_cleared` | Placa |
+| `origin`, `seq`, `device_ts`, `cmd_origin` | | | Como en la placa 1 | |
+
+**Uso de `desired`, `reported` y `delta`:**
+- La placa solo publica `reported`, con **todos** sus atributos en cada mensaje: la Lambda de datos descarta un reporte incompleto.
+- **Excepción documentada:** al aplicar una orden, la placa publica en el mismo mensaje `"desired": {"window": null, "cmd_origin": null}`, solo con las claves que consumió. Así no queda un `delta` viejo que deshaga lo que hizo E1. `mode`, los umbrales y `light_*` **se quedan** en `desired`: son la configuración del usuario y la placa los recupera con `/get` después de reiniciarse.
+- Cada `delta` trae `version`; uno repetido o anterior se descarta (`STALE_IGNORED`), como en la P3.
+- **Cómo se evitan los bucles:** la placa nunca reporta un cambio que no ocurrió; el reporte que produce una orden de la Nube trae `event = mode_changed`, que no pasa el filtro de la regla de control (`event = gas_alarm_on`).
+
+### A.7 Frecuencia de reporte y consumo de mensajes
+
+| Placa | Por evento | Heartbeat | Mínimo entre mensajes |
+|---|---|---|---|
+| 1 | Cambio de alarma, ventana, modo o umbrales; `gas_pct` varía ≥ 3 puntos (`gas_changed`) | 60 s | 1 s |
+| 2 | Cambio de una luz; `presence_detected`; `presence_cleared` | 60 s | 1 s |
+
+- **Eventos simultáneos.** Los eventos distintos que ocurren dentro del mismo segundo se encolan y salen uno por segundo, primero el de mayor prioridad (alarma > ventana > modo > umbrales > `gas_changed`). Cuando la Nube pone `auto` y E1 abre la ventana, salen `mode_changed` (origen `cloud`) y, un segundo después, `window_changed` (origen `edge`): la Lambda de datos guarda los dos (§4.4, D-01).
+- **El mismo evento repetido se agrupa:** "apaga todas las luces" produce un solo `light_changed`.
+- **Muestreo del MQ-2:** cada 50 ms, promedio de 1 s (20 muestras); la histéresis usa el promedio.
+- **Justificación:** el gas cambia en segundos y un umbral de 3 puntos filtra el ruido del sensor (en aire limpio, 720 muestras planas en 4.4 %, A10) sin perder una subida real; las luces y el PIR solo cambian por acciones de personas.
+- **Volumen en reposo:** 1 mensaje por minuto por placa ≈ 2 × 1440 = 2880 mensajes por día. El volumen real, con eventos, sale de A08 y alimenta el cálculo de costo (B04).
+
+### A.8 Modelo de datos de DynamoDB
+
+Región `us-east-2`, capacidad **on-demand**. Definición completa en [aws/dynamodb-tables.md](aws/dynamodb-tables.md).
+
+**`smartloft-user-thing`** — qué *Things* tiene cada usuario de Alexa:
+
+| Atributo | Tipo | Clave | Ejemplo |
+|---|---|---|---|
+| `userId` | S | Partición | `amzn1.ask.account.…` |
+| `place` | S | Ordenamiento | `home` / `vent` / `lights` |
+| `thingName` | S | | `smartloft-739264-vent` |
+| `homeCode` | S | | `739264` |
+| `linkedAt` | S | | `2026-11-24T05:57:12+00:00` |
+
+**`smartloft-data`** — lecturas y eventos de las placas:
+
+| Atributo | Tipo | Clave / nota |
+|---|---|---|
+| `thingName` | S | **Partición**: distingue los datos por *Thing* |
+| `timestamp` | N | **Ordenamiento**: `timestamp()` de la regla, ms, reloj de AWS |
+| `thingType`, `serialNumber`, `place` | S | Del tema MQTT |
+| `recordType` | S | `reading` (`heartbeat`, `gas_changed`) o `event` |
+| `event`, `origin` | S | Qué pasó y quién lo causó (RF12) |
+| `eventKey` | S | `<thingName>#<event>`, **solo en eventos** → índice disperso |
+| `gasPct`, `gasMv`, `gasAlarm`, `warmingUp`, `window`, `servoAngle`, `mode`, `gasHighPct`, `gasLowPct` | N / BOOL / S | Ítems de `vent` |
+| `lightKitchen`, `lightLiving`, `lightDesk`, `lightBathroom`, `lightBedroom`, `presence` | S / BOOL | Ítems de `lights` |
+| `lightNames` (nuevo) | M | Ítems de `lights`; evento `light_names_changed` |
+| `buzzer` (nuevo) | S | Ítems de `vent` |
+| `seq`, `deviceTs`, `storedTs` | N | Integridad y latencia (A08) |
+| `expiresAt` | N | **TTL** (epoch en s): lecturas 30 días, eventos 365 días |
+
+**Índice secundario global `event-index`:** partición `eventKey`, ordenamiento `timestamp`, proyección ALL. Como solo los eventos tienen `eventKey`, el índice no carga los heartbeats.
+
+| # | Patrón de acceso | Consulta | Lo usa |
+|---|---|---|---|
+| P1 | Registros de un *Thing* en un rango | `thingName = :t AND #ts BETWEEN :a AND :b` | Mockups (curva de gas, uso de luces), A08 |
+| P2 | Eventos de un tipo en un rango | `event-index`: `eventKey = :k AND #ts BETWEEN :a AND :b` | **C1** (alarmas de 24 h), mockups de alarmas y presencia |
+| P3 | Últimos N registros de un *Thing* | `thingName = :t`, `ScanIndexForward = false`, `Limit = N` | Demo, depuración |
+| P4 | *Things* de un usuario | `smartloft-user-thing`: `userId = :u` | Skill |
+
+**Decisiones:**
+- **Por qué `thingName` + `timestamp`:** todas las consultas son "un *Thing* en un rango de tiempo"; las placas reportan como mucho uno por segundo, así que la clave no se repite.
+- **Por qué un índice disperso:** C1 y los mockups preguntan por **eventos** de un tipo (alarmas, cambios de luz); con `eventKey` solo en eventos, esa consulta no recorre las ~1440 lecturas diarias de cada placa.
+- **Por qué TTL distinto:** las lecturas sirven para la curva reciente (30 días); los eventos alimentan los reportes de tendencia (365 días). Limita el volumen almacenado.
+- `timestamp` es palabra reservada de DynamoDB: en expresiones escritas a mano se usa `#ts`. Ninguna Lambda hace `Scan`.
+
+### A.9 Reglas de AWS IoT y funciones Lambda
+
+SQL versión 2016-03-23. Las dos reglas escuchan `update/accepted`: solo los reportes que el servicio del Shadow ya aceptó. Exportadas en [aws/iot-rules.md](aws/iot-rules.md).
+
+**`smartloft_data_rule` → `smartloft_data_lambda`**
+
+```sql
+SELECT topic(3) AS thingName,
+       timestamp() AS timestamp,
+       substring(topic(3), 0, 9) AS thingType,
+       substring(topic(3), 10, 16) AS serialNumber,
+       substring(topic(3), 17) AS place,
+       state.reported AS reported
+FROM '$aws/things/+/shadow/update/accepted'
+WHERE substring(topic(3), 0, 9) = 'smartloft'
+  AND NOT isUndefined(state.reported)
+```
+
+**`smartloft_control_rule` → `smartloft_control_lambda`**
+
+```sql
+SELECT topic(3) AS thingName,
+       timestamp() AS timestamp,
+       state.reported AS reported
+FROM '$aws/things/+/shadow/update/accepted'
+WHERE substring(topic(3), 0, 9) = 'smartloft'
+  AND NOT isUndefined(state.reported)
+  AND state.reported.event = 'gas_alarm_on'
+```
+
+| Función | Disparador | Responsabilidad | Recursos | Permisos mínimos |
+|---|---|---|---|---|
+| `smartloft_data_lambda` | `smartloft_data_rule` (cada reporte) | Validar, descartar, clasificar, enriquecer y guardar (RF11, RF12) | `smartloft-data` | `dynamodb:PutItem` |
+| `smartloft_control_lambda` | `smartloft_control_rule` (solo `gas_alarm_on`) | C1 (RF13) | `event-index`; Shadow `-vent` | `dynamodb:Query` en el índice; `iot:UpdateThingShadow` en `thing/smartloft-*-vent` |
+| `smartloft_skill_lambda` | Alexa Skills Kit (Skill ID verificado) | Vinculación, consultas, comandos, modo, umbrales, convivencia | `smartloft-user-thing`; Shadows `smartloft-*` | `dynamodb:Query/PutItem/DeleteItem`; `iot:DescribeThing/GetThingShadow/UpdateThingShadow` |
+
+**Validación de la Lambda de datos.** Todos los atributos de la placa tienen que estar presentes (contrato V1) con su tipo y rango: `seq` y `device_ts` enteros ≥ 0; `event` y `origin` de su lista; `gas_pct` 0–100; `gas_mv` 0–5000; `window`, `mode`, luces de sus valores; umbrales 1–99 con bajo < alto; `presence` y `gas_alarm` booleanos. Si algo falla, el reporte no se guarda y se registra `DATA_DISCARDED` con el motivo.
+
+**Cómo se evitan los bucles:**
+
+| Trampa | Cómo se evita |
+|---|---|
+| La Lambda de control escribe `desired` → AWS publica otro `update/accepted` | Las dos reglas exigen `NOT isUndefined(state.reported)`: un mensaje solo con `desired` no pasa |
+| Los heartbeats repiten `gas_alarm = true` mientras dura la alarma | La regla de control filtra por **evento** (`gas_alarm_on`), que aparece una sola vez por alarma, y no por estado |
+| La placa reporta el cambio que pidió la Nube | Ese reporte trae `event = mode_changed`, que no pasa el filtro |
+| Un `desired.window` viejo deshace lo que hizo E1 | La placa borra `desired.window` al aplicarlo y al pasar a `auto` (§2.7) |
+
+**Carrera entre reglas.** Las dos reglas se disparan en paralelo con el mismo mensaje, así que cuando corre la Lambda de control la alarma actual puede estar guardada o no. Cuenta las alarmas guardadas por su par (`seq`, `deviceTs`), excluye la actual y la suma una vez.
+
+**Configuración** (`GAS_EVENTS_LIMIT = 3`, `GAS_EVENTS_WINDOW_H = 24`, nombres de tablas e índice, endpoint) en variables de entorno: el límite de C1 se cambia sin reprogramar nada.
+
+### A.10 Vinculación usuario ↔ Things
+
+Las dos placas imprimen `LINK_CODE 739264` al arrancar y su *Thing* se llama `smartloft-<código>-vent` o `smartloft-<código>-lights` ([config_common.h](include/config_common.h), [config_vent.h](include/config_vent.h), [config_lights.h](include/config_lights.h)).
+
+| Operación | Qué hace la skill |
+|---|---|
+| Vincular la casa ("vincula mi casa con el código 739264") | Valida 6 dígitos sin 0 inicial y guarda solo el ítem `place = home` (F2, §2.6); quita los productos de otra casa |
+| Vincular un producto ("vincula la iluminación") | Comprueba con `DescribeThing` que exista su *Thing* y guarda el ítem `place = lights` o `place = vent` |
+| Desvincular un producto / la casa | Borra ese ítem / todos los ítems del usuario |
+| Cualquier consulta o comando | `LinkedHandler` busca los *Things* del `userId`; sin vinculación, responde cómo vincular |
+
+Un mismo usuario solo actúa sobre sus *Things*; dos usuarios con códigos distintos no se mezclan (A01, con los *Things* de prueba `smartloft-518306-*`). El `userId` completo no se escribe en los logs: se registra un hash de 10 caracteres.
+
+### A.11 Diseño de la skill de Alexa
+
+- **Nombre de invocación:** `monoambiente inteligente` (Spanish US). Modelo exportado en [alexa/interaction-model.es-US.json](alexa/interaction-model.es-US.json).
+- **Endpoint:** ARN de `smartloft_skill_lambda`, en la cuenta de AWS del grupo (no Alexa-hosted).
+- **Sin cambios en las reglas SQL** respecto a la P4: `state.reported` completo ya incluye `light_names` y `buzzer`, que la Lambda de datos valida y guarda.
+
+| Intent | Slots | Frases de ejemplo |
+|---|---|---|
+| `LinkThing` | `code` (AMAZON.NUMBER) | "vincula mi casa con el código {code}", "cambia mi casa al código {code}" |
+| `UnlinkThing` | — | "desvincula mi casa" |
+| `TurnOnLight` / `TurnOffLight` | `zone` (`ZoneType`) | "enciende la luz de la {zone}", "apaga la luz del {zone}", "apaga todas las luces" |
+| `GetLightState` | `zone` (`ZoneType`) | "está encendida la luz de la {zone}", "cómo está la luz de la {zone}" |
+| `OpenWindow` / `CloseWindow` | — | "abre la ventana", "cierra la ventana" |
+| `GetWindowState` | — | "cómo está la ventana", "está abierta la ventana" |
+| `GetGasLevel` | — | "hay gas en la cocina", "hay humo en la cocina" |
+| `SetMode` | `mode` (`ModeType`) | "activa el modo {mode}", "pon la ventilación en {mode}" |
+| `GetMode` | — | "en qué modo está la ventilación" |
+| `SetThreshold` | `level` (`LevelType`), `value` (AMAZON.NUMBER) | "cambia el umbral {level} a {value} por ciento" |
+| `GetThresholds` | — | "cuáles son los umbrales de gas" |
+| `GetPresence` | — | "hay alguien en la puerta", "hay alguien en la entrada" |
+| `LinkProduct` / `UnlinkProduct` (nuevos, F2) | `product` (`ProductType`) | "vincula la iluminación", "desvincula la ventilación" |
+| `ListDevices` (nuevo, F2) | — | "qué dispositivos tengo" |
+| `RenameLight` → `SetLightName` (nuevos, F1) | `zone` (`ZoneType`) → `newName` (AMAZON.SearchQuery) | "cambia el nombre de la luz de la {zone}" → "el nuevo nombre es {newName}" |
+| `ResetLightNames` (nuevo, F1) | — | "vuelve a los nombres de fábrica" |
+| Ayuda, Cancelar, Detener, Fallback, NavigateHome | — | — |
+
+| Tipo de slot | Valores (id → frases) |
+|---|---|
+| `ZoneType` | `kitchen` → cocina; `living` → sala, sala de estar, living; `desk` → escritorio; `bathroom` → baño; `bedroom` → habitación, dormitorio, cuarto; `all` → todas, toda la casa |
+| `ModeType` | `auto` → automático; `manual` → manual |
+| `ProductType` (nuevo) | `lights` → iluminación, luces; `vent` → ventilación, ventana, sensor de gas |
+| `LevelType` | `high` → alto, de alarma; `low` → bajo, de cierre |
+
+**Convivencia y respuestas** (la placa repite las mismas reglas, §2.6):
+
+| Situación | Respuesta | ¿Escribe `desired`? |
+|---|---|---|
+| "abre/cierra la ventana" en `auto` | "La ventilación está en modo automático. Si quieres manejar la ventana, di: activa el modo manual." | No |
+| "cierra la ventana" con alarma | "No puedo cerrarla: el índice de gas es N por ciento, por encima del umbral de M." | No |
+| Ventana en `manual`, sin alarma | Escribe y espera la confirmación en `reported` (hasta 3 s): "Listo, la ventana está abierta." | Sí |
+| Umbral fuera de 1–99, o bajo ≥ alto | "El umbral tiene que ser un número entero entre 1 y 99 por ciento." / "El umbral bajo tiene que ser menor que el alto…" | No |
+| "¿hay gas?" durante el calentamiento | "El sensor se está calentando; todavía no hay lecturas confiables." | — |
+| Placa sin reportar > 150 s | Avisa que la casa no se reporta y que la orden se aplicará al reconectar | Sí |
+| Sin confirmación en 3 s | "Envié la orden, pero todavía no recibo la confirmación. Pregúntame en unos segundos." | Sí |
+
+### A.12 Diseño de reportes (mockups)
+
+Cuatro reportes para la toma de decisiones, construidos solo con los datos de `smartloft-data`. Cada elemento del mockup indica, en un recuadro punteado, la consulta que lo alimenta. En la P4 los números eran ilustrativos; en el proyecto final los reportes se implementaron en el dashboard (§2.7, §3.6). Fuentes en [docs/mockups/](docs/mockups/README.md).
+
+| Mockup | Decisión que apoya | Datos (patrones de §2.9) |
+|---|---|---|
+| **Seguridad de gas** (7 días): alarmas por día, duración de cada apertura, pico de `gasPct`, origen de cada apertura | ¿Hay una fuga recurrente? ¿Revisar la instalación? ¿Los umbrales están bien? | P2 `gas_alarm_on/off`, `window_changed`, `mode_changed`; P1 pico de `gasPct` |
+| **Uso de luces por zona** (horas encendidas por día) | Qué zona queda encendida sin uso (ahorro) | P2 `light_changed`, sumando intervalos on → off |
+| **Actividad en la entrada** (detecciones por día × franja horaria) | Horarios de ocupación; movimiento cuando la casa debería estar vacía | P2 `presence_detected`; P3 última detección |
+| **Modo de la ventilación** (tiempo en `manual` vs `auto`; veces que la Nube volvió a `auto`) | ¿La ventilación queda en manual demasiado tiempo? ¿Cuántas veces intervino C1? | P2 `mode_changed` con su `origin` |
+
+![Seguridad de gas](docs/mockups/01_seguridad_gas.png)
+
+![Uso de luces por zona](docs/mockups/02_uso_luces.png)
+
+![Actividad en la entrada](docs/mockups/03_actividad_entrada.png)
+
+![Modo de la ventilación](docs/mockups/04_modo_ventilacion.png)
+
+---
 
 ## 9. Anexos
 

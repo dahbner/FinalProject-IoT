@@ -20,15 +20,15 @@ namespace pins = config::pins;
 namespace zones = config::zones;
 
 ZoneLight kitchen(zones::KITCHEN, doc::KEY_LIGHT_KITCHEN, pins::LIGHT_KITCHEN);
-ZoneLight living(zones::LIVING, doc::KEY_LIGHT_LIVING, pins::LIGHT_LIVING);
-ZoneLight dining(zones::DINING, doc::KEY_LIGHT_DINING, pins::LIGHT_DINING);
-ZoneLight bathroom(zones::BATHROOM, doc::KEY_LIGHT_BATHROOM, pins::LIGHT_BATHROOM);
 ZoneLight bedroom(zones::BEDROOM, doc::KEY_LIGHT_BEDROOM, pins::LIGHT_BEDROOM);
+ZoneLight living(zones::LIVING, doc::KEY_LIGHT_LIVING, pins::LIGHT_LIVING);
+ZoneLight bathroom(zones::BATHROOM, doc::KEY_LIGHT_BATHROOM, pins::LIGHT_BATHROOM);
+ZoneLight desk(zones::DESK, doc::KEY_LIGHT_DESK, pins::LIGHT_DESK);
 PresenceSensor presence;
 
 // Add new sensors and actuators of this board here.
-DeviceComponent* const components[] = {&kitchen, &living,  &dining,
-                                       &bathroom, &bedroom, &presence};
+DeviceComponent* const components[] = {&kitchen,  &bedroom, &living,
+                                       &bathroom, &desk,    &presence};
 constexpr size_t COMPONENT_COUNT = sizeof(components) / sizeof(components[0]);
 
 const SmartObjectApp::Settings settings = {

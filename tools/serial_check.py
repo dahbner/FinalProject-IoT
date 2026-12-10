@@ -57,7 +57,7 @@ DEFAULT_LOW_PCT = 8
 COMMON_KEYS = ("event", "origin", "seq", "device_ts")
 VENT_KEYS = ("gas_pct", "gas_mv", "gas_alarm", "warming_up", "window",
              "servo_angle", "mode", "gas_high_pct", "gas_low_pct")
-ZONES = ("kitchen", "living", "dining", "bathroom", "bedroom")
+ZONES = ("kitchen", "bedroom", "living", "bathroom", "desk")
 LIGHT_KEYS = tuple(f"light_{zone}" for zone in ZONES) + ("presence",)
 
 DEVICE_LINE = re.compile(r"\[(\d+)\|[^\]]+\]\s+(\S+)\s*(.*)")

@@ -20,11 +20,12 @@ constexpr char THING_SUFFIX[] = "-lights";  // Thing: smartloft-<LINK_CODE>-ligh
 
 /** ESP32 GPIO numbers. */
 namespace pins {
-constexpr uint8_t LIGHT_KITCHEN = 22;   // Cable "L-COC"
-constexpr uint8_t LIGHT_LIVING = 21;    // Cable "L-SAL"
-constexpr uint8_t LIGHT_DINING = 23;    // Cable "L-COM" (was "L-ENT")
-constexpr uint8_t LIGHT_BATHROOM = 19;  // Cable "L-BAN"
-constexpr uint8_t LIGHT_BEDROOM = 18;   // Cable "L-HAB"
+// Yellow LED + 220 ohm per zone, all on side B (position counted from the antenna).
+constexpr uint8_t LIGHT_KITCHEN = 23;   // Side B, pos. 2: kitchen (right wall)
+constexpr uint8_t LIGHT_BEDROOM = 22;   // Side B, pos. 3: bedroom (left wall, bed)
+constexpr uint8_t LIGHT_LIVING = 21;    // Side B, pos. 6: living room (left wall, sofa)
+constexpr uint8_t LIGHT_BATHROOM = 19;  // Side B, pos. 8: bathroom (right wall)
+constexpr uint8_t LIGHT_DESK = 18;      // Side B, pos. 9: desk (left wall)
 constexpr uint8_t PIR_OUTPUT = 26;      // AM312 digital output (3.3 V, active HIGH)
 constexpr int STATUS_LED = 32;          // Connection LED (side A, pos. 7), not an actuator
 }  // namespace pins
@@ -35,8 +36,8 @@ constexpr char KEY_PRESENCE[] = "presence";  // reported: boolean
 // One flat attribute per zone, desired and reported, value LIGHT_ON/LIGHT_OFF.
 constexpr char KEY_LIGHT_KITCHEN[] = "light_kitchen";
 constexpr char KEY_LIGHT_LIVING[] = "light_living";
-constexpr char KEY_LIGHT_DINING[] = "light_dining";
 constexpr char KEY_LIGHT_BATHROOM[] = "light_bathroom";
+constexpr char KEY_LIGHT_DESK[] = "light_desk";
 constexpr char KEY_LIGHT_BEDROOM[] = "light_bedroom";
 constexpr char LIGHT_ON[] = "on";    // Valid value of every KEY_LIGHT_*
 constexpr char LIGHT_OFF[] = "off";  // Valid value of every KEY_LIGHT_*
@@ -46,9 +47,9 @@ constexpr char LIGHT_OFF[] = "off";  // Valid value of every KEY_LIGHT_*
 namespace zones {
 constexpr char KITCHEN[] = "kitchen";
 constexpr char LIVING[] = "living";
-constexpr char DINING[] = "dining";
 constexpr char BATHROOM[] = "bathroom";
 constexpr char BEDROOM[] = "bedroom";
+constexpr char DESK[] = "desk";
 }  // namespace zones
 
 /** White LEDs that represent the zone lights (220 ohm, active HIGH). */

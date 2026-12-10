@@ -58,8 +58,8 @@ TOLERANCE_MS = 500                # Loop and logging delays
 
 VENT_KEYS = ("gas_pct", "gas_mv", "gas_alarm", "warming_up", "window",
              "servo_angle", "mode", "gas_high_pct", "gas_low_pct")
-LIGHTS_KEYS = ("light_kitchen", "light_living", "light_dining",
-               "light_bathroom", "light_bedroom", "presence")
+LIGHTS_KEYS = ("light_kitchen", "light_bedroom", "light_living",
+               "light_bathroom", "light_desk", "presence")
 COMMON_KEYS = ("event", "origin", "seq", "device_ts")
 
 DEVICE_LINE = re.compile(r"\[(\d+)\|([^\]]+)\]\s+(\S+)\s*(.*)")

@@ -7,6 +7,7 @@
  */
 #pragma once
 
+#include <stddef.h>
 #include <stdint.h>
 
 #include "config_common.h"
@@ -41,6 +42,9 @@ constexpr char KEY_LIGHT_DESK[] = "light_desk";
 constexpr char KEY_LIGHT_BEDROOM[] = "light_bedroom";
 constexpr char LIGHT_ON[] = "on";    // Valid value of every KEY_LIGHT_*
 constexpr char LIGHT_OFF[] = "off";  // Valid value of every KEY_LIGHT_*
+// desired (rename command, cleared once applied) and reported (all five):
+// {"light_kitchen": "cocina", ...}. The keys never change; only the names do.
+constexpr char KEY_LIGHT_NAMES[] = "light_names";
 }  // namespace shadow_doc
 
 /** Zone names used in the logs (zone=... in LIGHT_APPLIED). */
@@ -65,11 +69,33 @@ namespace lights_events {
 constexpr char LIGHT_CHANGED[] = "light_changed";
 constexpr char PRESENCE_DETECTED[] = "presence_detected";  // Rising edge of presence
 constexpr char PRESENCE_CLEARED[] = "presence_cleared";    // Falling edge of presence
+constexpr char LIGHT_NAMES_CHANGED[] = "light_names_changed";  // A light was renamed
 
 constexpr uint8_t PRIORITY_LIGHT = 30;              // light_changed
+constexpr uint8_t PRIORITY_LIGHT_NAMES = 25;        // light_names_changed
 constexpr uint8_t PRIORITY_PRESENCE_DETECTED = 20;  // presence_detected
 constexpr uint8_t PRIORITY_PRESENCE_CLEARED = 10;   // presence_cleared
 }  // namespace lights_events
+
+/**
+ * Names of the zone lights, chosen by the user from Alexa (F1). Each light is
+ * identified by its Shadow key; its name is configurable data kept in NVS,
+ * so a rename does not touch the stored history or the rules.
+ */
+namespace light_names {
+constexpr size_t ZONE_COUNT = 5;  // Zone lights of board 2
+// Same order in both arrays.
+constexpr const char* KEYS[ZONE_COUNT] = {
+    shadow_doc::KEY_LIGHT_KITCHEN, shadow_doc::KEY_LIGHT_BEDROOM,
+    shadow_doc::KEY_LIGHT_LIVING, shadow_doc::KEY_LIGHT_BATHROOM,
+    shadow_doc::KEY_LIGHT_DESK};
+constexpr const char* DEFAULTS[ZONE_COUNT] = {
+    "cocina", "habitación", "sala", "baño", "escritorio"};
+constexpr size_t MIN_CHARS = 2;           // Shortest name [characters]
+constexpr size_t MAX_CHARS = 20;          // Longest name [characters]
+constexpr char RESERVED_NAME[] = "todas"; // Means every light in the skill
+constexpr char NVS_NAMESPACE[] = "light_names";  // Keys: the Shadow keys (<= 15 chars)
+}  // namespace light_names
 
 /** AM312 PIR presence sensor. */
 namespace pir {

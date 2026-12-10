@@ -12,6 +12,7 @@
 | [lambda-skill-policy.json](lambda-skill-policy.json) | Permisos **mínimos** de `smartloft_skill_lambda` |
 | [lambda-invoke-permissions.json](lambda-invoke-permissions.json) | Quién puede invocar cada Lambda (las dos reglas y la skill) |
 | [dynamodb-tables.md](dynamodb-tables.md) | `smartloft-user-thing` y `smartloft-data` (claves, índice, TTL y patrones de acceso) |
+| [report-reader-policy.json](report-reader-policy.json) | Acceso de los reportes: **solo `dynamodb:Query`** sobre `smartloft-data`, con denegación explícita de cualquier escritura en la tabla o en los Shadows. La usa [tools/export_dynamo.py](../tools/export_dynamo.py) para generar `reports/data/data.js` |
 | [../alexa/interaction-model.es-US.json](../alexa/interaction-model.es-US.json) | Modelo de interacción de la skill (Spanish US) |
 
 ## Recursos creados

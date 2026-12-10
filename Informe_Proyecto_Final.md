@@ -1,0 +1,388 @@
+# Proyecto Final - SmartLoft: monoambiente inteligente con AWS IoT, Alexa y reportes
+
+**Dos productos independientes (ventilación por gas y luces por zona) configurables por WiFi sin reprogramar, controlados por voz con Alexa, con lógica en el Edge y en la Nube, histórico en DynamoDB y un dashboard con indicadores para decidir**
+
+|  |  |
+| --- | --- |
+| **Universidad** | Universidad Católica Boliviana “San Pablo” |
+| **Carrera** | Ingeniería de Sistemas |
+| **Asignatura** | SIS-234 Internet de las Cosas / 2-2026 |
+| **Fecha de entrega** | 10 de diciembre de 2026 |
+| **Repositorio** | [https://github.com/dahbner/FinalProject-IoT](https://github.com/dahbner/FinalProject-IoT) |
+| **Grupo** | 1 |
+| **Integrantes** | Ricardo Andres Andrade Vargas · Dabner Eliezer Orozco Veizaga |
+
+> Este proyecto parte de la Práctica 4. Su informe se conserva sin cambios en [Informe_P4.md](Informe_P4.md) y el de la Práctica 3 en [Informe.md](Informe.md). Las evidencias de la P4 están en [docs/evidencias_p4/](docs/evidencias_p4/) y las del proyecto final en [docs/evidencias_pf/](docs/evidencias_pf/).
+
+<!-- Completar al final: resumen ejecutivo con la tabla de cumplimiento (requisito, declarado, medido, veredicto) usando los números de §5.1. -->
+
+---
+## Contenido
+
+1. [Caso de uso y requerimientos](#1-caso-de-uso-y-requerimientos)
+   - [1.1 Caso de uso](#11-caso-de-uso) · [1.2 Cambios respecto a la P4](#12-cambios-respecto-a-la-práctica-4) · [1.3 Requerimientos funcionales](#13-requerimientos-funcionales) · [1.4 Requerimientos no funcionales](#14-requerimientos-no-funcionales)
+2. [Análisis y diseño](#2-análisis-y-diseño)
+   - [2.1 Arquitectura](#21-arquitectura-del-sistema) · [2.2 Circuito](#22-diagrama-de-circuito) · [2.3 Arranque y red](#23-diagrama-de-estados-de-arranque-y-red) · [2.4 Indicadores luminosos y sonoros](#24-indicadores-luminosos-y-sonoros) · [2.5 Shadow](#25-cambios-en-los-documentos-shadow) · [2.6 Productos separados y skill](#26-productos-separados-y-skill-de-alexa) · [2.7 Diseño de reportes](#27-diseño-de-reportes)
+3. [Desarrollo e implementación](#3-desarrollo-e-implementación)
+   - [3.1 Portal WiFi](#31-portal-wifi-con-wifimanager) · [3.2 Conexión MQTT sin bloqueos largos](#32-conexión-mqtt-sin-bloqueos-largos-d-08) · [3.3 Buzzer](#33-buzzer-de-alarma) · [3.4 Nombres de las luces](#34-nombres-de-las-luces) · [3.5 LED de presencia](#35-led-de-presencia) · [3.6 Reportes](#36-implementación-de-los-reportes) · [3.7 Nube y skill](#37-nube-y-skill) · [3.8 Credenciales y secretos](#38-credenciales-y-secretos) · [3.9 Compilación y carga](#39-compilación-y-carga)
+4. [Pruebas y validaciones](#4-pruebas-y-validaciones)
+5. [Resultados](#5-resultados)
+6. [Observaciones de la revisión de la P4 (RF19)](#6-observaciones-de-la-revisión-de-la-p4-rf19)
+7. [Conclusiones](#7-conclusiones)
+8. [Recomendaciones](#8-recomendaciones)
+9. [Anexos](#9-anexos)
+
+---
+## 1. Caso de uso y requerimientos
+
+### 1.1 Caso de uso
+
+SmartLoft es la maqueta de un monoambiente con dos objetos inteligentes que ahora se tratan como **productos separados**, como si el grupo fuera un proveedor que los vende por separado:
+
+- **Ventilación (placa 1, `smartloft-739264-vent`).** Un MQ-2 mide gas y humo en la cocina. En modo `auto`, si el índice supera `gas_high_pct`, un servo abre la ventana y un buzzer suena de forma intermitente; al bajar de `gas_low_pct` la ventana se cierra y el buzzer se calla. La regla funciona en la placa, aun sin Internet.
+- **Iluminación (placa 2, `smartloft-739264-lights`).** Cinco luces por zona (cocina, habitación, sala, baño y escritorio), con nombres que el usuario cambia por voz, y un PIR en la entrada que enciende un LED de presencia.
+
+Una casa puede tener uno de los dos productos o ambos. Alexa es la única aplicación que los controla. Cada placa se conecta a la red del usuario desde un portal WiFi, sin reprogramarla.
+
+### 1.2 Cambios respecto a la Práctica 4
+
+| Pedido | Qué cambió | Dónde |
+|---|---|---|
+| F1: renombrar las luces por voz | La identidad de cada luz (clave del Shadow, pin, atributo de DynamoDB) no cambia; su nombre es un dato que se guarda en la NVS de la placa y se reporta en `light_names` | §3.4 |
+| F2: productos separados | Vinculación de la casa y de cada producto por separado; mensaje propio si se pide algo de un producto no vinculado | §2.6 |
+| F3: portal WiFi (RF16) | `tzapu/WiFiManager@2.0.17`; las credenciales del WiFi ya no están en el firmware | §3.1 |
+| F4: buzzer de alarma | Módulo buzzer en la placa 1, intermitente durante la alarma de gas en `auto` | §3.3 |
+| F5: hardware nuevo | Pines de las luces según el cableado de la maqueta (`light_dining` → `light_desk`), luces amarillas y LED blanco de estado en la placa 1 | §2.2 |
+| F6: LED de presencia | LED en GPIO33 de la placa 2, encendido mientras el PIR detecta a alguien | §3.5 |
+| RF17, RF18: reportes implementados | Exportación de DynamoDB y dashboard HTML con filtros por *Thing* y fechas | §2.7, §3.6 |
+| RF19: observaciones de la P4 | Tabla con la acción y la evidencia de cada una | §6 |
+
+### 1.3 Requerimientos funcionales
+
+RF1–RF14 son los de la P4 ([Informe_P4 §1.4](Informe_P4.md#14-requerimientos-funcionales)), ahora con las zonas nuevas y la vinculación por producto. RF15 (mockups) queda reemplazado por RF17.
+
+| ID | Requisito | Criterio observable |
+|---|---|---|
+| RF16 | WiFi parametrizable con portal cautivo | Sin red guardada, o si no logra conectarse, la placa abre el AP `smartloft-739264-<placa>` con contraseña; las credenciales guardadas sobreviven a un reinicio; el portal se reabre manteniendo BOOT 3 s o tras 120 s sin la red guardada, sin reprogramar |
+| RF17 | Reportes implementados con datos reales | [reports/dashboard.html](reports/dashboard.html) lee los ítems de `smartloft-data`, con filtros por *Thing* y por rango de fechas y ocho indicadores ligados a una decisión (§2.7) |
+| RF18 | Flujo DynamoDB → reportes documentado y con frecuencia declarada | Exportación de solo lectura a `reports/data/data.js`; la página se recarga cada 60 s; actualidad declarada ≤ 120 s (§3.6) |
+| RF19 | Observaciones de la revisión de la P4 | Una fila por observación con su acción y su evidencia (§6) |
+
+<!-- Completar (Andrés): requisitos de F1 y F2 del lado de la skill (renombrar por voz, vinculación por producto), con su criterio observable. -->
+
+### 1.4 Requerimientos no funcionales
+
+RNF1–RNF12 son los de la P4 ([Informe_P4 §1.5](Informe_P4.md#15-requerimientos-no-funcionales)). Se agregan:
+
+| ID | Atributo | Valor declarado | Cómo se mide | Prueba |
+|---|---|---|---|---|
+| RNF-PF1 | Estabilidad del sistema completo | ≥ 30 min continuos con 0 reinicios, integridad ≥ 99 % por `seq` y latencia de almacenamiento ≤ 5 s; el periodo se ve en el dashboard | `analyze_log.py` con `--dynamo` | PF-A07 |
+| RNF-PF2 | Configuración de red | Configuración con el portal ≤ 120 s; con contraseña incorrecta el portal sigue abierto; E1 actúa con el portal abierto | Log (`WIFI_PORTAL_OPEN` → `WIFI_CONNECTED`) y cronómetro | PF-A01 |
+| RNF-PF3 | Actualidad de los reportes | ≤ 120 s desde que el ítem se guarda (`storedTs`) hasta que aparece en el dashboard | Reloj de la PC contra `storedTs` | PF-A08 |
+| RNF-PF4 | Costo ampliado | La exportación y el dashboard suman a B04 sin salir de la capa gratuita | Lecturas de DynamoDB de la exportación | PF-B03 |
+| RNF-PF5 | Indicadores en el Edge | Alarma → buzzer y PIR → LED de presencia en ≤ 100 ms; el buzzer nunca suena en `manual` | `millis()` de la placa | PF-A02, PF-A03 |
+| RNF-PF6 | Muestreo del gas sin Internet | Hueco máximo entre `GAS_SAMPLE` < 3 s mientras fallan los intentos de MQTT (en la P4: 10.8 s) | `millis()` de la placa 1 | PF-A10 |
+
+---
+## 2. Análisis y diseño
+
+### 2.1 Arquitectura del sistema
+
+```text
+Usuario → Alexa → Lambda de la skill → smartloft-user-thing (casa y productos vinculados)
+                                     → Shadow -vent   ⇄ Placa 1 (MQTT/TLS) → MQ-2, servo, buzzer
+                                     → Shadow -lights ⇄ Placa 2 (MQTT/TLS) → 5 luces, PIR, LED de presencia
+Shadows → reglas de AWS IoT → Lambda de datos   → smartloft-data → exportación → reports/dashboard.html
+                            → Lambda de control → Shadow -vent (C1: vuelve a automático)
+Celular del usuario → AP de la placa (portal WiFi) → red de la casa
+```
+
+<!-- Completar (Andrés): diagrama de arquitectura actualizado (imagen en docs/img/) con F2 y el rol de solo lectura de la exportación. -->
+
+### 2.2 Diagrama de circuito
+
+Esquemáticos: [placa 1](docs/img/esquematico_vent.svg) y [placa 2](docs/img/esquematico_lights.svg). Los pines son los de [config_vent.h](include/config_vent.h) y [config_lights.h](include/config_lights.h).
+
+![Placa 1](docs/img/esquematico_vent.svg)
+
+![Placa 2](docs/img/esquematico_lights.svg)
+
+| Placa | Pin | Conexión | Cambio respecto a la P4 |
+|---|---|---|---|
+| 1 | D34 | MQ-2 AO por el divisor 10 kΩ / 15 kΩ y el filtro de 100 nF | — |
+| 1 | D13 | Servo SG90 (señal) | — |
+| 1 | D32 | LED de gas → 220 Ω → GND | — |
+| 1 | D25 | Buzzer, entrada I/O (suena con LOW) | Antes reservado |
+| 1 | D33 | VCC del buzzer, en HIGH fijo | Nuevo |
+| 1 | D26 | LED blanco de estado → 220 Ω → GND | Nuevo |
+| 2 | GPIO23 / 22 / 21 / 19 / 18 | Luces de cocina / habitación / sala / baño / escritorio | Cocina, habitación y escritorio cambiaron de pin; el comedor desapareció |
+| 2 | GPIO26 | PIR AM312 OUT | — |
+| 2 | GPIO33 | LED de presencia → 220 Ω → GND | Nuevo |
+| 2 | GPIO32 | LED blanco de estado → 220 Ω → GND | — |
+
+**Buzzer.** Es un módulo activo de 3 pines que suena con LOW. Con su VCC a 5 V, un HIGH de 3.3 V en la entrada no alcanzaba para silenciarlo: sonaba apenas tenía energía. El pin 3V3 de la placa 1 queda tapado por la protoboard, así que el VCC del módulo sale de D33, que el firmware pone en HIGH al arrancar con la máxima capacidad de corriente (`GPIO_DRIVE_CAP_3`). El orden importa: primero se deja la entrada en el nivel de silencio y después se le da energía, para que el módulo nunca vea un nivel que lo haga sonar ([AlarmBuzzer.cpp](src/vent/AlarmBuzzer.cpp)). Por el mismo motivo, el LED de estado de la placa 1 quedó en D26 y no en D33, como decía el plan inicial.
+
+**Corriente de las luces.** Las luces pasaron a LEDs amarillos: I ≈ (3.3 − 2.1) V / 220 Ω ≈ 5.5 mA con la Vf típica de 2.0 a 2.2 V, dentro de lo que entrega un GPIO.
+
+<!-- Completar: corriente medida con el multímetro en una luz amarilla y en el LED de presencia; fotos de la maqueta en docs/img/. -->
+
+### 2.3 Diagrama de estados de arranque y red
+
+Las dos placas usan la misma clase de conexión ([WifiConnection](lib/SmartObjectCore/WifiConnection.cpp)) y el mismo cliente del Shadow ([ShadowClient](lib/SmartObjectCore/ShadowClient.cpp)). La lógica del Edge (E1–E3, buzzer, LEDs) corre en todos los estados, porque el bucle nunca espera a la red.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Arranque
+    Arranque --> RedGuardada: hay red guardada
+    Arranque --> Portal: sin red guardada
+    RedGuardada --> WiFiConectado: conecta (≤ 10 s)
+    RedGuardada --> Portal: no conecta
+    Portal --> WiFiConectado: credenciales correctas
+    Portal --> Portal: contraseña incorrecta
+    Portal --> SinWiFi: 180 s sin guardar
+    Portal --> WiFiConectado: vuelve la red guardada
+    SinWiFi --> WiFiConectado: reintento cada 10 s
+    SinWiFi --> Portal: 120 s sin la red guardada
+    WiFiConectado --> SinWiFi: se pierde la red
+    WiFiConectado --> Portal: BOOT 3 s
+
+    state WiFiConectado {
+        [*] --> ResolverDNS: sin IP guardada
+        [*] --> ConectarTLS: IP guardada
+        ResolverDNS --> ConectarTLS: IP obtenida
+        ResolverDNS --> Espera: falla
+        ConectarTLS --> EnLinea: TLS y MQTT CONNECT
+        ConectarTLS --> Espera: falla
+        Espera --> ConectarTLS: 5, 10, 20 y 30 s
+        Espera --> ResolverDNS: sin IP, o 5 fallos seguidos con la IP
+        EnLinea --> Espera: se pierde MQTT
+    }
+```
+
+| Transición | Línea del log | Constante |
+|---|---|---|
+| Se abre el portal | `WIFI_PORTAL_OPEN ap=… reason=no_saved_network\|connect_failed\|network_unavailable\|button` | `portal::TIMEOUT_S = 180`, `portal::BUTTON_HOLD_MS = 3000`, `portal::REOPEN_AFTER_DISCONNECT_MS = 120000` |
+| Se envía el formulario | `WIFI_CREDENTIALS_SUBMITTED`, luego `WIFI_CREDENTIALS_SAVED ssid=…` o `WIFI_CREDENTIALS_FAILED` | `portal::CONNECT_TIMEOUT_S = 10` |
+| Se cierra el portal | `WIFI_PORTAL_CLOSED reason=connected\|timeout` | — |
+| Reintento a la red guardada | `WIFI_CONNECTING ssid=…` | `network::WIFI_RETRY_INTERVAL_MS = 10000` |
+| DNS del endpoint | `MQTT_DNS`, `MQTT_DNS_OK dns_ms=…` | `network::DNS_REFRESH_AFTER_FAILURES = 5` |
+| Intento de MQTT | `MQTT_TIMING tls_ms=… mqtt_ms=… blocked_ms=…` o `MQTT_CONNECT_FAILED stage=dns\|tls\|mqtt … next_retry_ms=…` | `network::MQTT_RETRY_INTERVAL_MS = 5000`, `network::MQTT_RETRY_MAX_INTERVAL_MS = 30000`, `network::TLS_CONNECT_TIMEOUT_S = 3` |
+
+Las constantes están en [config_common.h](include/config_common.h).
+
+**Por qué el portal se cierra solo cuando vuelve la red guardada.** Si el portal se abrió porque la red desapareció (por ejemplo, el router se reinició), no tiene sentido obligar al usuario a configurarla de nuevo cuando vuelve. En cambio, si se abrió con el botón, el usuario quiere cambiar de red, y el portal sigue abierto hasta que guarde o pasen 180 s.
+
+### 2.4 Indicadores luminosos y sonoros
+
+| Indicador | Placa | Estado | Patrón |
+|---|---|---|---|
+| LED de estado (blanco) | 1 (D26) y 2 (GPIO32) | Portal abierto | Destello de 100 ms cada 1 s (tiene prioridad) |
+| | | Sin WiFi | Parpadeo de 200 ms |
+| | | WiFi sin MQTT | Parpadeo de 1000 ms |
+| | | En línea | Fijo |
+| LED de gas | 1 (D32) | Aire normal / alarma / sensor calentando | Apagado / encendido / parpadeo lento |
+| Buzzer | 1 (D25) | Alarma de gas en `auto` | 500 ms sonando, 500 ms en silencio |
+| LED de presencia | 2 (GPIO33) | El PIR detecta a alguien (`presence = true`) | Encendido |
+
+El patrón del portal es un destello corto para distinguirlo de los otros dos parpadeos aun a la distancia. El LED de presencia es un LED propio y no el de estado: con la placa conectada, el LED de estado queda fijo y una presencia no se notaría.
+
+### 2.5 Cambios en los documentos Shadow
+
+| Shadow | Clave | Antes (P4) | Ahora |
+|---|---|---|---|
+| `-lights` | `light_dining` | Luz del comedor (GPIO23) | Ya no existe |
+| `-lights` | `light_desk` | — | Luz del escritorio (GPIO18), `"on"`/`"off"` |
+| `-lights` | `light_names` | — | En `desired` y `reported`: `{"light_kitchen": "cocina", "light_bedroom": "habitación", "light_living": "sala", "light_bathroom": "baño", "light_desk": "escritorio"}` |
+| `-lights` | `event` | — | Nuevo valor `light_names_changed` |
+| `-vent` | `buzzer` | — | Solo en `reported`, `"on"`/`"off"` |
+
+Las claves de las luces son semánticas y fijas: renombrar "sala" a "salón" cambia `light_names.light_living`, pero la luz sigue siendo `light_living` en el Shadow, en DynamoDB y en los reportes.
+
+### 2.6 Productos separados y skill de Alexa
+
+<!-- Completar (Andrés): F2 (vinculación de la casa y de cada producto, tabla smartloft-user-thing, mensajes por producto, las cuatro combinaciones) y F1 en la skill (intent de renombre, cómo reconoce Alexa un nombre libre, resolución de "prende el salón" contra light_names). -->
+
+### 2.7 Diseño de reportes
+
+Los mockups de la P4 ([docs/mockups/](docs/mockups/)) pasaron a un dashboard implementado. Cada indicador responde una pregunta y apoya una decisión:
+
+| Indicador | Pregunta | Decisión que apoya | Cómo se calcula con los ítems de `smartloft-data` |
+|---|---|---|---|
+| Alarmas de gas por día y pico | ¿Hay una fuga recurrente? ¿Los umbrales están bien? | Revisar la instalación si se repiten o el pico pasa del 60 %; subir `gas_high_pct` si hay muchas alarmas cortas apenas sobre el umbral | Conteo de `gas_alarm_on` por día local y `max(gasPct)` del día |
+| Últimas alarmas | ¿Cuánto duró cada una y quién abrió la ventana? | Ver si el modo `manual` deja alarmas sin ventilar | `gas_alarm_on` emparejado con el siguiente `gas_alarm_off` del mismo *Thing*; `origin` del primer `window_changed` a `open` entre los dos |
+| Tiempo con la ventana abierta | ¿Cuánto se ventiló? | Contrastar con las alarmas | Suma de los intervalos con `window = open` |
+| Tiempo en modo manual | ¿Cuánto tiempo estuvo desactivada la regla automática? | Si es alto, revisar por qué el usuario apaga el automático | Suma de los intervalos con `mode = manual` y su porcentaje del tiempo con datos |
+| Intervenciones de la Nube (C1) | ¿Cuántas veces tuvo que intervenir la Nube? | Si son frecuentes, dejar la ventilación en `auto` | `mode_changed` con `origin = cloud` |
+| Tiempo encendido por luz, con su nombre vigente | ¿Qué luces se quedan encendidas? | Apagar por voz las que acumulan horas | Suma de los intervalos con la luz en `on`; nombre de `lightNames` vigente al final del rango |
+| Presencias por hora del día | ¿Cuándo se usa la entrada? | Cruzar con las luces encendidas sin presencia | `presence_detected` por hora local |
+| Eventos por origen | ¿Quién cambia el estado: el usuario, la placa o la Nube? | Ver cuánto se usa la voz frente a la automatización | Conteo de eventos por `origin` (`voice`, `edge`, `cloud`, `boot`) |
+| Última conexión por placa (O8) | ¿Alguna placa dejó de reportar? | Revisar la placa antes de confiar en sus datos | `max(storedTs)` por *Thing*; «sin conexión» si pasaron más de 150 s (2.5 heartbeats) antes de la exportación |
+
+**Tiempo en un estado.** Cada reporte trae el estado completo de su placa, así que el estado de un ítem vale hasta el siguiente ítem del mismo *Thing*. Si entre dos ítems pasan más de 150 s, la placa no estaba reportando y el estado no se extiende a ese hueco: el tiempo sin datos no se cuenta como tiempo en ningún estado.
+
+**Filtros.** *Thing* (una placa o las dos) y rango de fechas, con atajos de última hora, 24 h, 7 días y todo el periodo exportado. Con un solo producto vinculado, las tarjetas del otro muestran que no está en el filtro. Los filtros quedan en la URL, así que la recarga automática los conserva.
+
+---
+## 3. Desarrollo e implementación
+
+### 3.1 Portal WiFi con WiFiManager
+
+- **Librería.** `tzapu/WiFiManager@2.0.17`, fijada en [platformio.ini](platformio.ini). La clase propia de la P4 se llamaba `WifiManager` y chocaba con el header de la librería en sistemas de archivos que no distinguen mayúsculas, así que primero se renombró a `WifiConnection`, en un commit aparte (`0346685`).
+- **No bloqueante.** `setConfigPortalBlocking(false)` y `process()` en cada vuelta del bucle; con el portal abierto, E1, el buzzer y los LEDs siguen funcionando. El único bloqueo es el intento de conexión al enviar el formulario, limitado a `portal::CONNECT_TIMEOUT_S = 10` s, por debajo del watchdog de 30 s.
+- **Menú reducido.** Solo "wifi", "info" y "exit": desde el portal no se puede borrar la placa ni cargar otro firmware.
+- **Contraseña del AP.** `PORTAL_PASSWORD` en `secrets_*.h`, distinta por placa y fuera del repositorio. El nombre del AP es `smartloft-<LINK_CODE>-vent` o `-lights`, igual al *Thing*.
+- **Contraseña incorrecta.** WiFiManager solo llama al callback de guardado si la red aceptó la contraseña. Para que el rechazo quede en el log, un callback previo marca el envío (`WIFI_CREDENTIALS_SUBMITTED`) y, si después de `process()` la placa no está conectada, se registra `WIFI_CREDENTIALS_FAILED`.
+
+```cpp
+if (portalActive_) {
+  portal_.process();  // Tries a sent network synchronously, within this call.
+  if (credentialsSubmitted_) {
+    credentialsSubmitted_ = false;
+    if (WiFi.status() != WL_CONNECTED) {
+      // Wrong password or network out of reach: the portal stays open.
+      EventLog::record("WIFI_CREDENTIALS_FAILED");
+    }
+  }
+}
+```
+
+Archivos: [WifiConnection.h](lib/SmartObjectCore/WifiConnection.h), [WifiConnection.cpp](lib/SmartObjectCore/WifiConnection.cpp), [StatusLed.cpp](lib/SmartObjectCore/StatusLed.cpp) y el espacio de nombres `portal` de [config_common.h](include/config_common.h).
+
+### 3.2 Conexión MQTT sin bloqueos largos (D-08)
+
+En la P4, PubSubClient conectaba de forma sincrónica: sin Internet, cada intento bloqueaba el bucle unos 7 s y el gas quedó hasta 10.8 s sin muestrear (A09). Se recomendó corregirlo desde la P3. Los cambios ([ShadowClient.cpp](lib/SmartObjectCore/ShadowClient.cpp)):
+
+1. **El DNS es una llamada aparte y su resultado se guarda.** La IP del endpoint se resuelve una vez y se reutiliza; la conexión TLS se hace contra esa IP, enviando igual el nombre del endpoint para SNI. Tras 5 fallos seguidos con la IP guardada se vuelve a resolver, por si cambió.
+2. **Límite de TCP de 3 s** (antes 8 s). Con Internet, la conexión con AWS toma mucho menos.
+3. **Espera creciente entre intentos:** 5, 10, 20 y luego 30 s. Vuelve a 5 s al conectar, y el primer intento después de recuperar el WiFi sale de inmediato.
+4. **Tiempo de cada etapa en el log** (`dns_ms`, `tls_ms`, `mqtt_ms`, `blocked_ms`), que es lo que se mide en PF-A10.
+
+La llamada más larga posible queda en 21 s (TCP 3 + TLS 8 + MQTT 10); el DNS va solo, con el límite de 14 s de lwIP. Las dos quedan por debajo del watchdog de 30 s.
+
+**Limitación.** Si la placa arranca sin Internet, todavía no tiene la IP guardada y cada intento espera la respuesta del DNS. La solución completa es mover la conexión a una tarea de FreeRTOS (§8).
+
+<!-- Completar con PF-A10: hueco máximo entre GAS_SAMPLE y blocked_ms, antes (log A09 de la P4: 10 809 ms) y después. -->
+
+### 3.3 Buzzer de alarma
+
+[AlarmBuzzer](src/vent/AlarmBuzzer.cpp) es un `DeviceComponent` más de la placa 1. No decide nada por su cuenta: pregunta a `VentilationController` si debe sonar.
+
+```cpp
+bool buzzerShouldSound() const { return gasAlarm_ && settings_.mode == VentMode::kAuto; }
+```
+
+| Situación | Buzzer | Por qué |
+|---|---|---|
+| `auto` y alarma de gas | Suena | `gasAlarm_` y `auto` |
+| `auto` y la alarma se apaga (≤ `gas_low_pct`) | Se calla | Ya no hay alarma |
+| `manual`, con o sin alarma | No suena nunca | El usuario tomó el control |
+| De `auto` a `manual` con la alarma activa | Se calla | Deja de ser `auto` |
+| De `manual` a `auto` con la alarma activa (voz o C1) | Empieza a sonar | La condición vuelve a cumplirse |
+| Calentamiento del sensor (E2) | No suena | No hay alarma durante el calentamiento |
+| Sin Internet | Funciona igual | Es lógica del Edge |
+
+El patrón es intermitente, `buzzer::ON_MS = 500` y `buzzer::OFF_MS = 500` ([config_vent.h](include/config_vent.h)), con `millis()` y sin `delay()`. El estado se reporta como `buzzer: "on"/"off"`. Los cambios quedan en el log como `BUZZER_ON` y `BUZZER_OFF`.
+
+### 3.4 Nombres de las luces
+
+- **Validación en la placa** ([LightNames.cpp](src/lights/LightNames.cpp)), además de la que haga la skill: de 2 a 20 caracteres; letras (incluidas á, é, í, ó, ú, ü, ñ), dígitos, espacio y guion; no puede ser "todas"; único dentro del *Thing*, comparado sin mayúsculas ni tildes (la ñ se conserva). Los espacios sobrantes se recortan. Las constantes están en `config::light_names` de [config_lights.h](include/config_lights.h).
+- **Atómico.** Si un nombre del documento no es válido, no se aplica ninguno: `COMMAND_REJECTED reason=… key=light_names light=…`. En los dos casos la clave `light_names` se borra de `desired`.
+- **Persistencia.** [LightNameStore](src/lights/LightNameStore.cpp) guarda los nombres en la NVS, y solo escribe si cambiaron, como los umbrales de la P4 (E3). Al arrancar: `LIGHT_NAMES_LOADED stored=N`.
+- **Reporte.** Cada reporte de la placa 2 trae los cinco nombres en `light_names`; un cambio se reporta con `event = light_names_changed` y su `origin`.
+
+### 3.5 LED de presencia
+
+[PresenceIndicatorLed](src/lights/PresenceIndicatorLed.cpp) sigue al estado de presencia del PIR (`PresenceSensor::isPresent()`), que ya incluye la retención de 10 s de la P4: se enciende con `presence_detected` y se apaga con `presence_cleared`. Log: `PRESENCE_LED_ON` y `PRESENCE_LED_OFF`. No es un actuador del Shadow: no se manda por voz ni se reporta aparte, porque `presence` ya está en `reported`.
+
+### 3.6 Implementación de los reportes
+
+```text
+smartloft-data ──(Query de solo lectura)──> tools/export_dynamo.py ──> reports/data/data.js ──> reports/dashboard.html
+```
+
+- **Datos.** `data.js` define `window.SMARTLOFT_DATA = {exportedAt, source, items}`, con los ítems tal como los guarda la Lambda de datos. Es un script y no un JSON para que la página también abra con doble clic (`file://`), donde el navegador bloquea `fetch()` de archivos locales. [tools/csv_to_data_js.py](tools/csv_to_data_js.py) genera el mismo archivo desde el CSV que descarga la consola de DynamoDB.
+- **Página.** [dashboard.html](reports/dashboard.html), [dashboard.js](reports/dashboard.js) y [dashboard.css](reports/dashboard.css): HTML, CSS y SVG sin librerías externas ni claves; el diseño es el de los mockups de la P4. Detecta las luces por el nombre del atributo (`light*`), así que funciona con los datos viejos (`lightDining`) y los nuevos (`lightDesk`).
+- **Frecuencia (RF18).** La página se recarga cada 60 s y vuelve a cargar `data.js` con un parámetro distinto en cada recarga, para no leer una copia vieja de la caché. Si la exportación tiene más de 2 minutos, el aviso de arriba se pone en rojo.
+
+<!-- Completar (Andrés): export_dynamo.py (consulta por thingName y rango de fechas, modo --watch 60, perfil y política de solo lectura en aws/), y la captura del AccessDenied de un PutItem con ese perfil. -->
+
+<!-- Completar con PF-A07/PF-A08: captura del dashboard con los datos del periodo de estabilidad y la actualidad medida. -->
+
+### 3.7 Nube y skill
+
+<!-- Completar (Andrés): cambios en las Lambdas (light_desk, light_names, buzzer, vinculación por producto), modelo de interacción, políticas mínimas aplicadas (O2) y exportación de lo desplegado en aws/ y alexa/. -->
+
+### 3.8 Credenciales y secretos
+
+- `include/secrets_*.h` y los certificados están en `.gitignore`; el repositorio solo tiene las plantillas `secrets_*.example.h`. Las credenciales del WiFi ya no existen en el firmware: el único secreto nuevo es `PORTAL_PASSWORD`.
+- [check_secrets.py](tools/check_secrets.py) busca claves privadas, certificados, claves de acceso de AWS, cuentas en ARNs, el endpoint de IoT y contraseñas del WiFi o del portal, en los archivos y en todo el historial.
+- El endpoint que aparecía en tres logs de la P4 se reemplazó por `xxxxxxxx-ats.iot.us-east-2.amazonaws.com` (`20e4c15`). Sigue en el historial (§6, O3).
+
+### 3.9 Compilación y carga
+
+```powershell
+pio run -e vent -t upload
+pio run -e lights -t upload
+```
+
+Primer arranque: la placa abre su portal; conectarse al AP `smartloft-739264-vent` (o `-lights`) con la contraseña del portal y elegir la red. Para cambiar de red después, mantener BOOT 3 s. Los entornos `vent_local_test` y `lights_local_test` reemplazan AWS por el puerto serie y se usan en las pruebas automáticas (§4).
+
+---
+## 4. Pruebas y validaciones
+
+Procedimiento completo de cada prueba: [docs/evidencias_pf/README.md](docs/evidencias_pf/README.md). Los logs se analizan con [analyze_log.py](tools/analyze_log.py), que imprime una línea por criterio con PASS, FAIL, NOT ENOUGH DATA o INFO.
+
+| Prueba | Qué valida | Método | Repeticiones | Criterio |
+|---|---|---|---|---|
+| PF-A01 | Portal WiFi (RF16, RNF-PF2) | Log serie + cronómetro | 10 configuraciones | ≤ 120 s; contraseña mala: el portal sigue abierto; credenciales persistentes; E1 con el portal abierto |
+| PF-A02 | Buzzer (F4, RNF-PF5) | `serial_check.py --board buzzer` con `vent_local_test`, luego gas real | 10 ciclos de las 7 situaciones | ≤ 100 ms; nunca suena en `manual` |
+| PF-A03 | LED de presencia (F6, RNF-PF5) | Log serie + video | 10 pasadas | ≤ 100 ms al encender y al apagar |
+| PF-A04 | Renombrar luces por voz (F1) | Simulador de Alexa + Shadow | Cada frase y cada regla | 100 % de las frases |
+| PF-A05 | Productos separados (F2) | Simulador + pruebas unitarias | 4 combinaciones × intents | Mensaje correcto en cada una |
+| PF-A06 | C1 (O4) | Log de la placa 1 + CloudWatch | 10 | ≤ 5000 ms; frías y calientes por separado |
+| PF-A07 | Estabilidad del sistema completo (RNF-PF1) | `analyze_log.py --dynamo` | ≥ 30 min | 0 reinicios, integridad ≥ 99 %, latencia ≤ 5 s |
+| PF-A08 | Actualidad de los reportes (RNF-PF3) | `storedTs` → aparición en el dashboard | 10 | ≤ 120 s |
+| PF-A09 | Regresión (E1, voz, reconexión) | Como A03–A05 y A09 de la P4 | E1 ×10, reconexión ×3 | Criterios de la P4 |
+| PF-A10 | Bloqueo sin Internet (O1, RNF-PF6) | Log de la placa 1, antes y después | ≥ 10 intentos | Hueco máximo < 3 s |
+| PF-B01 | Pruebas unitarias de las Lambdas | `python -m unittest discover -s lambda/tests -v` | — | 100 % pasan |
+| PF-B02 | Secretos (O3) | `check_secrets.py` después del último commit | — | 0 hallazgos en los archivos |
+| PF-B03 | Costo ampliado (RNF-PF4) | B04 + lecturas de la exportación | — | Capa gratuita |
+
+<!-- Completar: una subsección por prueba con fecha y hora, responsable, commit, tabla de mediciones (n, mín., máx., promedio), veredicto y enlace a su carpeta en docs/evidencias_pf/. Los resultados negativos van con su causa. -->
+
+---
+## 5. Resultados
+
+<!-- Completar con los datos reales: 5.1 declarado frente a medido (RNF-PF1 a RNF-PF6 y regresión de la P4); 5.2 requerimientos funcionales; 5.3 indicadores obtenidos del dashboard con el periodo de PF-A07; 5.4 análisis crítico. -->
+
+---
+## 6. Observaciones de la revisión de la P4 (RF19)
+
+| # | Observación | Acción | Evidencia |
+|---|---|---|---|
+| O1 | Sin Internet, la conexión MQTT bloqueaba el bucle unos 7 s y el gas quedó hasta 10.8 s sin muestrear (D-08) | DNS en una llamada aparte con la IP guardada, límite de TCP de 3 s, espera creciente entre intentos y tiempo de cada etapa en el log (§3.2) | Commit `008d7f8`; PF-A10 antes y después |
+| O2 | Políticas mínimas escritas pero no aplicadas | <!-- Completar (Andrés) --> | <!-- Completar (Andrés) --> |
+| O3 | `check_secrets` se corrió antes de subir tres logs que contenían el endpoint | Se reemplazó el endpoint en los tres logs (61 líneas) y se volvió a correr `check_secrets` después del último commit. El endpoint sigue en dos commits de la P4 (`467c6a3`, `93cea4f`) y en las líneas borradas del commit que lo reemplazó (`20e4c15`): no se reescribió el historial porque eso cambia los hashes y borra la evidencia de autoría. Según la revisión, el endpoint no es una credencial: sin el certificado y la clave de una placa no da acceso | Commit `20e4c15`; salida de `check_secrets` en PF-B02 (0 hallazgos en los archivos, 3 en el historial, con esta causa) |
+| O4 | C1 medido solo dos veces | <!-- Completar (Andrés) --> | PF-A06 |
+| O5 | Segundo usuario probado sin otra cuenta de Alexa | <!-- Completar (Andrés) --> | PF-A05 |
+| O6 | Los comentarios del código citaban una "technical guide" que no está en el repositorio | Se quitaron las citas en 12 archivos de `include/`, `lib/`, `src/`, `lambda/` y `tools/` | Commit `9ec1d9f` |
+| O7 | Ángulo del servo no medido | <!-- Completar (Andrés) --> | <!-- Completar --> |
+| O8 | Una placa que dejaba de reportar solo se notaba al preguntar | Indicador "última conexión por placa" en el dashboard: «sin conexión» si no reportó en los 150 s previos a la exportación (§2.7) | Commit `86410ec`; captura del dashboard en PF-A07 |
+| O9 | Trabajo concentrado en las últimas horas | Un commit por tarea, del integrante que la hizo, desde el inicio del proyecto final. No se atendió del todo: el proyecto se hizo con un día de plazo efectivo | Historial de commits |
+
+---
+## 7. Conclusiones
+
+<!-- Completar al final, con los números de §5. -->
+
+## 8. Recomendaciones
+
+- Mover la conexión MQTT a una tarea de FreeRTOS, para que ni el primer DNS sin Internet bloquee el bucle (§3.2).
+<!-- Completar: el resto, según los resultados. -->
+
+## 9. Anexos
+
+- Evidencias del proyecto final: [docs/evidencias_pf/](docs/evidencias_pf/)
+- Esquemáticos: [docs/img/esquematico_vent.svg](docs/img/esquematico_vent.svg), [docs/img/esquematico_lights.svg](docs/img/esquematico_lights.svg)
+- Mockups de la P4: [docs/mockups/](docs/mockups/)
+- Dashboard: [reports/dashboard.html](reports/dashboard.html)

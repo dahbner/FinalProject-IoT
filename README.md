@@ -1,4 +1,4 @@
-# SmartLoft: monoambiente inteligente — SIS-234, Práctica 4
+# SmartLoft: monoambiente inteligente — SIS-234, Proyecto Final
 
 Maqueta de un monoambiente con **dos objetos inteligentes** conectados a AWS IoT Core:
 
@@ -15,6 +15,8 @@ Shadows → reglas de AWS IoT → Lambda de datos   → DynamoDB (histórico)
                             → Lambda de control → Shadow -vent (vuelve a automático)
 ```
 
+- **Informe del proyecto final:** [Informe_Proyecto_Final.md](Informe_Proyecto_Final.md)
+- **Evidencia del proyecto final:** [docs/evidencias_pf/](docs/evidencias_pf/)
 - **Informe técnico de la Práctica 4:** [Informe_P4.md](Informe_P4.md)
 - **Informe de la Práctica 3** (sin cambios): [Informe.md](Informe.md). El código que describe ese informe está en el tag [`p3-final`](https://github.com/Andres004/FourthProject-AWS-IoT/tree/p3-final) (commit `73fed14`): los enlaces de `Informe.md` a `src/`, `lambda/` e `include/config.h` corresponden a esa versión, porque en la P4 el código se reorganizó.
 - **Evidencia de cada prueba:** [docs/evidencias_p4/](docs/evidencias_p4/)
@@ -29,7 +31,7 @@ Shadows → reglas de AWS IoT → Lambda de datos   → DynamoDB (histórico)
 | ESP32-DevKitC (38 pines) — placa 2 | Python 3.11 o más reciente (para los scripts) |
 | Sensor MQ-2 (módulo con salida AO) y servo SG90 | Cuenta de AWS (región `us-east-2`, Ohio) |
 | Sensor PIR AM312 | Cuenta de Amazon Developer (Alexa Developer Console) |
-| 5 LEDs blancos con resistencias de 220 Ω, un LED indicador de gas, un LED de presencia y dos LEDs de conexión (uno por placa) | Una red WiFi de 2.4 GHz (un solo hotspot para las dos placas) |
+| 5 LEDs amarillos (luces) y 4 LEDs indicadores (gas, presencia y uno de conexión por placa), cada uno con 220 Ω | Una red WiFi de 2.4 GHz (un solo hotspot para las dos placas) |
 | Divisor de 10 kΩ / 15 kΩ y capacitor de 100 nF para el MQ-2 | |
 | Módulo buzzer activo de 3 pines (se activa con LOW) | |
 | Fuente de 5 V / 2 A para el servo y el MQ-2, y un capacitor de 1000 µF / 10 V | |
@@ -76,7 +78,7 @@ Cada placa necesita su propio *Thing* y su propio certificado: `smartloft-739264
 
 ### 3.2 Firmware de las placas
 
-1. Copia `include/secrets_vent.example.h` como `include/secrets_vent.h` y `include/secrets_lights.example.h` como `include/secrets_lights.h`. Completa en cada uno el WiFi, el endpoint de AWS IoT, el certificado raíz (`AmazonRootCA1.pem`) y **el certificado y la clave privada de esa placa**. **Nunca subas los `secrets_*.h` ni los certificados al repositorio**: están en `.gitignore`.
+1. Copia `include/secrets_vent.example.h` como `include/secrets_vent.h` y `include/secrets_lights.example.h` como `include/secrets_lights.h`. Completa en cada uno la contraseña del portal WiFi (`PORTAL_PASSWORD`), el endpoint de AWS IoT, el certificado raíz (`AmazonRootCA1.pem`) y **el certificado y la clave privada de esa placa**. **Nunca subas los `secrets_*.h` ni los certificados al repositorio**: están en `.gitignore`.
 2. Si usas otros *Things*, cambia `LINK_CODE` en [include/config_common.h](include/config_common.h) (`smartloft-<LINK_CODE>-vent` / `-lights`).
 3. Antes de la primera carga de la placa 1, pon en [include/config_vent.h](include/config_vent.h) los valores medidos: `gas::SUPPLY_MV` (tensión del bus de 5 V con carga), `gas::WARMUP_MS`, los umbrales por defecto y los ángulos de la ventana.
 4. Carga cada firmware en su placa y abre el monitor:
@@ -88,6 +90,8 @@ pio run -e vent -t upload -t monitor
 ```bash
 pio run -e lights -t upload -t monitor
 ```
+
+La primera vez, la placa abre su portal WiFi (`WIFI_PORTAL_OPEN`; el LED de estado da destellos cortos): conéctate desde el celular al AP `smartloft-739264-vent` o `-lights` con la contraseña del portal y elige la red. La red queda guardada; para cambiarla, mantén presionado BOOT 3 s.
 
 Al arrancar, el monitor muestra `LINK_CODE 739264`. Cuando aparecen `MQTT_CONNECTED` y `GET_RX`, la placa está en línea. La placa 1 no da alarmas mientras el MQ-2 se calienta (`GAS_READY` marca el final); la placa 2 ignora el PIR los primeros 30 s (`PIR_READY`).
 

@@ -33,10 +33,15 @@
           ],
           "samples": [
             "vincula mi casa con el código {code}",
+            "vincula mi casa con el codigo {code}",
             "vincular mi casa con el código {code}",
+            "vincular mi casa con el codigo {code}",
             "registra mi casa con el código {code}",
+            "registra mi casa con el codigo {code}",
             "cambia mi casa al código {code}",
-            "mi código es {code}"
+            "cambia mi casa al codigo {code}",
+            "mi código es {code}",
+            "mi codigo es {code}"
           ]
         },
         {
@@ -45,6 +50,7 @@
           "samples": [
             "desvincula mi casa",
             "elimina la vinculación",
+            "elimina la vinculacion",
             "desvincular mi casa",
             "desvincula todo"
           ]
@@ -92,11 +98,17 @@
           ],
           "samples": [
             "está encendida la luz de la {zone}",
+            "esta encendida la luz de la {zone}",
             "está encendida la luz del {zone}",
+            "esta encendida la luz del {zone}",
             "cómo está la luz de la {zone}",
+            "como esta la luz de la {zone}",
             "cómo está la luz del {zone}",
+            "como esta la luz del {zone}",
             "qué luces están encendidas",
-            "cómo están las luces"
+            "que luces estan encendidas",
+            "cómo están las luces",
+            "como estan las luces"
           ]
         },
         {
@@ -122,8 +134,11 @@
           "slots": [],
           "samples": [
             "cómo está la ventana",
+            "como esta la ventana",
             "está abierta la ventana",
+            "esta abierta la ventana",
             "está cerrada la ventana",
+            "esta cerrada la ventana",
             "estado de la ventana"
           ]
         },
@@ -135,7 +150,9 @@
             "hay gas",
             "hay humo en la cocina",
             "cómo está el aire",
-            "cuál es el nivel de gas"
+            "como esta el aire",
+            "cuál es el nivel de gas",
+            "cual es el nivel de gas"
           ]
         },
         {
@@ -150,7 +167,9 @@
             "activa el modo {mode}",
             "pon el modo {mode}",
             "pon la ventilación en {mode}",
+            "pon la ventilacion en {mode}",
             "pon la ventilación en modo {mode}",
+            "pon la ventilacion en modo {mode}",
             "cambia al modo {mode}"
           ]
         },
@@ -159,8 +178,11 @@
           "slots": [],
           "samples": [
             "en qué modo está la ventilación",
+            "en que modo esta la ventilacion",
             "qué modo tiene la ventilación",
-            "en qué modo está la ventana"
+            "que modo tiene la ventilacion",
+            "en qué modo está la ventana",
+            "en que modo esta la ventana"
           ]
         },
         {
@@ -187,8 +209,11 @@
           "slots": [],
           "samples": [
             "cuáles son los umbrales de gas",
+            "cuales son los umbrales de gas",
             "cuáles son los umbrales",
-            "qué umbrales tiene el gas"
+            "cuales son los umbrales",
+            "qué umbrales tiene el gas",
+            "que umbrales tiene el gas"
           ]
         },
         {
@@ -237,9 +262,13 @@
           "slots": [],
           "samples": [
             "qué dispositivos tengo",
+            "que dispositivos tengo",
             "qué productos tengo",
+            "que productos tengo",
             "qué tengo vinculado",
-            "cuáles son mis dispositivos"
+            "que tengo vinculado",
+            "cuáles son mis dispositivos",
+            "cuales son mis dispositivos"
           ]
         },
         {
@@ -272,6 +301,7 @@
             "el nuevo nombre es {newName}",
             "que se llame {newName}",
             "llámala {newName}",
+            "llamala {newName}",
             "ponle de nombre {newName}"
           ]
         },
@@ -280,6 +310,7 @@
           "slots": [],
           "samples": [
             "vuelve a los nombres de fábrica",
+            "vuelve a los nombres de fabrica",
             "restablece los nombres de las luces",
             "pon los nombres originales de las luces"
           ]
@@ -301,7 +332,8 @@
                 "value": "habitación",
                 "synonyms": [
                   "dormitorio",
-                  "cuarto"
+                  "cuarto",
+                  "habitacion"
                 ]
               }
             },
@@ -350,7 +382,8 @@
               "name": {
                 "value": "automático",
                 "synonyms": [
-                  "auto"
+                  "auto",
+                  "automatico"
                 ]
               }
             },
@@ -394,7 +427,8 @@
                 "value": "iluminación",
                 "synonyms": [
                   "luces",
-                  "las luces"
+                  "las luces",
+                  "iluminacion"
                 ]
               }
             },
@@ -404,7 +438,8 @@
                 "value": "ventilación",
                 "synonyms": [
                   "ventana",
-                  "sensor de gas"
+                  "sensor de gas",
+                  "ventilacion"
                 ]
               }
             }

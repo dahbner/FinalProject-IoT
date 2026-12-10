@@ -6,7 +6,7 @@
 
 #include "ShadowClientSettings.h"
 #include "ShadowTransport.h"
-#include "WifiManager.h"
+#include "WifiConnection.h"
 
 /**
  * @brief Connects to the classic Device Shadow using MQTT over TLS.
@@ -22,7 +22,7 @@ class ShadowClient : public ShadowTransport {
  public:
   using Settings = ShadowClientSettings;
 
-  ShadowClient(const WifiManager& wifi, const Settings& settings);
+  ShadowClient(const WifiConnection& wifi, const Settings& settings);
 
   void begin() override;
   void update(uint32_t nowMs) override;
@@ -38,7 +38,7 @@ class ShadowClient : public ShadowTransport {
   void onMessage(const char* topic, const uint8_t* payload, size_t length);
   void onGetRejected(const uint8_t* payload, size_t length);
 
-  const WifiManager& wifi_;
+  const WifiConnection& wifi_;
   const Settings settings_;
   WiFiClientSecure tlsClient_;
   mutable PubSubClient mqtt_;

@@ -3,7 +3,7 @@
 #include "EventLog.h"
 #include "config_common.h"
 
-ShadowClient::ShadowClient(const WifiManager& wifi, const Settings& settings)
+ShadowClient::ShadowClient(const WifiConnection& wifi, const Settings& settings)
     : wifi_(wifi), settings_(settings), mqtt_(tlsClient_) {}
 
 void ShadowClient::begin() {

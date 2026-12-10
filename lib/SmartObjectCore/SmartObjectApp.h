@@ -13,7 +13,7 @@
 #include "ShadowReporter.h"
 #include "StatusLed.h"
 #include "TimeSync.h"
-#include "WifiManager.h"
+#include "WifiConnection.h"
 
 #ifdef LOCAL_TEST_MODE
 #include "SerialShadowClient.h"
@@ -59,7 +59,7 @@ class SmartObjectApp {
 
   DeviceComponent* const* components_;
   size_t componentCount_;
-  WifiManager wifi_;
+  WifiConnection wifi_;
   TimeSync timeSync_;
   HealthMonitor health_;
   StatusLed statusLed_;

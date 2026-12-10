@@ -5,13 +5,13 @@
 /**
  * @brief Keeps the WiFi station connected without blocking the main loop.
  */
-class WifiManager {
+class WifiConnection {
  public:
   /**
    * @param ssid Network name; must outlive this object.
    * @param password Network password; must outlive this object.
    */
-  WifiManager(const char* ssid, const char* password);
+  WifiConnection(const char* ssid, const char* password);
 
   /** Configures the station and starts the first connection attempt. */
   void begin();

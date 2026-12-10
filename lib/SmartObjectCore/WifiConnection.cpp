@@ -1,14 +1,14 @@
-#include "WifiManager.h"
+#include "WifiConnection.h"
 
 #include <WiFi.h>
 
 #include "EventLog.h"
 #include "config_common.h"
 
-WifiManager::WifiManager(const char* ssid, const char* password)
+WifiConnection::WifiConnection(const char* ssid, const char* password)
     : ssid_(ssid), password_(password) {}
 
-void WifiManager::begin() {
+void WifiConnection::begin() {
   WiFi.persistent(false);  // Avoid wearing the flash on every reconnection.
   WiFi.mode(WIFI_STA);
   WiFi.setSleep(false);  // Modem sleep would delay incoming Shadow deltas.
@@ -16,7 +16,7 @@ void WifiManager::begin() {
   startConnection(millis());
 }
 
-void WifiManager::update(uint32_t nowMs) {
+void WifiConnection::update(uint32_t nowMs) {
   const bool linkUp = WiFi.status() == WL_CONNECTED;
 
   if (linkUp != connected_) {
@@ -39,15 +39,15 @@ void WifiManager::update(uint32_t nowMs) {
   }
 }
 
-bool WifiManager::isConnected() const {
+bool WifiConnection::isConnected() const {
   return connected_;
 }
 
-uint32_t WifiManager::disconnections() const {
+uint32_t WifiConnection::disconnections() const {
   return disconnections_;
 }
 
-void WifiManager::startConnection(uint32_t nowMs) {
+void WifiConnection::startConnection(uint32_t nowMs) {
   lastAttemptMs_ = nowMs;
   EventLog::recordf("WIFI_CONNECTING", "ssid=%s", ssid_);
   WiFi.disconnect();

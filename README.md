@@ -31,7 +31,7 @@ Shadows → reglas de AWS IoT → Lambda de datos   → DynamoDB (histórico)
 | ESP32-DevKitC (38 pines) — placa 2 | Python 3.11 o más reciente (para los scripts) |
 | Sensor MQ-2 (módulo con salida AO) y servo SG90 | Cuenta de AWS (región `us-east-2`, Ohio) |
 | Sensor PIR AM312 | Cuenta de Amazon Developer (Alexa Developer Console) |
-| 5 LEDs amarillos (luces) y 4 LEDs indicadores (gas, presencia y uno de conexión por placa), cada uno con 220 Ω | Una red WiFi de 2.4 GHz (un solo hotspot para las dos placas) |
+| 5 LEDs amarillos (luces) y 3 LEDs indicadores (gas y conexión en la placa 1, presencia en la placa 2) y uno opcional de conexión en la placa 2, cada uno con 220 Ω | Una red WiFi de 2.4 GHz (un solo hotspot para las dos placas) |
 | Divisor de 10 kΩ / 15 kΩ y capacitor de 100 nF para el MQ-2 | |
 | Módulo buzzer activo de 3 pines (se activa con LOW) | |
 | Fuente de 5 V / 2 A para el servo y el MQ-2, y un capacitor de 1000 µF / 10 V | |
@@ -63,8 +63,8 @@ El divisor deja 5 V × 15 / 25 = **3.0 V** en GPIO34. **Antes de conectar el AO 
 | Luz del baño | GPIO19 | `L-BAN` |
 | Luz del escritorio | GPIO18 | `L-ESC` |
 | PIR AM312 | OUT → GPIO26; VCC → 3V3; GND → GND | `PIR` |
-| LED de presencia | GPIO33 → 220 Ω → LED → GND | Encendido mientras el PIR detecta presencia |
-| LED de estado de la conexión | GPIO32 → 220 Ω → LED → GND | Destello corto: portal WiFi abierto · Parpadeo rápido: sin WiFi · Parpadeo lento: sin AWS · Fijo: en línea |
+| LED de presencia (en la puerta) | GPIO32 → 220 Ω → LED → GND | Encendido fijo mientras el PIR detecta presencia; se apaga 10 s después del último movimiento |
+| LED de estado de la conexión (opcional, sin cablear en la maqueta) | GPIO33 → 220 Ω → LED → GND | Destello corto: portal WiFi abierto · Parpadeo rápido: sin WiFi · Parpadeo lento: sin AWS · Fijo: en línea |
 
 Esquemáticos: [placa 1](docs/img/esquematico_vent.svg) y [placa 2](docs/img/esquematico_lights.svg).
 
@@ -91,7 +91,7 @@ pio run -e vent -t upload -t monitor
 pio run -e lights -t upload -t monitor
 ```
 
-La primera vez, la placa abre su portal WiFi (`WIFI_PORTAL_OPEN`; el LED de estado da destellos cortos): conéctate desde el celular al AP `smartloft-739264-vent` o `-lights` con la contraseña del portal y elige la red. La red queda guardada; para cambiarla, mantén presionado BOOT 3 s.
+La primera vez, la placa abre su portal WiFi (`WIFI_PORTAL_OPEN`; el LED de estado, si está cableado, da destellos cortos): conéctate desde el celular al AP `smartloft-739264-vent` o `-lights` con la contraseña del portal y elige la red. La red queda guardada; para cambiarla, mantén presionado BOOT 3 s.
 
 Al arrancar, el monitor muestra `LINK_CODE 739264`. Cuando aparecen `MQTT_CONNECTED` y `GET_RX`, la placa está en línea. La placa 1 no da alarmas mientras el MQ-2 se calienta (`GAS_READY` marca el final); la placa 2 ignora el PIR los primeros 30 s (`PIR_READY`).
 

@@ -142,7 +142,7 @@ constexpr size_t MAX_CONSUMED_KEYS = 4;   // desired keys a component clears per
 
 /**
  * Connection status LED (white) of both boards; each pin is in its
- * config_<board>.h. Patterns, from highest priority:
+ * config_<board>.h. On board 2 it is optional (GPIO33, not wired on the model). Patterns, from highest priority:
  * portal open: short flash (PORTAL_ON_MS on, PORTAL_OFF_MS off);
  * no WiFi: fast blink; WiFi without MQTT: slow blink; online: steady on.
  */

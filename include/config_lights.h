@@ -28,8 +28,8 @@ constexpr uint8_t LIGHT_LIVING = 21;    // Side B, pos. 6: living room (left wal
 constexpr uint8_t LIGHT_BATHROOM = 19;  // Side B, pos. 8: bathroom (right wall)
 constexpr uint8_t LIGHT_DESK = 18;      // Side B, pos. 9: desk (left wall)
 constexpr uint8_t PIR_OUTPUT = 26;      // AM312 digital output (3.3 V, active HIGH)
-constexpr int STATUS_LED = 32;          // Connection LED (side A, pos. 7), not an actuator
-constexpr uint8_t PRESENCE_LED = 33;    // Presence LED + 220 ohm (side A, next to the PIR)
+constexpr uint8_t PRESENCE_LED = 32;    // Presence LED + 220 ohm (side A, pos. 7, at the door)
+constexpr int STATUS_LED = 33;          // Connection LED, optional: not wired on the model
 }  // namespace pins
 
 /** Shadow document contract of the -lights Thing. */

@@ -53,7 +53,7 @@ Una casa puede tener uno de los dos productos o ambos. Alexa es la única aplica
 | F3: portal WiFi (RF16) | `tzapu/WiFiManager@2.0.17`; las credenciales del WiFi ya no están en el firmware | §3.1 |
 | F4: buzzer de alarma | Módulo buzzer en la placa 1: durante la alarma de gas en `auto` suena 2 s y calla 2 s, y el LED de gas parpadea con el mismo ritmo | §3.3 |
 | F5: hardware nuevo | Pines de las luces según el cableado de la maqueta (`light_dining` → `light_desk`), luces amarillas y LED blanco de estado en la placa 1 | §2.2 |
-| F6: LED de presencia | LED en GPIO33 de la placa 2, encendido mientras el PIR detecta a alguien | §3.5 |
+| F6: LED de presencia | LED de la puerta (GPIO32) de la placa 2, encendido mientras el PIR detecta a alguien | §3.5 |
 | RF17, RF18: reportes implementados | Exportación de DynamoDB y dashboard HTML con filtros por *Thing* y fechas | §2.7, §3.6 |
 | RF19: observaciones de la P4 | Tabla con la acción y la evidencia de cada una | §6 |
 
@@ -126,8 +126,8 @@ Esquemáticos: [placa 1](docs/img/esquematico_vent.svg) y [placa 2](docs/img/esq
 | 1 | D26 | LED blanco de estado → 220 Ω → GND | Nuevo |
 | 2 | GPIO23 / 22 / 21 / 19 / 18 | Luces de cocina / habitación / sala / baño / escritorio | Cocina, habitación y escritorio cambiaron de pin; el comedor desapareció |
 | 2 | GPIO26 | PIR AM312 OUT | — |
-| 2 | GPIO33 | LED de presencia → 220 Ω → GND | Nuevo |
-| 2 | GPIO32 | LED blanco de estado → 220 Ω → GND | — |
+| 2 | GPIO32 | LED de presencia (en la puerta) → 220 Ω → GND | Antes era el LED de estado |
+| 2 | GPIO33 | LED de estado (opcional) → 220 Ω → GND | Sin cablear en la maqueta |
 
 **Buzzer.** Es un módulo activo de 3 pines que suena con LOW. Con su VCC a 5 V, un HIGH de 3.3 V en la entrada no alcanzaba para silenciarlo: sonaba apenas tenía energía. El pin 3V3 de la placa 1 queda tapado por la protoboard, así que el VCC del módulo sale de D33, que el firmware pone en HIGH al arrancar con la máxima capacidad de corriente (`GPIO_DRIVE_CAP_3`). El orden importa: primero se deja la entrada en el nivel de silencio y después se le da energía, para que el módulo nunca vea un nivel que lo haga sonar ([AlarmBuzzer.cpp](src/vent/AlarmBuzzer.cpp)). Por el mismo motivo, el LED de estado de la placa 1 quedó en D26 y no en D33, como decía el plan inicial.
 
@@ -187,16 +187,16 @@ Las constantes están en [config_common.h](include/config_common.h).
 
 | Indicador | Placa | Estado | Patrón |
 |---|---|---|---|
-| LED de estado (blanco) | 1 (D26) y 2 (GPIO32) | Portal abierto | Destello de 100 ms cada 1 s (tiene prioridad) |
+| LED de estado (blanco) | 1 (D26) y 2 (GPIO33, opcional) | Portal abierto | Destello de 100 ms cada 1 s (tiene prioridad) |
 | | | Sin WiFi | Parpadeo de 200 ms |
 | | | WiFi sin MQTT | Parpadeo de 1000 ms |
 | | | En línea | Fijo |
 | LED de gas | 1 (D32) | Alarma de gas en `auto` | Parpadea con el buzzer: 2 s encendido, 2 s apagado |
 | | | Aire normal, sensor calentando o modo `manual` | Apagado |
 | Buzzer | 1 (D25) | Alarma de gas en `auto` | 2 s sonando, 2 s en silencio |
-| LED de presencia | 2 (GPIO33) | El PIR detecta a alguien (`presence = true`) | Encendido |
+| LED de presencia | 2 (GPIO32, en la puerta) | El PIR detecta a alguien (`presence = true`) | Encendido fijo; se apaga 10 s después del último movimiento. Nunca parpadea |
 
-El patrón del portal es un destello corto para distinguirlo de los otros dos parpadeos aun a la distancia. El LED de presencia es un LED propio y no el de estado: con la placa conectada, el LED de estado queda fijo y una presencia no se notaría.
+El patrón del portal es un destello corto para distinguirlo de los otros dos parpadeos aun a la distancia. En la placa 2, el LED de la puerta (GPIO32), que antes mostraba la conexión con parpadeos, pasó a ser el LED de presencia, porque en la entrada es más útil ver que el PIR detectó a alguien. La lógica del LED de estado no cambió: en la placa 2 pasó a GPIO33, que no está cableado en la maqueta; basta conectar un LED con su resistencia de 220 Ω para volver a ver la conexión. Mientras tanto, la conexión de la placa 2 se ve en el log (`WIFI_*`, `MQTT_*`) y Alexa avisa cuando la casa está desconectada.
 
 ### 2.5 Cambios en los documentos Shadow
 
@@ -243,7 +243,7 @@ Las pruebas unitarias recorren las cuatro combinaciones (nada vinculado, solo ve
 
 1. "todas", "todas las luces" o "toda la casa": las cinco luces.
 2. Un nombre vigente de `reported.light_names`, comparado sin mayúsculas ni tildes, igual que en la placa.
-3. Un nombre por defecto o sinónimo (por ejemplo "dormitorio"), siempre que otra luz no lo haya tomado como nombre propio.
+3. Un nombre por defecto o sinónimo (por ejemplo "dormitorio"), solo si esa luz conserva su nombre por defecto. Una luz renombrada ya no responde a su nombre anterior ni a sus sinónimos: si la sala pasó a llamarse "carlos", "prende la sala" responde con la lista de nombres.
 
 Si no encuentra la luz, responde con los nombres vigentes: "No reconocí esa luz. Tus luces se llaman cocina, habitación, salón, baño y escritorio, o puedes decir todas." Las respuestas sobre el estado de las luces también usan los nombres vigentes. Las frases de esta sección se prueban en el simulador en PF-A04.
 
@@ -340,7 +340,7 @@ El patrón es de alarma: `buzzer::ON_MS = 2000` y `buzzer::OFF_MS = 2000` ([conf
 
 ### 3.5 LED de presencia
 
-[PresenceIndicatorLed](src/lights/PresenceIndicatorLed.cpp) sigue al estado de presencia del PIR (`PresenceSensor::isPresent()`), que ya incluye la retención de 10 s de la P4: se enciende con `presence_detected` y se apaga con `presence_cleared`. Log: `PRESENCE_LED_ON` y `PRESENCE_LED_OFF`. No es un actuador del Shadow: no se manda por voz ni se reporta aparte, porque `presence` ya está en `reported`.
+[PresenceIndicatorLed](src/lights/PresenceIndicatorLed.cpp) sigue al estado de presencia del PIR (`PresenceSensor::isPresent()`), que ya incluye la retención de 10 s de la P4: se enciende con `presence_detected` y se apaga con `presence_cleared`. Log: `PRESENCE_LED_ON` y `PRESENCE_LED_OFF`. No es un actuador del Shadow: no se manda por voz ni se reporta aparte, porque `presence` ya está en `reported`. Usa el LED de la puerta (GPIO32), el que antes era el LED de estado de la placa 2; el LED de estado de esa placa pasó a GPIO33 (opcional, §2.4).
 
 ### 3.6 Implementación de los reportes
 
@@ -374,7 +374,7 @@ smartloft-data ──(Query de solo lectura)──> tools/export_dynamo.py ─�
 | Lambda de la skill | Vinculación por producto (F2), renombre en dos turnos y resolución contra los nombres vigentes (F1), zona `desk` (escritorio) en lugar de `dining` (comedor) | [lambda/skill](lambda/skill/lambda_function.py) |
 | Lambda de control | Sin cambios: C1 sigue contando `gas_alarm_on` en `event-index` | [lambda/control](lambda/control/lambda_function.py) |
 | Modelo de interacción | 25 intents. Nuevos: `LinkProduct`, `UnlinkProduct`, `ListDevices`, `RenameLight`, `SetLightName` y `ResetLightNames`. `ZoneType` sin "comedor" y con "escritorio"; tipo nuevo `ProductType` (iluminación, ventilación) | [alexa/interaction-model.es-US.json](alexa/interaction-model.es-US.json) |
-| Pruebas unitarias | 133 pruebas: datos (48), control (13), skill (61, con las cuatro combinaciones de F2 y diez casos de renombre) y exportación (11) | [lambda/tests](lambda/tests/) |
+| Pruebas unitarias | 135 pruebas: datos (48), control (13), skill (63, con las cuatro combinaciones de F2 y doce casos de renombre) y exportación (11) | [lambda/tests](lambda/tests/) |
 
 <!-- Completar (Andrés, fase AWS): políticas mínimas aplicadas en cada rol y en IoT (O2), con captura de IAM, y confirmación de que lo desplegado coincide con aws/ y alexa/. -->
 
@@ -427,7 +427,7 @@ Firmware `22ee232`. Carpeta: [docs/evidencias_pf/PF-A01/](docs/evidencias_pf/PF-
 | Reinicio con la red guardada: se conecta sin abrir el portal | 1 | — | — | — | Sin portal | PASS |
 | Hotspot apagado y encendido: vuelve sola | 1 | — | — | — | Sin intervención | PASS (después de las correcciones D-PF1 a D-PF3) |
 
-El tiempo se mide hasta `MQTT_CONNECTED` y no hasta `WIFI_CONNECTED`, porque recién ahí el LED de estado queda fijo y la placa reporta. Incluye lo que tarda la persona en entrar al portal y escribir la contraseña. Al enviar el formulario, el bucle queda bloqueado entre 5.6 y 12 s mientras WiFiManager prueba la red (§3.1). El paso con E1 y el portal abierto se hizo con la placa 1 (§4.2).
+El tiempo se mide hasta `MQTT_CONNECTED` y no hasta `WIFI_CONNECTED`, porque recién ahí la placa reporta. Los tiempos salen del log, no del LED, así que siguen valiendo después de mover el LED de estado de la placa 2 de GPIO32 a GPIO33 (§2.4); en esta prueba ese LED estaba en GPIO32 y en ese momento quedaba fijo. Incluye lo que tarda la persona en entrar al portal y escribir la contraseña. Al enviar el formulario, el bucle queda bloqueado entre 5.6 y 12 s mientras WiFiManager prueba la red (§3.1). El paso con E1 y el portal abierto se hizo con la placa 1 (§4.2).
 
 ### 4.2 PF-A02 — Buzzer (placa 1)
 

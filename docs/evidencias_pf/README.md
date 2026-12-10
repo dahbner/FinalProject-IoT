@@ -55,7 +55,7 @@ python tools/analyze_log.py docs/evidencias_pf/PF-A02/PF-A02_local_vent_ESP32.lo
 
 ## PF-A03 — LED de presencia
 
-Placa 2 con el firmware `lights`, grabando el log. Esperar `PIR_READY` (30 s), pasar frente al PIR y alejarse; repetir **10 veces**, dejando más de 10 s entre pasadas para que llegue `PRESENCE_CLEARED`. Filmar el LED de presencia junto con el PIR.
+Placa 2 con el firmware `lights`, grabando el log. Esperar `PIR_READY` (30 s), pasar frente al PIR y alejarse; repetir **10 veces**, dejando más de 10 s entre pasadas para que llegue `PRESENCE_CLEARED`. Filmar el LED de presencia (el de la puerta, GPIO32) junto con el PIR.
 
 ## PF-A10 — Bloqueo sin Internet (antes y después)
 

@@ -1,0 +1,91 @@
+
+== FILE PF-A10_vent_ESP32.log ==
+   board=vent lines=666 span=11.4 min boots=0 reset_reasons=- utc_clock=yes
+   error/warning lines: 26
+     line 64 t=73144 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8362 blocked_ms=8362 failures=1 next_retry_ms=5000
+     line 67 t=73160 REPORT_TX_FAILED seq=1 event=boot
+     line 76 t=86367 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8223 blocked_ms=8223 failures=2 next_retry_ms=10000
+     line 89 t=104584 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8217 blocked_ms=8217 failures=3 next_retry_ms=20000
+     line 112 t=132803 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8218 blocked_ms=8218 failures=4 next_retry_ms=30000
+     line 114 t=133159 REPORT_TX_FAILED seq=2 event=boot
+     line 147 t=171050 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8247 blocked_ms=8247 failures=5 next_retry_ms=30000
+     line 171 t=193159 REPORT_TX_FAILED seq=3 event=boot
+     line 184 t=209375 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8237 blocked_ms=8237 failures=6 next_retry_ms=30000
+     line 218 t=247613 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8238 blocked_ms=8238 failures=7 next_retry_ms=30000
+     line 225 t=253159 REPORT_TX_FAILED seq=4 event=boot
+     line 253 t=285848 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8235 blocked_ms=8235 failures=8 next_retry_ms=30000
+     line 283 t=313159 REPORT_TX_FAILED seq=5 event=boot
+     line 289 t=324087 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8238 blocked_ms=8238 failures=9 next_retry_ms=30000
+     line 322 t=362317 MQTT_CONNECT_FAILED stage=tls state=-1 stage_ms=8231 blocked_ms=8231 failures=10 next_retry_ms=30000
+     line 334 t=373159 REPORT_TX_FAILED seq=6 event=boot
+     line 496 t=520740 MQTT_CONNECT_FAILED stage=tls state=-4 stage_ms=3011 blocked_ms=3011 failures=1 next_retry_ms=5000
+     line 498 t=520756 REPORT_TX_FAILED seq=11 event=heartbeat
+     line 505 t=528752 MQTT_CONNECT_FAILED stage=tls state=-4 stage_ms=3012 blocked_ms=3012 failures=2 next_retry_ms=10000
+     line 518 t=541764 MQTT_CONNECT_FAILED stage=tls state=-4 stage_ms=3012 blocked_ms=3012 failures=3 next_retry_ms=20000
+     line 542 t=564776 MQTT_CONNECT_FAILED stage=tls state=-4 stage_ms=3012 blocked_ms=3012 failures=4 next_retry_ms=30000
+     line 559 t=580755 REPORT_TX_FAILED seq=12 event=heartbeat
+     line 576 t=597788 MQTT_CONNECT_FAILED stage=tls state=-4 stage_ms=3012 blocked_ms=3012 failures=5 next_retry_ms=30000
+     line 610 t=627807 MQTT_CONNECT_FAILED stage=dns state=-4 stage_ms=19 blocked_ms=19 failures=6 next_retry_ms=30000
+     line 624 t=640755 REPORT_TX_FAILED seq=13 event=heartbeat
+
+== RNF1 stability (A11) ==
+RNF1 longest run without restart: 11.4 min (>= 30) -> FAIL
+RNF1 restarts inside the log: 0 (0) -> PASS
+   log started on a running board: drops counted from the first HEALTH line
+   HEALTH lines=10 heap first/last=224184/213228 rssi -50..-45 dBm
+RNF1 longest loop iteration: 8251 ms (<= 500) -> FAIL
+RNF1 WiFi + MQTT drops: 1 (0) -> FAIL
+RNF1 free heap loss: 10956 bytes (<= 4096) -> FAIL
+
+== RNF4 reporting, V1 complete reports, V2 seq ==
+   reports=5 failed=9 events={'boot': 1, 'window_changed': 1, 'heartbeat': 3}
+   origins={'boot': 1, 'voice': 4}
+V1 reports missing an attribute: 0 (0) -> PASS
+V3 largest report: 296 bytes (< 1024) -> PASS
+   gap between published reports ms: n=3 min=1000 median=1001 mean=20667 p95=60000 max=60000
+RNF4 longest gap while connected: 60000 ms (<= 61500) -> PASS
+RNF4 shortest gap: 1000 ms (>= 995) -> PASS
+V2 segment from line 3: seq 1..14, published 5, failed 9, never attempted 0 (0) -> PASS
+     failed seq (lost, no buffer): [1, 2, 3, 4, 5, 6, 11, 12, 13]
+   published: 26/h -> 632/day -> 18962/month (input for B04)
+
+== RNF3 voice commands on the board (A02 lights / A03 window) ==
+   no DELTA_RX followed by an applied command
+
+== E1 / E2 / RNF7 edge response (A05) ==
+   GAS_READY at t=73158 ms (73 s after boot)
+E2 alarms during warm-up: 0 (0) -> PASS
+E1 alarm changes outside the thresholds: 0/0 (0) -> NOT ENOUGH DATA
+   GAS_ALARM_ON -> ACTUATOR_DONE open ms: n=0
+   GAS_ALARM_OFF -> ACTUATOR_DONE closed ms: n=0
+RNF7 edge response max 0 ms (<= 1000), alarms without window move: 0 -> FAIL
+A05 smoke cycles in auto: 0 (>= 10) -> FAIL
+
+== C1 / RNF8 cloud response seen from board 1 (A06) ==
+   no gas_alarm_on report in manual mode
+
+== F4 alarm buzzer (PF-A02) ==
+F4 no BUZZER_ON/BUZZER_OFF in the log (firmware without buzzer) -> INFO
+
+== RNF9 offline operation / RNF5 reconnection (A09) ==
+   MQTT_LOST line 493: offline 172.1 s; alarms=0 edge actions=0 lost seq=[11, 12, 13]
+     WIFI_CONNECTED t=689792 -> MQTT_CONNECTED +0 ms -> GET_RX +775 ms
+RNF5 no pending command applied after reconnecting -> INFO
+
+== RNF-PF2 WiFi portal (PF-A01) ==
+   portal openings by reason: {'connect_failed': 1}
+   portal open -> MQTT_CONNECTED with the saved network, ms: n=0; portals closed by timeout: 0
+RNF-PF2 configuration time max 0.0 s (<= 120 s, 0/10 measured) -> FAIL
+RNF-PF2 wrong credentials that kept the portal open: 0/0 -> NOT ENOUGH DATA
+RNF-PF2 restarts that joined the saved network without the portal: 0 (>= 1) -> FAIL
+   portal reopened with the BOOT button: 0
+RNF-PF2 E1 with the portal open: 0/0 alarms moved the window, max 0 ms (<= 1000) -> NOT ENOUGH DATA
+RNF-PF2 watchdog resets: 0 (0) -> PASS
+
+== D-08 connection blocking (PF-A10) ==
+   failed MQTT attempts: 17 by stage {'tls': 15, 'dns': 2}
+   blocked_ms per failed attempt: n=17 min=19 median=8218 mean=5738 p95=8247 max=8362
+   blocked_ms per successful connection: n=2 min=1942 median=3242 mean=3242 p95=4541 max=4541
+   HEALTH max_loop_ms: n=11 min=27 median=8224 mean=5479 p95=8251 max=8380
+   GAS_SAMPLE gaps ms: n=577 min=12 median=1000 mean=1184 p95=1000 max=14243; longest ends at line 65
+D-08 longest gap between GAS_SAMPLE 14243 ms (< 3000) with 17/10 failed attempts -> FAIL

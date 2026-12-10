@@ -133,7 +133,9 @@ Esquemáticos: [placa 1](docs/img/esquematico_vent.svg) y [placa 2](docs/img/esq
 
 **Corriente de las luces.** Las luces pasaron a LEDs amarillos: I ≈ (3.3 − 2.1) V / 220 Ω ≈ 5.5 mA con la Vf típica de 2.0 a 2.2 V, dentro de lo que entrega un GPIO.
 
-<!-- Completar: corriente medida con el multímetro en una luz amarilla y en el LED de presencia; fotos de la maqueta en docs/img/. -->
+La corriente no se midió: no se contó con un multímetro. Los valores son calculados con la Vf típica de cada color, y quedan entre 1 y 7 mA por LED, lejos de los 40 mA máximos de un GPIO del ESP32.
+
+<!-- Completar: fotos de la maqueta en docs/img/. -->
 
 ### 2.3 Diagrama de estados de arranque y red
 
@@ -271,7 +273,8 @@ Los mockups de la P4 ([docs/mockups/](docs/mockups/)) pasaron a un dashboard imp
 ### 3.1 Portal WiFi con WiFiManager
 
 - **Librería.** `tzapu/WiFiManager@2.0.17`, fijada en [platformio.ini](platformio.ini). La clase propia de la P4 se llamaba `WifiManager` y chocaba con el header de la librería en sistemas de archivos que no distinguen mayúsculas, así que primero se renombró a `WifiConnection`, en un commit aparte (`0346685`).
-- **No bloqueante.** `setConfigPortalBlocking(false)` y `process()` en cada vuelta del bucle; con el portal abierto, E1, el buzzer y los LEDs siguen funcionando. El único bloqueo es el intento de conexión al enviar el formulario, limitado a `portal::CONNECT_TIMEOUT_S = 10` s, por debajo del watchdog de 30 s.
+- **No bloqueante.** `setConfigPortalBlocking(false)` y `process()` en cada vuelta del bucle; con el portal abierto, E1, el buzzer y los LEDs siguen funcionando. El único bloqueo es el intento de conexión al enviar el formulario, limitado a `portal::CONNECT_TIMEOUT_S = 10` s, por debajo del watchdog de 30 s. En PF-A01 ese bloqueo midió entre 5.6 y 12 s: los 10 s más el cierre del portal, que en WiFiManager tiene un `delay(1000)`.
+- **Red perdida.** Si la red guardada se cae, la placa la reintenta cada 10 s (`WiFi.reconnect()`) durante 120 s y recién entonces abre el portal. Mientras el portal está abierto WiFiManager apaga la estación, así que la red guardada no se prueba hasta que el portal se cierra por tiempo (180 s sin uso); en ese momento recibe otros 120 s de reintentos antes de que el portal vuelva a abrirse. El enlace se evalúa con los bits de estado del núcleo y no solo con `WiFi.status()`, que puede quedar en `WL_CONNECTED` después de una caída (D-PF2, §4.6).
 - **Menú reducido.** Solo "wifi", "info" y "exit": desde el portal no se puede borrar la placa ni cargar otro firmware.
 - **Contraseña del AP.** `PORTAL_PASSWORD` en `secrets_*.h`, distinta por placa y fuera del repositorio. El nombre del AP es `smartloft-<LINK_CODE>-vent` o `-lights`, igual al *Thing*.
 - **Contraseña incorrecta.** WiFiManager solo llama al callback de guardado si la red aceptó la contraseña. Para que el rechazo quede en el log, un callback previo marca el envío (`WIFI_CREDENTIALS_SUBMITTED`) y, si después de `process()` la placa no está conectada, se registra `WIFI_CREDENTIALS_FAILED`.
@@ -411,7 +414,116 @@ Procedimiento completo de cada prueba: [docs/evidencias_pf/README.md](docs/evide
 | PF-B02 | Secretos (O3) | `check_secrets.py` después del último commit | — | 0 hallazgos en los archivos |
 | PF-B03 | Costo ampliado (RNF-PF4) | B04 + lecturas de la exportación | — | Capa gratuita |
 
-<!-- Completar: una subsección por prueba con fecha y hora, responsable, commit, tabla de mediciones (n, mín., máx., promedio), veredicto y enlace a su carpeta en docs/evidencias_pf/. Los resultados negativos van con su causa. -->
+Las pruebas de la placa 2 y las de la placa 1 sin servo se hicieron el 10 de diciembre de 2026 por la mañana (hora de Bolivia, UTC-4), con el hotspot de un iPhone como red de la casa. Responsable de la ejecución: Dabner. Los logs de la placa tienen el endpoint reemplazado por `xxxxxxxx-ats.iot.<región>.amazonaws.com` antes de cada commit: el núcleo de Arduino lo escribe en sus líneas de error de DNS, fuera del `EventLog`.
+
+### 4.1 PF-A01 — Portal WiFi (placa 2)
+
+Firmware `22ee232`. Carpeta: [docs/evidencias_pf/PF-A01/](docs/evidencias_pf/PF-A01/).
+
+| Medición | n | Mín. | Máx. | Promedio | Criterio | Veredicto |
+|---|---|---|---|---|---|---|
+| Portal abierto → `MQTT_CONNECTED` con la red guardada | 10 | 46.3 s | 116.7 s | 67.2 s | ≤ 120 s | PASS |
+| Contraseña incorrecta: el portal sigue abierto (`WIFI_CREDENTIALS_FAILED`) | 1 | — | — | — | Sigue abierto | PASS |
+| Reinicio con la red guardada: se conecta sin abrir el portal | 1 | — | — | — | Sin portal | PASS |
+| Hotspot apagado y encendido: vuelve sola | 1 | — | — | — | Sin intervención | PASS (después de las correcciones D-PF1 a D-PF3) |
+
+El tiempo se mide hasta `MQTT_CONNECTED` y no hasta `WIFI_CONNECTED`, porque recién ahí el LED de estado queda fijo y la placa reporta. Incluye lo que tarda la persona en entrar al portal y escribir la contraseña. Al enviar el formulario, el bucle queda bloqueado entre 5.6 y 12 s mientras WiFiManager prueba la red (§3.1). El paso con E1 y el portal abierto se hizo con la placa 1 (§4.2).
+
+### 4.2 PF-A02 — Buzzer (placa 1)
+
+Carpeta: [docs/evidencias_pf/PF-A02/](docs/evidencias_pf/PF-A02/).
+
+**Automática** (`serial_check.py --board buzzer`, `vent_local_test`, firmware `5882233`): 10 ciclos de las 6 situaciones de §3.3 más el arranque y el reporte, **64/64 casos PASS**.
+
+| Medición | n | Mín. | Máx. | Mediana | Criterio |
+|---|---|---|---|---|---|
+| Alarma o C1 → `BUZZER_ON` | 21 | 0 ms | 22 ms | 21 ms | ≤ 100 ms |
+| Fin de la alarma o paso a `manual` → `BUZZER_OFF` | 20 | 11 ms | 22 ms | 16 ms | ≤ 100 ms |
+| `BUZZER_ON` en `manual` | 10 ciclos | — | 0 | — | 0 |
+
+El 0 ms de C1 es porque el cambio de modo y el buzzer se resuelven en la misma vuelta del bucle.
+
+**Con gas real** (encendedor sin llama, firmware `23f370c`, [video](docs/evidencias_pf/PF-A02/PF-A02_gas_real_auto.mp4)):
+
+- En `manual`, la alarma (31.0 %) no hizo sonar el buzzer. A los 4.4 s, la Lambda de control (C1) pasó la placa a `auto`: E1 abrió la ventana y el buzzer sonó 11 ms después del cambio de modo; se calló con el fin de la alarma.
+- En `auto`, 5 alarmas de 17 a 74 %: buzzer en 11–12 ms al empezar y al terminar cada una.
+- Las primeras tres pasadas de gas no llegaron al umbral del 15 % (picos de 6.6 a 10.3 %): el sensor llevaba menos de 10 minutos encendido. A los 16 minutos la misma prueba llegó al 31 %.
+
+### 4.3 PF-A04 — Renombrar luces por voz
+
+Simulador de Alexa (texto) y log de la placa 2.
+
+| Caso | Resultado |
+|---|---|
+| Renombrar sala → salón y usarla (encender, estado, lista, apagar) | PASS |
+| Nombre repetido ("baño") | Rechazado, PASS |
+| Más de 20 caracteres | Rechazado, PASS |
+| Nombre reservado "todas", y renombrar una luz llamada "todas" | Rechazado, PASS |
+| Nombre desconocido ("garaje") | Responde con la lista de nombres, PASS |
+| El mismo nombre que ya tiene | PASS |
+| `SetLightName` sin un renombre antes | PASS |
+| Volver a los nombres de fábrica (×2) | PASS |
+| Renombrar escritorio → "estudio grande", reiniciar con EN y encenderla por ese nombre | `LIGHT_NAMES_LOADED stored=5`; enciende GPIO18, PASS |
+
+Cada cambio dejó `LIGHT_NAMES_APPLIED … origin=voice` y `LIGHT_NAMES_SAVED`, sin reinicios. **Hallazgo:** Alexa normaliza el texto antes de llenar el slot `AMAZON.SearchQuery`: quita "@", cambia "x" por "por" y a una letra sola le agrega un punto. Por eso la regla de símbolos no se puede probar por voz; "s." y "b." sí se rechazaron por esa regla. La validación de la placa queda cubierta por las pruebas unitarias de la Lambda de datos y por [LightNames.cpp](src/lights/LightNames.cpp).
+
+### 4.4 PF-A07 — Estabilidad de la placa 2
+
+Firmware `22ee232`, 30.8 min de uso normal (voz y PIR). Log y análisis en [docs/evidencias_pf/PF-A07/](docs/evidencias_pf/PF-A07/).
+
+| Criterio | Medido | Veredicto |
+|---|---|---|
+| Tiempo sin reinicios | 30.8 min, 0 reinicios | PASS |
+| Caídas de WiFi y MQTT | 0 | PASS |
+| Vuelta más larga del bucle | 129 ms (≤ 500) | PASS |
+| Pérdida de memoria libre | −212 bytes (ganó memoria) | PASS |
+| `seq` publicados / fallidos | 102 / 0 | PASS |
+| Orden por voz → luz aplicada / reportada | n = 16; mediana 11 / 30 ms; máx. 41 / 83 ms | PASS (≤ 1500 ms) |
+| `PRESENCE_DETECTED` → `PRESENCE_LED_ON` y `PRESENCE_CLEARED` → `PRESENCE_LED_OFF` | n = 37; máx. 1 ms | PASS (≤ 100 ms) |
+| Separación mínima entre reportes | 954 ms (≥ 995) | FAIL → D-PF4 |
+
+El log empezó con la placa ya encendida, así que las caídas se cuentan desde la primera línea `HEALTH` del log y no desde el arranque.
+
+**Las dos placas a la vez** (firmware `23f370c`, desde el arranque, 11:16–11:48):
+
+| Criterio | Placa 2 (luces) | Placa 1 (gas) |
+|---|---|---|
+| Tiempo sin reinicios | 30.7 min, 0 reinicios | 30.9 min, 0 reinicios |
+| Caídas de MQTT | 0 | 2 (minutos 2 y 7), con reconexión sola en 5 y 16 s |
+| `seq` publicados / fallidos | 46 / 0 | 36 / 0 |
+| Separación entre reportes | 1550 ms a 60 001 ms | 999 ms a 60 002 ms (D-PF4 corregido) |
+| Vuelta más larga del bucle | 49 ms | 10 005 ms, en la segunda caída |
+| Memoria libre | sin pérdida | −1948 bytes (≤ 4096) |
+| LED de presencia (firmware) | 11 ciclos, máx. 1 ms | — |
+
+**Resultado negativo.** En la segunda caída de la placa 1, la lectura que detectó la caída esperó todo `MQTT_SOCKET_TIMEOUT_S` (10 s) y el intento de TLS siguiente falló a los 8.3 s: el gas quedó **18.5 s sin muestrear**. No se perdió ningún reporte y no hubo gas en ese momento, pero en ese lapso E1 no habría actuado. Es la misma limitación de §3.2 (la conexión MQTT sigue en el bucle principal); la corrección es la tarea de FreeRTOS de §8. La placa 2, en el mismo hotspot, no tuvo caídas. Las 37 mediciones del LED de presencia son tiempos del firmware; la prueba con el LED cableado y el video (PF-A03) sigue pendiente.
+
+### 4.5 PF-A09 — Reconexión (placa 2)
+
+Firmware `5882233`. Hotspot apagado unos 30 s y encendido de nuevo, tres veces.
+
+| # | Sin red | `WIFI_CONNECTED` → `MQTT_CONNECTED` | → `GET_RX` | `seq` perdidos |
+|---|---|---|---|---|
+| 1 | 37.7 s | 2467 ms | 3416 ms | 0 |
+| 2 | 35.5 s | 2104 ms | 2889 ms | 0 |
+| 3 | 33.2 s | 2084 ms | 2998 ms | 0 |
+
+La caída se detecta en el mismo instante y la red se retoma en el reintento siguiente (cada 10 s). Con menos de 2 minutos sin red, el portal no llega a abrirse. El primer intento, con el firmware anterior, no se reconectó solo: es el defecto D-PF2 ([log](docs/evidencias_pf/PF-A09/PF-A09_lights_ESP32_sin_reconexion.log)).
+
+La placa 1 también se recuperó sola de un corte de 6 minutos: abrió el portal a los 2 minutos, lo cerró por tiempo a los 3, volvió a la red y resincronizó su estado, sin reiniciarse y sin dejar de muestrear el gas ([log](docs/evidencias_pf/PF-A02/PF-A02_vent_ESP32.log)).
+
+### 4.6 Defectos encontrados durante las pruebas
+
+| ID | Síntoma | Causa | Corrección | Commit |
+|---|---|---|---|---|
+| D-PF1 | Reinicio (*Guru Meditation*, `LoadProhibited`) justo después de guardar una red desde el portal | WiFiManager ya había cerrado el portal y `stopConfigPortal()` lo cerraba otra vez | Solo se cierra si `getConfigPortalActive()` sigue en verdadero | `22ee232` |
+| D-PF2 | Con el hotspot del iPhone apagado, `WIFI_LOST` llegaba unos 2 minutos tarde y la placa no se reconectaba sola | Ante una desconexión con motivo `AUTH_EXPIRE`, el núcleo de Arduino deja `WiFi.status()` en `WL_CONNECTED`, y `WiFi.begin()` no intenta nada en ese estado | El enlace se evalúa con los bits `STA_CONNECTED_BIT` y `STA_HAS_IP_BIT`, que sí se borran; los reintentos usan `WiFi.reconnect()` | `22ee232`, `5882233` |
+| D-PF3 | Con el portal abierto, la placa no volvía a la red guardada aunque esta reapareciera | WiFiManager apaga la estación mientras el portal está abierto, y cada visita al portal alarga su tiempo | Al cerrarse el portal por tiempo, la red guardada recibe otro periodo completo de reintentos antes de reabrirlo. Un escaneo en segundo plano con el portal abierto falla siempre (`-2`), así que se descartó | `22ee232` |
+| D-PF4 | Dos reportes a 954 ms (RNF4 pide 1 s) | El intervalo se medía desde el `nowMs` del inicio de la vuelta, y los componentes anteriores de esa vuelta tardan decenas de ms | El intervalo se mide con `millis()` en el momento de publicar. Placa 1 después del cambio: mínimo 999 ms | `b7baf25` |
+| D-PF5 | La placa 1 pedía su Shadow cada 5 s y nunca recibía respuesta | La respuesta de `/get/accepted` superaba los 2048 bytes del búfer MQTT, y PubSubClient descarta esos mensajes sin aviso | `MQTT_BUFFER_SIZE = 4096` | `23f370c` |
+| D-PF6 | Las frases escritas sin tilde ("que luces estan encendidas") no se entendían | El modelo solo tenía muestras con tilde | 31 muestras y 4 sinónimos sin tilde | `65c82a5` |
+
+<!-- Completar: PF-A03 (video con el LED cableado), PF-A05, PF-A06 (×10), PF-A07 con las dos placas y el dashboard, PF-A08, PF-A10, PF-B01 a PF-B03, y E1 ×10 con el servo. PF-A10 necesita un hotspot que siga encendido sin datos: el iPhone apaga el hotspot al apagar los datos móviles. -->
 
 ---
 ## 5. Resultados
@@ -441,6 +553,9 @@ Procedimiento completo de cada prueba: [docs/evidencias_pf/README.md](docs/evide
 ## 8. Recomendaciones
 
 - Mover la conexión MQTT a una tarea de FreeRTOS, para que ni el primer DNS sin Internet bloquee el bucle (§3.2).
+- Probar la red enviada desde el portal sin bloquear el bucle: hoy se detiene entre 5.6 y 12 s al guardar (§4.1).
+- Registrar en el log cuando PubSubClient descarta un mensaje por tamaño, o validar el tamaño del Shadow en la nube: D-PF5 pasó sin ningún error visible.
+- Calentar el MQ-2 al menos 15 minutos antes de una demostración con gas real: con menos tiempo, el mismo gas dio la mitad de la lectura (§4.2).
 <!-- Completar: el resto, según los resultados. -->
 
 ## 9. Anexos

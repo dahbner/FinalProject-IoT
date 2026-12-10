@@ -1,0 +1,83 @@
+
+== FILE PF-A02_vent_ESP32.log ==
+   board=vent lines=1920 span=28.7 min boots=0 reset_reasons=- utc_clock=yes
+   error/warning lines: 8
+     line 3 t=13297 MQTT_CONNECT_FAILED stage=mqtt state=-4 stage_ms=10004 blocked_ms=11807 failures=1 next_retry_ms=5000
+     line 11 t=31471 MQTT_CONNECT_FAILED stage=mqtt state=-4 stage_ms=10005 blocked_ms=13174 failures=2 next_retry_ms=10000
+     line 619 t=597240 REPORT_TX_FAILED seq=16 event=heartbeat
+     line 687 t=657239 REPORT_TX_FAILED seq=17 event=heartbeat
+     line 754 t=717241 REPORT_TX_FAILED seq=18 event=heartbeat
+     line 816 t=777241 REPORT_TX_FAILED seq=19 event=heartbeat
+     line 878 t=837242 REPORT_TX_FAILED seq=20 event=heartbeat
+     line 943 t=897242 REPORT_TX_FAILED seq=21 event=heartbeat
+
+== RNF1 stability (A11) ==
+RNF1 longest run without restart: 28.7 min (>= 30) -> FAIL
+RNF1 restarts inside the log: 0 (0) -> PASS
+   log started on a running board: drops counted from the first HEALTH line
+   HEALTH lines=27 heap first/last=191928/191516 rssi -82..-46 dBm
+RNF1 longest loop iteration: 4021 ms (<= 500) -> FAIL
+RNF1 WiFi + MQTT drops: 4 (0) -> FAIL
+RNF1 free heap loss: 412 bytes (<= 4096) -> PASS
+
+== RNF4 reporting, V1 complete reports, V2 seq ==
+   reports=84 failed=6 events={'boot': 1, 'mode_changed': 2, 'gas_changed': 38, 'heartbeat': 19, 'gas_alarm_on': 6, 'window_changed': 12, 'gas_alarm_off': 6}
+   origins={'boot': 23, 'cloud': 1, 'edge': 60}
+V1 reports missing an attribute: 0 (0) -> PASS
+V3 largest report: 303 bytes (< 1024) -> PASS
+   gap between published reports ms: n=82 min=999 median=1013 mean=15512 p95=60001 max=60002
+RNF4 longest gap while connected: 60002 ms (<= 61500) -> PASS
+RNF4 shortest gap: 999 ms (>= 995) -> PASS
+V2 segment from line 3: seq 1..90, published 84, failed 6, never attempted 0 (0) -> PASS
+     failed seq (lost, no buffer): [16, 17, 18, 19, 20, 21]
+   published: 176/h -> 4217/day -> 126522/month (input for B04)
+
+== RNF3 voice commands on the board (A02 lights / A03 window) ==
+   line 1138 MODE_APPLIED mode=auto origin=cloud: applied +18 ms, reported +49 ms
+
+== E1 / E2 / RNF7 edge response (A05) ==
+   GAS_READY at t=60239 ms (60 s after boot)
+E2 alarms during warm-up: 0 (0) -> PASS
+E1 alarm changes outside the thresholds: 0/12 (0) -> PASS
+   GAS_ALARM_ON -> ACTUATOR_DONE open ms: n=5 min=400 median=400 mean=400 p95=401 max=401
+   GAS_ALARM_OFF -> ACTUATOR_DONE closed ms: n=6 min=400 median=401 mean=401 p95=401 max=401
+RNF7 edge response max 401 ms (<= 1000), alarms without window move: 0 -> PASS
+A05 smoke cycles in auto: 5 (>= 10) -> FAIL
+
+== C1 / RNF8 cloud response seen from board 1 (A06) ==
+   line 1131 seq=27: REPORT_TX -> DELTA_RX 4379 ms -> MODE_APPLIED 4397 ms
+   gas_alarm_on -> MODE_APPLIED origin=cloud ms: n=1 min=4397 median=4397 mean=4397 p95=4397 max=4397
+RNF8 cloud response max 4397 ms (<= 5000) -> PASS
+
+== F4 alarm buzzer (PF-A02) ==
+   alarm or C1 -> BUZZER_ON ms: n=6 min=11 median=12 mean=14 p95=25 max=25; missing: 0
+   alarm off or manual -> BUZZER_OFF ms: n=6 min=11 median=12 mean=12 p95=12 max=12; missing: 0
+F4 buzzer on: max 25 ms (<= 100), 6/10 cycles, missing 0 (0) -> NOT ENOUGH DATA
+F4 buzzer off: max 12 ms (<= 100), 6/10 cycles, missing 0 (0) -> NOT ENOUGH DATA
+F4 BUZZER_ON in manual mode: 0 (0) -> PASS
+
+== RNF9 offline operation / RNF5 reconnection (A09) ==
+   WIFI_LOST line 571: offline 18.1 s; alarms=0 edge actions=0 lost seq=[]
+     WIFI_CONNECTED t=574566 -> MQTT_CONNECTED +4000 ms -> GET_RX +None ms
+RNF5 no pending command applied after reconnecting -> INFO
+   WIFI_LOST line 601: offline 350.2 s; alarms=0 edge actions=0 lost seq=[16, 17, 18, 19, 20, 21]
+     WIFI_CONNECTED t=931170 -> MQTT_CONNECTED +2983 ms -> GET_RX +5289 ms
+RNF5 no pending command applied after reconnecting -> INFO
+
+== RNF-PF2 WiFi portal (PF-A01) ==
+   portal openings by reason: {'network_unavailable': 1}
+   portal open -> MQTT_CONNECTED with the saved network, ms: n=0; portals closed by timeout: 1
+RNF-PF2 configuration time max 0.0 s (<= 120 s, 0/10 measured) -> FAIL
+RNF-PF2 wrong credentials that kept the portal open: 0/0 -> NOT ENOUGH DATA
+RNF-PF2 restarts that joined the saved network without the portal: 0 (>= 1) -> FAIL
+   portal reopened with the BOOT button: 0
+RNF-PF2 E1 with the portal open: 0/0 alarms moved the window, max 0 ms (<= 1000) -> NOT ENOUGH DATA
+RNF-PF2 watchdog resets: 0 (0) -> PASS
+
+== D-08 connection blocking (PF-A10) ==
+   failed MQTT attempts: 2 by stage {'mqtt': 2}
+   blocked_ms per failed attempt: n=2 min=11807 median=12490 mean=12490 p95=13174 max=13174
+   blocked_ms per successful connection: n=3 min=2970 median=3988 mean=4235 p95=5748 max=5748
+   HEALTH max_loop_ms: n=28 min=3 median=28 mean=811 p95=4021 max=13186
+   GAS_SAMPLE gaps ms: n=1687 min=997 median=1000 mean=1020 p95=1000 max=14174; longest ends at line 12
+D-08 longest gap between GAS_SAMPLE 14174 ms (< 3000) with 2/10 failed attempts -> FAIL

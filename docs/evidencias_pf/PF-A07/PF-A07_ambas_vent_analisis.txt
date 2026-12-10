@@ -1,0 +1,62 @@
+
+== FILE PF-A07_ambas_vent_ESP32.log ==
+   board=vent lines=1929 span=30.9 min boots=0 reset_reasons=- utc_clock=yes
+   error/warning lines: 1
+     line 3311 t=445062 MQTT_CONNECT_FAILED stage=tls state=-3 stage_ms=8253 blocked_ms=8253 failures=1 next_retry_ms=5000
+
+== RNF1 stability (A11) ==
+RNF1 longest run without restart: 30.9 min (>= 30) -> PASS
+RNF1 restarts inside the log: 0 (0) -> PASS
+   log started on a running board: drops counted from the first HEALTH line
+   HEALTH lines=30 heap first/last=192172/190224 rssi -67..-51 dBm
+RNF1 longest loop iteration: 10005 ms (<= 500) -> FAIL
+RNF1 WiFi + MQTT drops: 2 (0) -> FAIL
+RNF1 free heap loss: 1948 bytes (<= 4096) -> PASS
+
+== RNF4 reporting, V1 complete reports, V2 seq ==
+   reports=36 failed=0 events={'boot': 1, 'heartbeat': 34, 'gas_changed': 1}
+   origins={'boot': 36}
+V1 reports missing an attribute: 0 (0) -> PASS
+V3 largest report: 286 bytes (< 1024) -> PASS
+   gap between published reports ms: n=33 min=999 median=60000 mean=51636 p95=60001 max=60002
+RNF4 longest gap while connected: 60002 ms (<= 61500) -> PASS
+RNF4 shortest gap: 999 ms (>= 995) -> PASS
+V2 segment from line 2874: seq 1..36, published 36, failed 0, never attempted 0 (0) -> PASS
+   published: 70/h -> 1680/day -> 50388/month (input for B04)
+
+== RNF3 voice commands on the board (A02 lights / A03 window) ==
+   no DELTA_RX followed by an applied command
+
+== E1 / E2 / RNF7 edge response (A05) ==
+   GAS_READY at t=60890 ms (61 s after boot)
+E2 alarms during warm-up: 0 (0) -> PASS
+E1 alarm changes outside the thresholds: 0/0 (0) -> NOT ENOUGH DATA
+   GAS_ALARM_ON -> ACTUATOR_DONE open ms: n=0
+   GAS_ALARM_OFF -> ACTUATOR_DONE closed ms: n=0
+RNF7 edge response max 0 ms (<= 1000), alarms without window move: 0 -> FAIL
+A05 smoke cycles in auto: 0 (>= 10) -> FAIL
+
+== C1 / RNF8 cloud response seen from board 1 (A06) ==
+   no gas_alarm_on report in manual mode
+
+== F4 alarm buzzer (PF-A02) ==
+F4 no BUZZER_ON/BUZZER_OFF in the log (firmware without buzzer) -> INFO
+
+== RNF9 offline operation / RNF5 reconnection (A09) ==
+   MQTT_LOST line 3019: offline 5.3 s; alarms=0 edge actions=0 lost seq=[]
+     WIFI_CONNECTED t=154511 -> MQTT_CONNECTED +0 ms -> GET_RX +870 ms
+RNF5 no pending command applied after reconnecting -> INFO
+   MQTT_LOST line 3308: offline 15.9 s; alarms=0 edge actions=0 lost seq=[]
+     WIFI_CONNECTED t=452698 -> MQTT_CONNECTED +0 ms -> GET_RX +None ms
+RNF5 no pending command applied after reconnecting -> INFO
+
+== RNF-PF2 WiFi portal (PF-A01) ==
+RNF-PF2 no WIFI_PORTAL_OPEN in the log -> INFO
+
+== D-08 connection blocking (PF-A10) ==
+   failed MQTT attempts: 1 by stage {'tls': 1}
+   blocked_ms per failed attempt: n=1 min=8253 median=8253 mean=8253 p95=8253 max=8253
+   blocked_ms per successful connection: n=2 min=2636 median=3980 mean=3980 p95=5324 max=5324
+   HEALTH max_loop_ms: n=31 min=26 median=27 mean=681 p95=4978 max=10005
+   GAS_SAMPLE gaps ms: n=1825 min=2 median=1000 mean=1015 p95=1000 max=18543; longest ends at line 3312
+D-08 longest gap between GAS_SAMPLE 18543 ms (< 3000) with 1/10 failed attempts -> FAIL

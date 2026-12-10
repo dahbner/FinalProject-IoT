@@ -1,0 +1,50 @@
+
+== FILE PF-A07_ambas_lights_ESP32.log ==
+   board=lights lines=121 span=30.7 min boots=0 reset_reasons=- utc_clock=yes
+   error/warning lines: 0
+
+== RNF1 stability (A11) ==
+RNF1 longest run without restart: 30.7 min (>= 30) -> PASS
+RNF1 restarts inside the log: 0 (0) -> PASS
+   log started on a running board: drops counted from the first HEALTH line
+   HEALTH lines=30 heap first/last=197124/197124 rssi -71..-54 dBm
+RNF1 longest loop iteration: 49 ms (<= 500) -> PASS
+RNF1 WiFi + MQTT drops: 0 (0) -> PASS
+RNF1 free heap loss: 0 bytes (<= 4096) -> PASS
+
+== RNF4 reporting, V1 complete reports, V2 seq ==
+   reports=46 failed=0 events={'presence_detected': 11, 'presence_cleared': 11, 'heartbeat': 24}
+   origins={'boot': 46}
+V1 reports missing an attribute: 0 (0) -> PASS
+V3 largest report: 368 bytes (< 1024) -> PASS
+   gap between published reports ms: n=45 min=1550 median=59999 mean=40963 p95=60001 max=60001
+RNF4 longest gap while connected: 60001 ms (<= 61500) -> PASS
+RNF4 shortest gap: 1550 ms (>= 995) -> PASS
+V2 segment from line 3: seq 4..49, published 46, failed 0, never attempted 0 (0) -> PASS
+   published: 90/h -> 2156/day -> 64671/month (input for B04)
+
+== RNF3 voice commands on the board (A02 lights / A03 window) ==
+   no DELTA_RX followed by an applied command
+
+== RNF2 PIR (A12) ==
+   PRESENCE_DETECTED=11 PRESENCE_CLEARED=11 (compare with the passes counted on video)
+   presence episodes ms: n=11 min=11750 median=12700 mean=14236 p95=18300 max=23900
+RNF2 episodes shorter than the 10000 ms hold: 0 (0) -> PASS
+
+== F5 presence LED (PF-A03) ==
+   PRESENCE_DETECTED -> PRESENCE_LED_ON ms: n=11 min=0 median=1 mean=1 p95=1 max=1
+F5 PRESENCE_LED_ON: max 1 ms (<= 100), 11/10 cycles, missing 0 (0) -> PASS
+   PRESENCE_CLEARED -> PRESENCE_LED_OFF ms: n=11 min=0 median=1 mean=1 p95=1 max=1
+F5 PRESENCE_LED_OFF: max 1 ms (<= 100), 11/10 cycles, missing 0 (0) -> PASS
+
+== RNF9 offline operation / RNF5 reconnection (A09) ==
+   no WIFI_LOST or MQTT_LOST in this log
+
+== RNF-PF2 WiFi portal (PF-A01) ==
+RNF-PF2 no WIFI_PORTAL_OPEN in the log -> INFO
+
+== D-08 connection blocking (PF-A10) ==
+   failed MQTT attempts: 0 by stage -
+   blocked_ms per failed attempt: n=0
+   HEALTH max_loop_ms: n=31 min=37 median=37 mean=39 p95=48 max=49
+D-08 no GAS_SAMPLE lines (board 2): only max_loop_ms applies -> INFO

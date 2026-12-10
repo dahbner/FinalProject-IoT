@@ -14,7 +14,24 @@
 
 > Este proyecto parte de la Práctica 4. Su informe se conserva sin cambios en [Informe_P4.md](Informe_P4.md) y el de la Práctica 3 en [Informe.md](Informe.md). Las evidencias de la P4 están en [docs/evidencias_p4/](docs/evidencias_p4/) y las del proyecto final en [docs/evidencias_pf/](docs/evidencias_pf/).
 
-<!-- Completar al final: resumen ejecutivo con la tabla de cumplimiento (requisito, declarado, medido, veredicto) usando los números de §5.1. -->
+## Resumen ejecutivo
+
+SmartLoft pasa de la Práctica 4 a dos productos que se vinculan por separado con Alexa: la ventilación por gas (placa 1) y las luces por zona con sensor de presencia (placa 2). Cada placa se conecta al WiFi desde un portal cautivo, sin reprogramarla; las luces se renombran por voz; la alarma de gas tiene buzzer; la entrada tiene un LED de presencia; y el histórico de DynamoDB se lee, sin escribir nada, en un dashboard con indicadores para decidir.
+
+| Requisito | Declarado | Medido | Veredicto |
+|---|---|---|---|
+| Portal WiFi (RF16, RNF-PF2) | ≤ 120 s | 46.3 a 116.7 s (n = 10) | PASS |
+| Renombrar luces por voz (F1) | Todas las frases y reglas | 9 casos; el nombre sobrevive a un reinicio | PASS |
+| Productos separados (F2) | Respuesta correcta en cada combinación | 15/15 | PASS |
+| Buzzer y LED de presencia (RNF-PF5) | ≤ 100 ms; buzzer nunca en `manual` | Máximo 22 ms y 1 ms; 0 en `manual` | PASS |
+| C1 (O4) | ≤ 5000 ms | 476 a 4249 ms (n = 10) | PASS |
+| Estabilidad (RNF-PF1) | ≥ 30 min, 0 reinicios | 30.7 y 30.9 min con las dos placas, 0 reinicios, 0 reportes fallidos | PASS |
+| Orden pendiente al reconectar | Se aplica sola | 795 y 786 ms después de reconectar | PASS |
+| Pruebas unitarias | 100 % | 135/135 | PASS |
+| Actualidad de los reportes (RNF-PF3) | ≤ 120 s | <!-- Completar con PF-A08. --> | <!-- Completar --> |
+| Gas sin Internet (RNF-PF6) | Hueco < 3 s | <!-- Completar con PF-A10. --> | <!-- Completar --> |
+
+Las pruebas encontraron siete defectos, todos corregidos (§4.10). Queda abierto un resultado negativo: una caída de MQTT dejó el gas 18.5 s sin muestrear (§4.4).
 
 ---
 ## Contenido
@@ -604,7 +621,48 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 ---
 ## 5. Resultados
 
-<!-- Completar con los datos reales: 5.1 declarado frente a medido (RNF-PF1 a RNF-PF6 y regresión de la P4); 5.2 requerimientos funcionales; 5.3 indicadores obtenidos del dashboard con el periodo de PF-A07; 5.4 análisis crítico. -->
+### 5.1 Declarado frente a medido
+
+| ID | Declarado | Medido | Prueba | Veredicto |
+|---|---|---|---|---|
+| RNF-PF1 | ≥ 30 min con 0 reinicios, integridad ≥ 99 % por `seq`, almacenamiento ≤ 5 s | Placa 2 sola: 30.8 min, 0 reinicios, 102 `seq` publicados y 0 fallidos. Las dos placas a la vez: 30.7 y 30.9 min, 0 reinicios, 46/0 y 36/0 `seq`; la placa 1 tuvo 2 caídas de MQTT y se reconectó sola | PF-A07 | PASS en las placas <!-- Completar con PF-A07 --dynamo: integridad y latencia de almacenamiento medidas en DynamoDB. --> |
+| RNF-PF2 | Portal ≤ 120 s; contraseña incorrecta: el portal sigue abierto; E1 con el portal abierto | 10 configuraciones de 46.3 a 116.7 s (promedio 67.2 s); la contraseña incorrecta dejó el portal abierto; con el portal abierto, 11 de 11 alarmas de gas simulado (`vent_local_test`) movieron la ventana, en 430 ms como máximo | PF-A01, PF-A02 | PASS |
+| RNF-PF3 | ≤ 120 s de `storedTs` al dashboard | <!-- Completar con PF-A08. --> | PF-A08 | <!-- Completar --> |
+| RNF-PF4 | La exportación y el dashboard no salen de la capa gratuita | <!-- Completar con PF-B03. --> | PF-B03 | <!-- Completar --> |
+| RNF-PF5 | Alarma → buzzer y PIR → LED de presencia ≤ 100 ms; el buzzer nunca suena en `manual` | Buzzer: 0 a 22 ms al encender (n = 21) y 11 a 22 ms al apagar (n = 20); con gas real, 11 a 12 ms; 0 `BUZZER_ON` en `manual` en 10 ciclos. LED de presencia: 1 ms como máximo (n = 27 en PF-A03 y 37 en PF-A07) | PF-A02, PF-A03, PF-A07 | PASS |
+| RNF-PF6 | Hueco máximo entre `GAS_SAMPLE` < 3 s mientras fallan los intentos de MQTT | <!-- Completar con PF-A10. --> En PF-A07, con Internet, una caída de MQTT dejó el gas 18.5 s sin muestrear (§4.4) | PF-A10, PF-A07 | <!-- Completar --> |
+
+**Regresión de la P4** (mismos criterios que en la P4):
+
+| Requisito | Criterio | Medido | Prueba | Veredicto |
+|---|---|---|---|---|
+| C1: la Nube pasa la ventilación a `auto` | ≤ 5000 ms | n = 10: 476 a 4249 ms; 498 ms de promedio en los siete ciclos seguidos | PF-A06 | PASS |
+| Voz → luz aplicada | ≤ 1500 ms | n = 16: 41 ms como máximo para aplicarla y 83 ms para reportarla | PF-A07 | PASS |
+| Reconexión | Vuelve sola y sin perder reportes | 3 cortes de 33 a 38 s: MQTT a los 2.1–2.5 s de volver el WiFi, 0 `seq` perdidos | PF-A09 | PASS |
+| Orden pendiente | Se aplica al reconectarse | Cortes de 27 s y de 5 min: aplicada a los 795 y 786 ms de `MQTT_CONNECTED` | PF-A09 | PASS |
+| Separación entre reportes (RNF4) | ≥ 1 s | 954 ms en la primera medición; 999 ms después de corregir D-PF4 | PF-A07 | PASS después de la corrección |
+| E1 con el servo | La ventana se abre y se cierra sola | <!-- Completar con E1 ×10 con el servo. --> | PF-A09 | <!-- Completar --> |
+
+### 5.2 Requerimientos funcionales
+
+| ID | Resultado | Evidencia | Veredicto |
+|---|---|---|---|
+| F1: renombrar las luces por voz | 9 casos en el simulador, incluido un reinicio que conservó el nombre; después de D-PF7, una luz renombrada ya no responde a su nombre anterior | PF-A04, D-PF7, PF-B01 | PASS |
+| F2: productos separados | 15 de 15 respuestas correctas en cinco estados de vinculación | PF-A05 | PASS |
+| RF16 (F3): portal WiFi | Ver RNF-PF2; las credenciales sobrevivieron al reinicio y la placa volvió sola a la red guardada después de D-PF1 a D-PF3 | PF-A01 | PASS |
+| F4: buzzer de alarma | 64 de 64 casos automáticos y gas real en `auto` y en `manual` | PF-A02 | PASS |
+| F6: LED de presencia | 14 detecciones, LED fijo durante toda la presencia, sin parpadeos | PF-A03 | PASS |
+| RF17: reportes con datos reales | Dashboard con filtros por *Thing* y fechas y nueve indicadores (§2.7) <!-- Completar con la captura del dashboard (PF-A07/PF-A08). --> | §3.6 | <!-- Completar --> |
+| RF18: flujo DynamoDB → reportes | Exportación solo con `Query` (11 de 11 pruebas unitarias; cualquier otra operación falla); recarga cada 60 s <!-- Completar con PF-A08 y el AccessDenied de §3.6. --> | PF-B01, PF-A08 | <!-- Completar --> |
+| RF19: observaciones de la P4 | Atendidas O1, O3, O4, O6 y O8; parcialmente O5 y O9 <!-- Completar con O2 y O7. --> | §6 | — |
+
+### 5.3 Análisis crítico
+
+- **Las pruebas encontraron siete defectos que no aparecían en las pruebas unitarias ni en la compilación** (§4.10): un reinicio al guardar la red, una reconexión que no ocurría con el hotspot del iPhone, la respuesta del Shadow perdida por el tamaño del búfer y una luz renombrada que seguía respondiendo a su nombre anterior, entre otros. Todos quedaron corregidos y con su commit; cinco de ellos (D-PF1 a D-PF5) aparecieron recién en las placas con la red real.
+- **C1 cumple con margen, pero depende del estado de la Lambda.** Los tres primeros ciclos tardaron entre 1.8 y 4.2 s y los siguientes, unos 0.5 s. El peor caso quedó a 0.75 s del límite: una cadena más larga en la Nube (otra consulta, otra Lambda) lo podría pasar.
+- **El muestreo del gas sigue dependiendo de la conexión MQTT.** D-08 mejoró el caso sin Internet, pero una caída de MQTT con Internet dejó el gas 18.5 s sin muestrear (§4.4). Mientras la conexión siga en el bucle principal, E1 puede quedar ciego unos segundos.
+- **La skill distingue un corte corto de uno largo.** Con menos de 150 s sin reportes no avisa que la casa está desconectada, aunque la orden se aplica igual al reconectarse (PF-A09). Es el diseño de la P3, pero el usuario puede no entender por qué no recibe confirmación.
+- **Pruebas que dependen de una sola persona o equipo.** El segundo usuario (O5) quedó cubierto solo con pruebas unitarias, y PF-A10 necesita un hotspot Android.
 
 ---
 ## 6. Observaciones de la revisión de la P4 (RF19)
@@ -624,7 +682,12 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 ---
 ## 7. Conclusiones
 
-<!-- Completar al final, con los números de §5. -->
+- **Los dos pedidos del docente funcionan de punta a punta.** Renombrar una luz pasa por la skill, el Shadow, la NVS de la placa y vuelve en `reported.light_names`; un renombre sobrevive a un reinicio (PF-A04). Los productos se vinculan por separado, y cada orden llega solo al producto vinculado: 15 de 15 respuestas correctas (PF-A05).
+- **La placa ya no necesita reprogramarse para cambiar de red.** El portal configuró la red en 67.2 s de promedio y nunca pasó de 120 s (PF-A01), y con el portal abierto la ventilación siguió reaccionando a las alarmas (gas simulado) en 430 ms como máximo.
+- **La lógica en el Edge es rápida y no depende de la Nube.** Buzzer en 22 ms y LED de presencia en 1 ms como máximo (PF-A02, PF-A03); la orden pendiente se aplicó en menos de 1 s al volver la red, aun después de 5 minutos sin Internet (PF-A09).
+- **C1 cumple, pero con poco margen en frío.** Diez mediciones entre 476 y 4249 ms (PF-A06): en uso continuo, unos 0.5 s; después de un rato sin uso, hasta 4.2 s.
+- **Probar en las placas fue lo que más encontró.** De siete defectos, cinco aparecieron recién con las placas y la red real (§4.10); las pruebas unitarias (135/135) cubren la lógica de la Nube, no el WiFi ni el MQTT.
+- **El punto débil sigue siendo la conexión MQTT en el bucle principal**: una caída dejó el gas 18.5 s sin muestrear (§4.4). <!-- Completar con el resultado de PF-A10. -->
 
 ## 8. Recomendaciones
 
@@ -632,7 +695,10 @@ Skill desplegada con el commit `14eeb9d`, simulador de Alexa en español. En cad
 - Probar la red enviada desde el portal sin bloquear el bucle: hoy se detiene entre 5.6 y 12 s al guardar (§4.1).
 - Registrar en el log cuando PubSubClient descarta un mensaje por tamaño, o validar el tamaño del Shadow en la nube: D-PF5 pasó sin ningún error visible.
 - Calentar el MQ-2 al menos 15 minutos antes de una demostración con gas real: con menos tiempo, el mismo gas dio la mitad de la lectura (§4.2).
-<!-- Completar: el resto, según los resultados. -->
+- Mantener caliente la Lambda de control, o medir su arranque en frío con el `Init Duration` de CloudWatch: el primer C1 tardó 4.2 s, a 0.75 s del límite (§4.7).
+- Avisar al usuario cuando la placa no confirma una orden aunque todavía no se la considere desconectada: con un corte de 27 s, Alexa solo dijo que no recibía la confirmación (§4.5).
+- Conseguir una segunda cuenta de Alexa para probar el aislamiento entre usuarios con la voz y no solo con las pruebas unitarias (O5).
+- Usar en las pruebas sin Internet un hotspot que siga encendido sin datos móviles: el del iPhone se apaga al cortar los datos.
 
 ## 9. Anexos
 

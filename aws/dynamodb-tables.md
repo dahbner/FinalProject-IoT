@@ -2,26 +2,28 @@
 
 Región `us-east-2`, capacidad **on-demand** (se paga por solicitud; a este volumen son centavos al mes).
 
-## `smartloft-user-thing`: qué Things tiene cada usuario de Alexa
+## `smartloft-user-thing`: qué casa y qué productos vinculó cada usuario de Alexa
 
 | Propiedad | Valor |
 |---|---|
 | Clave de partición | `userId` (String): el `context.System.user.userId` que envía Alexa |
-| Clave de ordenamiento | `place` (String): `vent` o `lights` |
-| Otros atributos | `thingName` (S), `homeCode` (S), `linkedAt` (S, ISO 8601 en UTC) |
+| Clave de ordenamiento | `place` (String): `home`, `lights` o `vent` |
+| Otros atributos | `homeCode` (S), `linkedAt` (S, ISO 8601 en UTC); `thingName` (S) solo en los productos |
 
-Cada código de casa crea **dos ítems** por usuario, uno por placa:
+Iluminación y ventilación son **productos separados** (F2). Primero se registra la casa ("vincula mi casa con el código 739264") y después cada producto que el usuario tenga ("vincula la iluminación", "vincula la ventilación"). Un producto aparece en la tabla solo después de vincularlo, y solo si su Thing existe en IoT Core:
 
 ```json
-{ "userId": "amzn1.ask.account.…", "place": "vent",   "thingName": "smartloft-739264-vent",   "homeCode": "739264", "linkedAt": "2026-11-24T05:57:12+00:00" }
-{ "userId": "amzn1.ask.account.…", "place": "lights", "thingName": "smartloft-739264-lights", "homeCode": "739264", "linkedAt": "2026-11-24T05:57:12+00:00" }
+{ "userId": "amzn1.ask.account.…", "place": "home",   "homeCode": "739264", "linkedAt": "2026-12-10T12:00:00+00:00" }
+{ "userId": "amzn1.ask.account.…", "place": "lights", "thingName": "smartloft-739264-lights", "homeCode": "739264", "linkedAt": "2026-12-10T12:01:00+00:00" }
 ```
 
 | Operación | Cuándo | Método |
 |---|---|---|
-| `Query userId = :u` | En cada intent que necesita la casa del usuario (patrón P4) | `LinkRepository.find_things()` |
-| `PutItem` ×2 | Al vincular o cambiar la vinculación | `LinkRepository.save()` |
-| `DeleteItem` ×2 | Al desvincular | `LinkRepository.delete()` |
+| `Query userId = :u` | En cada intent: casa registrada y productos vinculados (patrón P4) | `LinkRepository.find_links()` |
+| `PutItem` | Al registrar la casa, o al vincular un producto | `save_home()`, `save_product()` |
+| `DeleteItem` | Al desvincular un producto, al cambiar de casa (productos de la casa anterior) o al desvincular todo | `delete()`, `delete_all()` |
+
+Los nombres de las luces **no** se guardan en esta tabla: viven en el Shadow `-lights` (`light_names`), la placa los guarda en NVS y la Lambda de datos los copia en cada ítem de `smartloft-data` (`lightNames`).
 
 ## `smartloft-data`: lecturas y eventos de las placas
 

@@ -40,9 +40,15 @@ VENT_REPORTED = {
     "window": "closed", "servo_angle": 0, "mode": "manual",
     "gas_high_pct": 15, "gas_low_pct": 8,
 }
+DEFAULT_NAMES = {
+    "light_kitchen": "cocina", "light_bedroom": "habitación", "light_living": "sala",
+    "light_bathroom": "baño", "light_desk": "escritorio",
+}
+LIGHT_KEYS = tuple(DEFAULT_NAMES)
 LIGHTS_REPORTED = {
-    "light_kitchen": "off", "light_living": "off", "light_dining": "off",
-    "light_bathroom": "off", "light_bedroom": "off", "presence": False,
+    "light_kitchen": "off", "light_bedroom": "off", "light_living": "off",
+    "light_bathroom": "off", "light_desk": "off", "presence": False,
+    "light_names": DEFAULT_NAMES,
 }
 
 
@@ -125,7 +131,11 @@ class FakeIotData:
                 and self.reads_since_update >= self.device_reads):
             state = self.shadows[thingName]["state"]
             applied = {k: v for k, v in state["desired"].items() if k != "cmd_origin"}
-            state["reported"].update(applied)
+            for key, value in applied.items():
+                if isinstance(value, dict):  # light_names: only the changed names
+                    state["reported"][key] = dict(state["reported"].get(key, {}), **value)
+                else:
+                    state["reported"][key] = value
         body = json.dumps(self.shadows[thingName]).encode("utf-8")
         return {"payload": io.BytesIO(body)}
 
@@ -141,7 +151,7 @@ class FakeIotData:
         return {"payload": io.BytesIO(json.dumps({"version": shadow["version"]}).encode())}
 
 
-def envelope(user_id, request):
+def envelope(user_id, request, session_attributes=None):
     request.setdefault("requestId", "amzn1.echo-api.request.test")
     request.setdefault("timestamp", "2026-11-24T12:00:00Z")
     request.setdefault("locale", "es-US")
@@ -152,6 +162,7 @@ def envelope(user_id, request):
             "sessionId": "amzn1.echo-api.session.test",
             "application": {"applicationId": "amzn1.ask.skill.test"},
             "user": {"userId": user_id},
+            "attributes": dict(session_attributes or {}),
         },
         "context": {"System": {
             "application": {"applicationId": "amzn1.ask.skill.test"},
@@ -162,7 +173,7 @@ def envelope(user_id, request):
     }
 
 
-def intent(user_id, name, **slots):
+def intent(user_id, name, session=None, **slots):
     """slots: name -> spoken value, or (spoken value, resolved id)."""
     built = {}
     for slot_name, value in slots.items():
@@ -181,7 +192,7 @@ def intent(user_id, name, **slots):
     return envelope(user_id, {
         "type": "IntentRequest",
         "intent": {"name": name, "confirmationStatus": "NONE", "slots": built},
-    })
+    }, session)
 
 
 class SkillTestCase(unittest.TestCase):
@@ -201,13 +212,17 @@ class SkillTestCase(unittest.TestCase):
         records = [json.loads(line.split(":", 2)[2]) for line in logs.output
                    if "SKILL_REQUEST" in line]
         self.assertEqual(len(records), 1, "one log line per request")
+        self.session = response.get("sessionAttributes") or {}
         return response["response"]["outputSpeech"]["ssml"], records[0]
 
-    def link(self, user_id=USER_A, code=CODE_1):
-        skill.links.save(user_id, code)
+    def link(self, user_id=USER_A, code=CODE_1, products=("lights", "vent")):
+        skill.links.save_home(user_id, code)
+        for product in products:
+            skill.links.save_product(user_id, code, product)
 
-    def home(self, vent=None, lights=None, age_s=10, vent_desired=None):
-        self.link()
+    def home(self, vent=None, lights=None, age_s=10, vent_desired=None,
+             products=("lights", "vent")):
+        self.link(products=products)
         self.iot_data.put_shadow(VENT_1, dict(VENT_REPORTED, **(vent or {})),
                                  desired=vent_desired, age_s=age_s)
         self.iot_data.put_shadow(LIGHTS_1, dict(LIGHTS_REPORTED, **(lights or {})),
@@ -218,33 +233,82 @@ class SkillTestCase(unittest.TestCase):
 
 
 class LinkingTests(SkillTestCase):
-    def test_link_valid_code_stores_one_item_per_place(self):
-        speech, record = self.call(intent(USER_A, "LinkThing", code=CODE_1))
-        self.assertIn("quedó vinculada", speech)
-        self.assertEqual(self.table.items[(USER_A, "vent")]["thingName"], VENT_1)
-        self.assertEqual(self.table.items[(USER_A, "lights")]["thingName"], LIGHTS_1)
-        self.assertEqual(self.table.items[(USER_A, "vent")]["homeCode"], CODE_1)
-        self.assertRegex(self.table.items[(USER_A, "lights")]["linkedAt"], r"^\d{4}-\d\d-\d\dT")
-        self.assertEqual(record["result"], "linked")
+    """F2: the home is registered first and each product is linked apart."""
 
-    def test_link_unknown_code_is_rejected(self):
+    def test_link_home_stores_only_the_home_item(self):
+        speech, record = self.call(intent(USER_A, "LinkThing", code=CODE_1))
+        self.assertIn("quedó registrada", speech)
+        self.assertIn("vincula la iluminación", speech)
+        self.assertEqual(set(self.table.items), {(USER_A, "home")})
+        self.assertEqual(self.table.items[(USER_A, "home")]["homeCode"], CODE_1)
+        self.assertRegex(self.table.items[(USER_A, "home")]["linkedAt"], r"^\d{4}-\d\d-\d\dT")
+        self.assertEqual(record["result"], "home_linked")
+
+    def test_link_unknown_home_is_rejected(self):
         speech, record = self.call(intent(USER_A, "LinkThing", code="111111"))
         self.assertIn("No encontré", speech)
         self.assertEqual(self.table.items, {})
-        self.assertEqual(record["result"], "thing_not_found")
+        self.assertEqual(record["result"], "home_not_found")
+
+    def test_home_with_only_one_product_can_be_registered(self):
+        self.iot.names.discard(LIGHTS_2)
+        _, record = self.call(intent(USER_A, "LinkThing", code=CODE_2))
+        self.assertEqual(record["result"], "home_linked")
 
     def test_link_invalid_code_is_rejected(self):
         speech, record = self.call(intent(USER_A, "LinkThing", code="12345"))
         self.assertIn("seis dígitos", speech)
         self.assertEqual(record["result"], "invalid_code")
 
-    def test_link_change_replaces_both_items(self):
+    def test_link_product_after_home(self):
+        self.link(products=())
+        speech, record = self.call(intent(USER_A, "LinkProduct", product=("iluminación", "lights")))
+        self.assertIn("la iluminación quedó vinculada", speech)
+        self.assertEqual(self.table.items[(USER_A, "lights")]["thingName"], LIGHTS_1)
+        self.assertNotIn((USER_A, "vent"), self.table.items)
+        self.assertEqual(record["result"], "product_linked")
+
+    def test_link_product_without_home_asks_for_the_home(self):
+        speech, record = self.call(intent(USER_A, "LinkProduct", product=("ventilación", "vent")))
+        self.assertIn("Primero registra tu casa", speech)
+        self.assertEqual(self.table.items, {})
+        self.assertEqual(record["result"], "not_linked")
+
+    def test_link_product_the_home_does_not_have(self):
+        self.iot.names.discard(VENT_1)
+        self.link(products=())
+        speech, record = self.call(intent(USER_A, "LinkProduct", product=("ventilación", "vent")))
+        self.assertIn("no tiene un producto de ventilación", speech)
+        self.assertNotIn((USER_A, "vent"), self.table.items)
+        self.assertEqual(record["result"], "thing_not_found")
+
+    def test_link_product_twice(self):
+        self.link(products=("lights",))
+        speech, record = self.call(intent(USER_A, "LinkProduct", product=("luces", "lights")))
+        self.assertIn("ya estaba vinculada", speech)
+        self.assertEqual(record["result"], "already_linked")
+
+    def test_change_home_unlinks_products_of_the_old_home(self):
         self.link(USER_A, CODE_1)
         speech, record = self.call(intent(USER_A, "LinkThing", code=CODE_2))
-        self.assertIn("cambié", speech)
-        self.assertEqual(self.table.items[(USER_A, "vent")]["thingName"], VENT_2)
-        self.assertEqual(self.table.items[(USER_A, "lights")]["thingName"], LIGHTS_2)
-        self.assertEqual(record["result"], "changed")
+        self.assertIn("cambié tu casa", speech)
+        self.assertEqual(set(self.table.items), {(USER_A, "home")})
+        self.assertEqual(self.table.items[(USER_A, "home")]["homeCode"], CODE_2)
+        self.assertEqual(record["result"], "home_changed")
+
+    def test_unlink_one_product_keeps_the_other(self):
+        self.link()
+        speech, record = self.call(intent(USER_A, "UnlinkProduct", product=("iluminación", "lights")))
+        self.assertIn("quedó desvinculada", speech)
+        self.assertEqual(set(self.table.items), {(USER_A, "home"), (USER_A, "vent")})
+        self.assertEqual(record["result"], "product_unlinked")
+
+    def test_unlink_home_removes_everything(self):
+        self.link()
+        speech, record = self.call(intent(USER_A, "UnlinkThing"))
+        self.assertIn("desvinculados", speech)
+        self.assertEqual(self.table.items, {})
+        self.assertEqual(record["result"], "unlinked")
 
     def test_two_users_keep_their_own_things(self):
         self.link(USER_A, CODE_1)
@@ -252,17 +316,65 @@ class LinkingTests(SkillTestCase):
         self.assertEqual(skill.links.find_things(USER_A)["lights"], LIGHTS_1)
         self.assertEqual(skill.links.find_things(USER_B)["lights"], LIGHTS_2)
 
-    def test_unlink_removes_both_items(self):
-        self.link()
-        speech, record = self.call(intent(USER_A, "UnlinkThing"))
-        self.assertIn("desvinculada", speech)
-        self.assertEqual(self.table.items, {})
-        self.assertEqual(record["result"], "unlinked")
+    def test_list_devices(self):
+        self.link(products=("vent",))
+        speech, record = self.call(intent(USER_A, "ListDevices"))
+        self.assertIn("tienes la ventilación", speech)
+        self.assertNotIn("iluminación", speech)
+        self.assertEqual(record["products"], ["vent"])
 
-    def test_command_without_link_asks_to_link(self):
-        speech, record = self.call(intent(USER_A, "TurnOnLight", zone=("cocina", "kitchen")))
-        self.assertIn("vincula mi casa", speech)
-        self.assertEqual(record["result"], "not_linked")
+
+class ProductCombinationTests(SkillTestCase):
+    """F2: every intent with the four combinations of linked products."""
+
+    LIGHTS_INTENTS = [("TurnOnLight", {"zone": ("cocina", "kitchen")}),
+                      ("GetLightState", {}), ("GetPresence", {}),
+                      ("RenameLight", {"zone": ("sala", "living")})]
+    VENT_INTENTS = [("OpenWindow", {}), ("GetGasLevel", {}), ("GetMode", {}),
+                    ("GetThresholds", {}), ("SetMode", {"mode": ("manual", "manual")})]
+
+    def run_all(self, products):
+        results = {}
+        for name, slots in self.LIGHTS_INTENTS + self.VENT_INTENTS:
+            _, record = self.call(intent(USER_A, name, **slots))
+            results[name] = record["result"]
+        return results
+
+    def test_nothing_linked(self):
+        results = self.run_all(())
+        self.assertEqual(set(results.values()), {"not_linked"})
+
+    def test_only_home(self):
+        self.home(products=())
+        self.assertEqual(set(self.run_all(()).values()), {"product_not_linked"})
+
+    def test_only_ventilation(self):
+        self.home(products=("vent",))
+        results = self.run_all(("vent",))
+        for name, _ in self.LIGHTS_INTENTS:
+            self.assertEqual(results[name], "product_not_linked", name)
+        for name, _ in self.VENT_INTENTS:
+            self.assertNotIn(results[name], ("not_linked", "product_not_linked"), name)
+
+    def test_only_lighting(self):
+        self.home(products=("lights",))
+        results = self.run_all(("lights",))
+        for name, _ in self.LIGHTS_INTENTS:
+            self.assertNotIn(results[name], ("not_linked", "product_not_linked"), name)
+        for name, _ in self.VENT_INTENTS:
+            self.assertEqual(results[name], "product_not_linked", name)
+
+    def test_both(self):
+        self.home()
+        results = self.run_all(("lights", "vent"))
+        self.assertNotIn("not_linked", results.values())
+        self.assertNotIn("product_not_linked", results.values())
+
+    def test_message_names_the_missing_product(self):
+        self.home(products=("vent",))
+        speech, _ = self.call(intent(USER_A, "TurnOnLight", zone=("cocina", "kitchen")))
+        self.assertIn("No tienes un dispositivo de iluminación vinculado", speech)
+        self.assertIn("vincula la iluminación", speech)
 
 
 class LightTests(SkillTestCase):
@@ -271,17 +383,15 @@ class LightTests(SkillTestCase):
         speech, record = self.call(intent(USER_A, "TurnOnLight", zone=("cocina", "kitchen")))
         self.assertEqual(self.iot_data.updates, [(LIGHTS_1, {"state": {"desired": {
             "light_kitchen": "on", "cmd_origin": "voice"}}})])
-        self.assertIn("la luz de la cocina quedó encendida", speech)
+        self.assertIn("la luz de cocina quedó encendida", speech)
         self.assertEqual(record["result"], "confirmed")
         self.assertIsNotNone(record["confirm_ms"])
 
     def test_turn_off_all_lights(self):
-        self.home(lights={k: "on" for k in LIGHTS_REPORTED if k.startswith("light_")})
+        self.home(lights={k: "on" for k in LIGHT_KEYS})
         speech, _ = self.call(intent(USER_A, "TurnOffLight", zone=("todas", "all")))
         desired = self.iot_data.updates[0][1]["state"]["desired"]
-        self.assertEqual({k for k, v in desired.items() if v == "off"},
-                         {"light_kitchen", "light_living", "light_dining",
-                          "light_bathroom", "light_bedroom"})
+        self.assertEqual({k for k, v in desired.items() if v == "off"}, set(LIGHT_KEYS))
         self.assertIn("todas las luces quedaron apagadas", speech)
 
     def test_synonym_without_resolution_is_understood(self):
@@ -300,7 +410,8 @@ class LightTests(SkillTestCase):
     def test_unknown_zone_is_explained(self):
         self.home()
         speech, record = self.call(intent(USER_A, "TurnOnLight", zone="garaje"))
-        self.assertIn("No reconocí la zona", speech)
+        self.assertIn("No reconocí esa luz", speech)
+        self.assertIn("cocina, habitación, sala, baño y escritorio", speech)
         self.assertEqual(record["result"], "unknown_zone")
 
     def test_board_that_does_not_confirm(self):
@@ -320,22 +431,105 @@ class LightTests(SkillTestCase):
     def test_which_lights_are_on(self):
         self.home(lights={"light_kitchen": "on", "light_bedroom": "on"})
         speech, _ = self.call(intent(USER_A, "GetLightState"))
-        self.assertIn("Están encendidas las luces de la cocina y la habitación", speech)
+        self.assertIn("Están encendidas las luces de cocina y habitación", speech)
 
     def test_state_of_one_light(self):
-        self.home(lights={"light_dining": "on"})
-        speech, _ = self.call(intent(USER_A, "GetLightState", zone=("comedor", "dining")))
-        self.assertIn("La luz del comedor está encendida", speech)
+        self.home(lights={"light_desk": "on"})
+        speech, _ = self.call(intent(USER_A, "GetLightState", zone=("escritorio", "desk")))
+        self.assertIn("La luz de escritorio está encendida", speech)
 
-    def test_one_light_on_uses_del(self):
-        self.home(lights={"light_dining": "on"})
+    def test_one_light_on(self):
+        self.home(lights={"light_desk": "on"})
         speech, _ = self.call(intent(USER_A, "GetLightState"))
-        self.assertIn("Está encendida la luz del comedor", speech)
+        self.assertIn("Está encendida la luz de escritorio", speech)
 
-    def test_turn_on_dining_uses_del(self):
+    def test_desk_light_uses_new_pin_key(self):
         self.home()
-        speech, _ = self.call(intent(USER_A, "TurnOnLight", zone=("comedor", "dining")))
-        self.assertIn("la luz del comedor quedó encendida", speech)
+        speech, _ = self.call(intent(USER_A, "TurnOnLight", zone=("escritorio", "desk")))
+        self.assertEqual(self.desired_of(LIGHTS_1)["light_desk"], "on")
+        self.assertIn("la luz de escritorio quedó encendida", speech)
+
+
+class RenameTests(SkillTestCase):
+    """F1: a light is renamed by voice and answers to its new name."""
+
+    def rename(self, zone, new_name):
+        self.call(intent(USER_A, "RenameLight", zone=zone))
+        return self.call(intent(USER_A, "SetLightName", session=self.session,
+                                newName=new_name))
+
+    def test_rename_asks_for_the_new_name(self):
+        self.home()
+        speech, record = self.call(intent(USER_A, "RenameLight", zone=("sala", "living")))
+        self.assertIn("Cómo quieres que se llame la luz de sala", speech)
+        self.assertEqual(self.session["rename_light_key"], "light_living")
+        self.assertEqual(record["result"], "asked_new_name")
+
+    def test_rename_writes_only_that_name_and_waits_for_the_board(self):
+        self.home()
+        speech, record = self.rename(("sala", "living"), "salón")
+        self.assertEqual(self.iot_data.updates, [(LIGHTS_1, {"state": {"desired": {
+            "light_names": {"light_living": "salón"}, "cmd_origin": "voice"}}})])
+        self.assertIn("la luz de sala ahora se llama salón", speech)
+        self.assertEqual(record["result"], "confirmed")
+        self.assertNotIn("rename_light_key", self.session)
+
+    def test_renamed_light_answers_to_its_new_name(self):
+        self.home(lights={"light_names": dict(DEFAULT_NAMES, light_living="salón")})
+        speech, _ = self.call(intent(USER_A, "TurnOnLight", zone="Salon"))
+        self.assertEqual(self.desired_of(LIGHTS_1)["light_living"], "on")
+        self.assertIn("la luz de salón quedó encendida", speech)
+
+    def test_state_uses_the_current_names(self):
+        self.home(lights={"light_living": "on",
+                          "light_names": dict(DEFAULT_NAMES, light_living="salón")})
+        speech, _ = self.call(intent(USER_A, "GetLightState"))
+        self.assertIn("Está encendida la luz de salón", speech)
+
+    def test_default_name_taken_by_another_light_is_not_used(self):
+        # "sala" now belongs to the desk light: "sala" must reach the desk light.
+        names = dict(DEFAULT_NAMES, light_living="salón", light_desk="sala")
+        self.home(lights={"light_names": names})
+        self.call(intent(USER_A, "TurnOnLight", zone=("sala", "living")))
+        self.assertEqual(self.desired_of(LIGHTS_1)["light_desk"], "on")
+        self.assertNotIn("light_living", self.desired_of(LIGHTS_1))
+
+    def test_duplicate_name_is_rejected(self):
+        self.home()
+        speech, record = self.rename(("sala", "living"), "Cocina")
+        self.assertIn("Ya tienes una luz que se llama Cocina", speech)
+        self.assertEqual(self.iot_data.updates, [])
+        self.assertEqual(record["result"], "rejected_duplicate")
+        self.assertEqual(self.session["rename_light_key"], "light_living")  # can retry
+
+    def test_reserved_and_invalid_names_are_rejected(self):
+        self.home()
+        for bad, reason in (("todas", "reserved_name"), ("x", "bad_length"),
+                            ("sala!", "bad_characters"), ("a" * 21, "bad_length")):
+            speech, record = self.rename(("sala", "living"), bad)
+            self.assertIn("entre 2 y 20 caracteres", speech)
+            self.assertEqual(record["result"], f"rejected_{reason}")
+        self.assertEqual(self.iot_data.updates, [])
+
+    def test_new_name_without_choosing_a_light(self):
+        self.home()
+        speech, record = self.call(intent(USER_A, "SetLightName", newName="salón"))
+        self.assertIn("Primero dime qué luz", speech)
+        self.assertEqual(record["result"], "no_light_chosen")
+
+    def test_cannot_rename_all_lights_at_once(self):
+        self.home()
+        speech, record = self.call(intent(USER_A, "RenameLight", zone=("todas", "all")))
+        self.assertIn("una luz a la vez", speech)
+        self.assertEqual(record["result"], "rename_all_rejected")
+
+    def test_reset_names(self):
+        self.home(lights={"light_names": dict(DEFAULT_NAMES, light_living="salón")})
+        speech, record = self.call(intent(USER_A, "ResetLightNames"))
+        desired = self.iot_data.updates[0][1]["state"]["desired"]
+        self.assertEqual(desired["light_names"], DEFAULT_NAMES)
+        self.assertIn("volvieron a llamarse", speech)
+        self.assertEqual(record["result"], "confirmed")
 
     def test_presence(self):
         self.home(lights={"presence": True})

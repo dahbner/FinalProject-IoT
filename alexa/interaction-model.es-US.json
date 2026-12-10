@@ -3,17 +3,38 @@
     "languageModel": {
       "invocationName": "monoambiente inteligente",
       "intents": [
-        { "name": "AMAZON.CancelIntent", "samples": [] },
-        { "name": "AMAZON.HelpIntent", "samples": [] },
-        { "name": "AMAZON.StopIntent", "samples": [] },
-        { "name": "AMAZON.NavigateHomeIntent", "samples": [] },
-        { "name": "AMAZON.FallbackIntent", "samples": [] },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
         {
           "name": "LinkThing",
-          "slots": [{ "name": "code", "type": "AMAZON.NUMBER" }],
+          "slots": [
+            {
+              "name": "code",
+              "type": "AMAZON.NUMBER"
+            }
+          ],
           "samples": [
             "vincula mi casa con el código {code}",
             "vincular mi casa con el código {code}",
+            "registra mi casa con el código {code}",
             "cambia mi casa al código {code}",
             "mi código es {code}"
           ]
@@ -21,11 +42,21 @@
         {
           "name": "UnlinkThing",
           "slots": [],
-          "samples": ["desvincula mi casa", "elimina la vinculación", "desvincular mi casa"]
+          "samples": [
+            "desvincula mi casa",
+            "elimina la vinculación",
+            "desvincular mi casa",
+            "desvincula todo"
+          ]
         },
         {
           "name": "TurnOnLight",
-          "slots": [{ "name": "zone", "type": "ZoneType" }],
+          "slots": [
+            {
+              "name": "zone",
+              "type": "ZoneType"
+            }
+          ],
           "samples": [
             "enciende la luz de la {zone}",
             "enciende la luz del {zone}",
@@ -38,7 +69,12 @@
         },
         {
           "name": "TurnOffLight",
-          "slots": [{ "name": "zone", "type": "ZoneType" }],
+          "slots": [
+            {
+              "name": "zone",
+              "type": "ZoneType"
+            }
+          ],
           "samples": [
             "apaga la luz de la {zone}",
             "apaga la luz del {zone}",
@@ -48,7 +84,12 @@
         },
         {
           "name": "GetLightState",
-          "slots": [{ "name": "zone", "type": "ZoneType" }],
+          "slots": [
+            {
+              "name": "zone",
+              "type": "ZoneType"
+            }
+          ],
           "samples": [
             "está encendida la luz de la {zone}",
             "está encendida la luz del {zone}",
@@ -61,12 +102,20 @@
         {
           "name": "OpenWindow",
           "slots": [],
-          "samples": ["abre la ventana", "abrir la ventana", "abre la ventana de la cocina"]
+          "samples": [
+            "abre la ventana",
+            "abrir la ventana",
+            "abre la ventana de la cocina"
+          ]
         },
         {
           "name": "CloseWindow",
           "slots": [],
-          "samples": ["cierra la ventana", "cerrar la ventana", "cierra la ventana de la cocina"]
+          "samples": [
+            "cierra la ventana",
+            "cerrar la ventana",
+            "cierra la ventana de la cocina"
+          ]
         },
         {
           "name": "GetWindowState",
@@ -91,7 +140,12 @@
         },
         {
           "name": "SetMode",
-          "slots": [{ "name": "mode", "type": "ModeType" }],
+          "slots": [
+            {
+              "name": "mode",
+              "type": "ModeType"
+            }
+          ],
           "samples": [
             "activa el modo {mode}",
             "pon el modo {mode}",
@@ -112,8 +166,14 @@
         {
           "name": "SetThreshold",
           "slots": [
-            { "name": "level", "type": "LevelType" },
-            { "name": "value", "type": "AMAZON.NUMBER" }
+            {
+              "name": "level",
+              "type": "LevelType"
+            },
+            {
+              "name": "value",
+              "type": "AMAZON.NUMBER"
+            }
           ],
           "samples": [
             "cambia el umbral {level} a {value} por ciento",
@@ -140,32 +200,214 @@
             "detectas a alguien en la entrada",
             "hay presencia en la entrada"
           ]
+        },
+        {
+          "name": "LinkProduct",
+          "slots": [
+            {
+              "name": "product",
+              "type": "ProductType"
+            }
+          ],
+          "samples": [
+            "vincula la {product}",
+            "vincular la {product}",
+            "vincula mi {product}",
+            "agrega la {product}",
+            "conecta la {product}"
+          ]
+        },
+        {
+          "name": "UnlinkProduct",
+          "slots": [
+            {
+              "name": "product",
+              "type": "ProductType"
+            }
+          ],
+          "samples": [
+            "desvincula la {product}",
+            "desvincular la {product}",
+            "quita la {product}",
+            "elimina la {product}"
+          ]
+        },
+        {
+          "name": "ListDevices",
+          "slots": [],
+          "samples": [
+            "qué dispositivos tengo",
+            "qué productos tengo",
+            "qué tengo vinculado",
+            "cuáles son mis dispositivos"
+          ]
+        },
+        {
+          "name": "RenameLight",
+          "slots": [
+            {
+              "name": "zone",
+              "type": "ZoneType"
+            }
+          ],
+          "samples": [
+            "cambia el nombre de la luz de la {zone}",
+            "cambia el nombre de la luz del {zone}",
+            "cambia el nombre de la luz de {zone}",
+            "renombra la luz de la {zone}",
+            "renombra la luz del {zone}",
+            "renombra la luz de {zone}",
+            "cambia el nombre de {zone}"
+          ]
+        },
+        {
+          "name": "SetLightName",
+          "slots": [
+            {
+              "name": "newName",
+              "type": "AMAZON.SearchQuery"
+            }
+          ],
+          "samples": [
+            "el nuevo nombre es {newName}",
+            "que se llame {newName}",
+            "llámala {newName}",
+            "ponle de nombre {newName}"
+          ]
+        },
+        {
+          "name": "ResetLightNames",
+          "slots": [],
+          "samples": [
+            "vuelve a los nombres de fábrica",
+            "restablece los nombres de las luces",
+            "pon los nombres originales de las luces"
+          ]
         }
       ],
       "types": [
         {
           "name": "ZoneType",
           "values": [
-            { "id": "kitchen", "name": { "value": "cocina" } },
-            { "id": "living", "name": { "value": "sala", "synonyms": ["sala de estar", "living"] } },
-            { "id": "dining", "name": { "value": "comedor" } },
-            { "id": "bathroom", "name": { "value": "baño" } },
-            { "id": "bedroom", "name": { "value": "habitación", "synonyms": ["dormitorio", "cuarto"] } },
-            { "id": "all", "name": { "value": "todas", "synonyms": ["toda la casa", "todas las luces"] } }
+            {
+              "id": "kitchen",
+              "name": {
+                "value": "cocina"
+              }
+            },
+            {
+              "id": "bedroom",
+              "name": {
+                "value": "habitación",
+                "synonyms": [
+                  "dormitorio",
+                  "cuarto"
+                ]
+              }
+            },
+            {
+              "id": "living",
+              "name": {
+                "value": "sala",
+                "synonyms": [
+                  "sala de estar",
+                  "living"
+                ]
+              }
+            },
+            {
+              "id": "bathroom",
+              "name": {
+                "value": "baño"
+              }
+            },
+            {
+              "id": "desk",
+              "name": {
+                "value": "escritorio",
+                "synonyms": [
+                  "estudio"
+                ]
+              }
+            },
+            {
+              "id": "all",
+              "name": {
+                "value": "todas",
+                "synonyms": [
+                  "toda la casa",
+                  "todas las luces"
+                ]
+              }
+            }
           ]
         },
         {
           "name": "ModeType",
           "values": [
-            { "id": "auto", "name": { "value": "automático", "synonyms": ["auto"] } },
-            { "id": "manual", "name": { "value": "manual" } }
+            {
+              "id": "auto",
+              "name": {
+                "value": "automático",
+                "synonyms": [
+                  "auto"
+                ]
+              }
+            },
+            {
+              "id": "manual",
+              "name": {
+                "value": "manual"
+              }
+            }
           ]
         },
         {
           "name": "LevelType",
           "values": [
-            { "id": "high", "name": { "value": "alto", "synonyms": ["de alarma"] } },
-            { "id": "low", "name": { "value": "bajo", "synonyms": ["de cierre"] } }
+            {
+              "id": "high",
+              "name": {
+                "value": "alto",
+                "synonyms": [
+                  "de alarma"
+                ]
+              }
+            },
+            {
+              "id": "low",
+              "name": {
+                "value": "bajo",
+                "synonyms": [
+                  "de cierre"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "ProductType",
+          "values": [
+            {
+              "id": "lights",
+              "name": {
+                "value": "iluminación",
+                "synonyms": [
+                  "luces",
+                  "las luces"
+                ]
+              }
+            },
+            {
+              "id": "vent",
+              "name": {
+                "value": "ventilación",
+                "synonyms": [
+                  "ventana",
+                  "sensor de gas"
+                ]
+              }
+            }
           ]
         }
       ]

@@ -1,0 +1,127 @@
+# 2026-12-10T09:00:40.418 logger start on COM5
+# 2026-12-10T09:00:40.477 port open
+[11180|-] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=connect_failed
+[30048|-] PIR_READY
+[47601|-] PRESENCE_DETECTED
+[47601|-] PRESENCE_LED_ON
+[47603|-] REPORT_TX_FAILED seq=1 event=boot
+[71181|-] HEALTH uptime_s=71 heap=231048 min_heap=227352 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=8
+[75958|-] PRESENCE_CLEARED
+[75958|-] PRESENCE_LED_OFF
+[75959|-] REPORT_TX_FAILED seq=2 event=boot
+[85508|-] PRESENCE_DETECTED
+[85508|-] PRESENCE_LED_ON
+[85509|-] REPORT_TX_FAILED seq=3 event=boot
+[109612|-] PRESENCE_CLEARED
+[109612|-] PRESENCE_LED_OFF
+[109613|-] REPORT_TX_FAILED seq=4 event=boot
+[110812|-] PRESENCE_DETECTED
+[110812|-] PRESENCE_LED_ON
+[110813|-] REPORT_TX_FAILED seq=5 event=boot
+[131181|-] HEALTH uptime_s=131 heap=230968 min_heap=227240 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=3
+[146519|-] PRESENCE_CLEARED
+[146519|-] PRESENCE_LED_OFF
+[146520|-] REPORT_TX_FAILED seq=6 event=boot
+[148619|-] PRESENCE_DETECTED
+[148619|-] PRESENCE_LED_ON
+[148620|-] REPORT_TX_FAILED seq=7 event=boot
+[191702|-] WIFI_PORTAL_CLOSED reason=timeout
+[191703|-] WIFI_CONNECTING ssid=iPhone de Dabner
+[191712|-] HEALTH uptime_s=191 heap=239144 min_heap=227016 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=1037
+[194561|-] PRESENCE_CLEARED
+[194561|-] PRESENCE_LED_OFF
+[194562|-] REPORT_TX_FAILED seq=8 event=boot
+[199611|-] PRESENCE_DETECTED
+[199611|-] PRESENCE_LED_ON
+[199612|-] REPORT_TX_FAILED seq=9 event=boot
+[200674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (204796) wifi:sta is connecting, return error
+[200682][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[210674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (214796) wifi:sta is connecting, return error
+[210681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[220674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (224796) wifi:sta is connecting, return error
+[220681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[228712|-] PRESENCE_CLEARED
+[228712|-] PRESENCE_LED_OFF
+[228713|-] REPORT_TX_FAILED seq=10 event=boot
+[230674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (234796) wifi:sta is connecting, return error
+[230681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[238312|-] PRESENCE_DETECTED
+[238312|-] PRESENCE_LED_ON
+[238313|-] REPORT_TX_FAILED seq=11 event=boot
+[240674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (244796) wifi:sta is connecting, return error
+[240681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[250674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (254796) wifi:sta is connecting, return error
+[250681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[251711|-] HEALTH uptime_s=251 heap=239280 min_heap=227016 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=17
+[254612|-] PRESENCE_CLEARED
+[254612|-] PRESENCE_LED_OFF
+[254613|-] REPORT_TX_FAILED seq=12 event=boot
+[257812|-] PRESENCE_DETECTED
+[257812|-] PRESENCE_LED_ON
+[257813|-] REPORT_TX_FAILED seq=13 event=boot
+[260674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (264796) wifi:sta is connecting, return error
+[260681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[270674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (274796) wifi:sta is connecting, return error
+[270681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[280674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (284796) wifi:sta is connecting, return error
+[280682][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[290674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (294796) wifi:sta is connecting, return error
+[290681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[300674|-] WIFI_CONNECTING ssid=iPhone de Dabner
+E (304796) wifi:sta is connecting, return error
+[300681][E][WiFiSTA.cpp:317] begin(): connect failed! 0x3007
+[303513|-] PRESENCE_CLEARED
+[303513|-] PRESENCE_LED_OFF
+[303514|-] REPORT_TX_FAILED seq=14 event=boot
+[304063|-] PRESENCE_DETECTED
+[304063|-] PRESENCE_LED_ON
+[304514|-] REPORT_TX_FAILED seq=15 event=boot
+[311370|-] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=network_unavailable
+[311711|-] HEALTH uptime_s=311 heap=233212 min_heap=227016 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=697
+[364515|-] REPORT_TX_FAILED seq=16 event=boot
+[371711|-] HEALTH uptime_s=371 heap=231064 min_heap=227016 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=8
+[398836|-] PRESENCE_CLEARED
+[398836|-] PRESENCE_LED_OFF
+[398837|-] REPORT_TX_FAILED seq=17 event=boot
+[403540|-] PRESENCE_DETECTED
+[403540|-] PRESENCE_LED_ON
+[403541|-] REPORT_TX_FAILED seq=18 event=boot
+[431711|-] HEALTH uptime_s=431 heap=230952 min_heap=227016 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=2
+[454745|-] PRESENCE_CLEARED
+[454745|-] PRESENCE_LED_OFF
+[454746|-] REPORT_TX_FAILED seq=19 event=boot
+[460395|-] PRESENCE_DETECTED
+[460395|-] PRESENCE_LED_ON
+[460396|-] REPORT_TX_FAILED seq=20 event=boot
+[491754|-] WIFI_PORTAL_CLOSED reason=timeout
+[491755|-] WIFI_CONNECTING ssid=iPhone de Dabner
+[491765|-] HEALTH uptime_s=491 heap=239028 min_heap=227016 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=1083
+[493842|-] WIFI_CONNECTED ssid=iPhone de Dabner ip=172.20.10.3
+[493843|-] TIME_SYNC_START server=pool.ntp.org
+[493843|-] MQTT_DNS host=endpoint
+[496049|-] MQTT_DNS_OK dns_ms=2206
+[496050|-] MQTT_CONNECTING client_id=smartloft-739264-lights
+[498139|-] MQTT_TIMING tls_ms=1771 mqtt_ms=317 blocked_ms=2088
+[498139|-] MQTT_CONNECTED
+[498641|-] GET_TX
+[498909|-] GET_RX version=809
+[498916|-] REPORT_TX seq=21 event=boot origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"boot","origin":"boot","seq":21,"device_ts":0},"desired":{"cmd_origin":null}}}
+[499028|2026-12-10T13:08:54.353Z] TIME_SYNCED
+[499899|2026-12-10T13:08:55.224Z] REPORT_TX seq=22 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":22,"device_ts":1796908135218}}}
+[521881|2026-12-10T13:09:17.205Z] PRESENCE_CLEARED
+[521881|2026-12-10T13:09:17.206Z] PRESENCE_LED_OFF
+[521887|2026-12-10T13:09:17.212Z] REPORT_TX seq=23 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":23,"device_ts":1796908157206}}}
+[533481|2026-12-10T13:09:28.805Z] PRESENCE_DETECTED
+[533481|2026-12-10T13:09:28.806Z] PRESENCE_LED_ON
+[533487|2026-12-10T13:09:28.812Z] REPORT_TX seq=24 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":24,"device_ts":1796908168806}}}
+[551766|2026-12-10T13:09:47.090Z] HEALTH uptime_s=551 heap=194780 min_heap=180168 rssi=-57 wifi_drops=0 mqtt_drops=0 max_loop_ms=2208

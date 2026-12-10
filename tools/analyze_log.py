@@ -592,20 +592,24 @@ def analyze_portal(events, report):
         reasons[reason] = reasons.get(reason, 0) + 1
     report.info(f"portal openings by reason: {reasons}")
 
+    # Configuration time = portal open -> the board is online again with the
+    # network sent from the portal (MQTT_CONNECTED, status LED steady), as
+    # the stopwatch measures it. When the portal was opened with the button
+    # while connected, the link may never be reported as lost, so
+    # WIFI_CONNECTED is not required.
     setups, timeouts = [], 0
     for index, event in opens:
-        end = next_event(events, index, ("WIFI_CONNECTED", "WIFI_PORTAL_CLOSED"),
+        end = next_event(events, index, ("WIFI_CREDENTIALS_SAVED", "WIFI_PORTAL_CLOSED"),
                          PORTAL_SEARCH_MS)
         if end is None:
             continue
-        if end.name == "WIFI_PORTAL_CLOSED" and end.fields().get("reason") == "timeout":
-            timeouts += 1
+        if end.name == "WIFI_PORTAL_CLOSED":
+            timeouts += end.fields().get("reason") == "timeout"
             continue
-        saved = any(e.name == "WIFI_CREDENTIALS_SAVED" and event.t_ms <= e.t_ms <= end.t_ms
-                    for e in events)
-        if end.name == "WIFI_CONNECTED" and saved:
-            setups.append(end.t_ms - event.t_ms)
-    report.info(f"portal open -> WIFI_CONNECTED with new credentials, ms: {stats(setups)}; "
+        online = next_event(events, events.index(end), ("MQTT_CONNECTED",), PORTAL_SEARCH_MS)
+        if online is not None:
+            setups.append(online.t_ms - event.t_ms)
+    report.info(f"portal open -> MQTT_CONNECTED with the saved network, ms: {stats(setups)}; "
                 f"portals closed by timeout: {timeouts}")
     report.result("RNF-PF2", f"configuration time max {max(setups, default=0) / 1000:.1f} s "
                   f"(<= {MAX_PORTAL_SETUP_MS // 1000} s, {len(setups)}/{MIN_PORTAL_SETUPS} measured)",

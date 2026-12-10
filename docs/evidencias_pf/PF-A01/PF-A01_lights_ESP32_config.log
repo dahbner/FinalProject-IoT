@@ -1,0 +1,279 @@
+# 2026-12-10T09:19:00.801 logger start on COM5
+# 2026-12-10T09:19:00.859 port open
+[4035|-] GET_RX version=828
+[4042|-] REPORT_TX seq=1 event=boot origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"boot","origin":"boot","seq":1,"device_ts":0},"desired":{"cmd_origin":null}}}
+[4912|2026-12-10T13:19:02.680Z] TIME_SYNCED
+[5026|2026-12-10T13:19:02.794Z] REPORT_TX seq=2 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"heartbeat","origin":"boot","seq":2,"device_ts":1796908742788}}}
+[30048|2026-12-10T13:19:27.816Z] PIR_READY
+[42398|2026-12-10T13:19:40.166Z] PRESENCE_DETECTED
+[42398|2026-12-10T13:19:40.167Z] PRESENCE_LED_ON
+[42404|2026-12-10T13:19:40.172Z] REPORT_TX seq=3 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":3,"device_ts":1796908780167}}}
+[60867|2026-12-10T13:19:58.635Z] HEALTH uptime_s=60 heap=197264 min_heap=181940 rssi=-56 wifi_drops=0 mqtt_drops=0 max_loop_ms=2128
+[78746|2026-12-10T13:20:16.514Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[ 95871][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[ 95965][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[ 97831][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[ 97888][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[102407|2026-12-10T13:20:40.175Z] REPORT_TX seq=4 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":4,"device_ts":1796908840168}}}
+[114892|2026-12-10T13:20:52.659Z] PRESENCE_CLEARED
+[114892|2026-12-10T13:20:52.661Z] PRESENCE_LED_OFF
+[114899|2026-12-10T13:20:52.666Z] REPORT_TX seq=5 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":5,"device_ts":1796908852661}}}
+[120870|2026-12-10T13:20:58.638Z] HEALTH uptime_s=120 heap=167920 min_heap=158412 rssi=-41 wifi_drops=0 mqtt_drops=0 max_loop_ms=2755
+[120889][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[120903|2026-12-10T13:20:58.671Z] PRESENCE_DETECTED
+[120903|2026-12-10T13:20:58.671Z] PRESENCE_LED_ON
+[120909|2026-12-10T13:20:58.677Z] REPORT_TX seq=6 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":6,"device_ts":1796908858672}}}
+[120958][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[121081][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[121274][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[142972|2026-12-10T13:21:20.739Z] PRESENCE_CLEARED
+[142972|2026-12-10T13:21:20.740Z] PRESENCE_LED_OFF
+[142979|2026-12-10T13:21:20.746Z] REPORT_TX seq=7 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":7,"device_ts":1796908880740}}}
+[144523|2026-12-10T13:21:22.291Z] WIFI_CREDENTIALS_SUBMITTED
+[147153|2026-12-10T13:21:24.921Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[148190|2026-12-10T13:21:25.958Z] WIFI_PORTAL_CLOSED reason=connected
+[148191][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[148207|2026-12-10T13:21:25.975Z] MQTT_LOST state=-3 count=1
+[148207|2026-12-10T13:21:25.975Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[150234|2026-12-10T13:21:28.002Z] MQTT_TIMING tls_ms=1748 mqtt_ms=268 blocked_ms=2016
+[150234|2026-12-10T13:21:28.003Z] MQTT_CONNECTED
+[150554|2026-12-10T13:21:28.322Z] PRESENCE_DETECTED
+[150555|2026-12-10T13:21:28.323Z] PRESENCE_LED_ON
+[150560|2026-12-10T13:21:28.328Z] REPORT_TX seq=8 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":8,"device_ts":1796908888323}}}
+[150736|2026-12-10T13:21:28.504Z] GET_TX
+[151002|2026-12-10T13:21:28.771Z] GET_RX version=836
+[151560|2026-12-10T13:21:29.327Z] REPORT_TX seq=9 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":9,"device_ts":1796908889322},"desired":{"cmd_origin":null}}}
+[166702|2026-12-10T13:21:44.470Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[177749][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[177854][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[179745][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[179802][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[180870|2026-12-10T13:21:58.638Z] HEALTH uptime_s=180 heap=181252 min_heap=157484 rssi=-42 wifi_drops=0 mqtt_drops=1 max_loop_ms=5738
+[187139|2026-12-10T13:22:04.907Z] PRESENCE_CLEARED
+[187140|2026-12-10T13:22:04.908Z] PRESENCE_LED_OFF
+[187147|2026-12-10T13:22:04.914Z] REPORT_TX seq=10 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":10,"device_ts":1796908924908}}}
+[194685][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[197757|2026-12-10T13:22:15.524Z] WIFI_CREDENTIALS_SUBMITTED
+[203956][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[203978][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[207610][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[207636][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[212657|2026-12-10T13:22:30.424Z] PRESENCE_DETECTED
+[212657|2026-12-10T13:22:30.425Z] PRESENCE_LED_ON
+[212664|2026-12-10T13:22:30.432Z] REPORT_TX seq=11 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":11,"device_ts":1796908950426}}}
+[212705][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[212725][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[223365|2026-12-10T13:22:41.133Z] WIFI_CREDENTIALS_SUBMITTED
+[226793|2026-12-10T13:22:44.561Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[227832|2026-12-10T13:22:45.600Z] WIFI_PORTAL_CLOSED reason=connected
+[227833][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[227848|2026-12-10T13:22:45.616Z] MQTT_LOST state=-3 count=2
+[227849|2026-12-10T13:22:45.617Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[229932|2026-12-10T13:22:47.700Z] MQTT_TIMING tls_ms=1787 mqtt_ms=285 blocked_ms=2072
+[229933|2026-12-10T13:22:47.701Z] MQTT_CONNECTED
+[229954|2026-12-10T13:22:47.722Z] PRESENCE_CLEARED
+[229955|2026-12-10T13:22:47.723Z] PRESENCE_LED_OFF
+[229959|2026-12-10T13:22:47.727Z] REPORT_TX seq=12 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":12,"device_ts":1796908967723}}}
+[230434|2026-12-10T13:22:48.202Z] GET_TX
+[230735|2026-12-10T13:22:48.503Z] GET_RX version=840
+[230753|2026-12-10T13:22:48.521Z] PRESENCE_DETECTED
+[230754|2026-12-10T13:22:48.522Z] PRESENCE_LED_ON
+[230959|2026-12-10T13:22:48.726Z] REPORT_TX seq=13 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":13,"device_ts":1796908968721},"desired":{"cmd_origin":null}}}
+[231959|2026-12-10T13:22:49.727Z] REPORT_TX seq=14 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":14,"device_ts":1796908969721}}}
+[237319|2026-12-10T13:22:55.087Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[240870|2026-12-10T13:22:58.638Z] HEALTH uptime_s=240 heap=184220 min_heap=154648 rssi=-63 wifi_drops=0 mqtt_drops=2 max_loop_ms=6596
+[254025][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[254131][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[256017][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[256073][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[283235][E][WiFiClient.cpp:429] write(): fail on fd 51, errno: 104, "Connection reset by peer"
+[283253][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[283275][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[283503][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[283659][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[291962|2026-12-10T13:23:49.730Z] REPORT_TX seq=15 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":15,"device_ts":1796909029724}}}
+[293573|2026-12-10T13:23:51.341Z] WIFI_CREDENTIALS_SUBMITTED
+[296301|2026-12-10T13:23:54.069Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[297338|2026-12-10T13:23:55.106Z] WIFI_PORTAL_CLOSED reason=connected
+[297339][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[297354|2026-12-10T13:23:55.122Z] MQTT_LOST state=-3 count=3
+[297355|2026-12-10T13:23:55.123Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[299360|2026-12-10T13:23:57.128Z] MQTT_TIMING tls_ms=1761 mqtt_ms=233 blocked_ms=1994
+[299360|2026-12-10T13:23:57.129Z] MQTT_CONNECTED
+[299863|2026-12-10T13:23:57.631Z] GET_TX
+[300145|2026-12-10T13:23:57.913Z] GET_RX version=843
+[300153|2026-12-10T13:23:57.921Z] REPORT_TX seq=16 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":16,"device_ts":1796909037916},"desired":{"cmd_origin":null}}}
+[300869|2026-12-10T13:23:58.638Z] HEALTH uptime_s=300 heap=191676 min_heap=151928 rssi=-51 wifi_drops=0 mqtt_drops=3 max_loop_ms=5815
+[314102|2026-12-10T13:24:11.870Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[328735][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[328863][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[330801][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[330877][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[350541][E][WiFiClient.cpp:429] write(): fail on fd 51, errno: 104, "Connection reset by peer"
+[355563][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[355582][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[360139|2026-12-10T13:24:57.906Z] REPORT_TX seq=17 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":17,"device_ts":1796909097900}}}
+[360627|2026-12-10T13:24:58.395Z] WIFI_CREDENTIALS_SUBMITTED
+[363855|2026-12-10T13:25:01.623Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[364897|2026-12-10T13:25:02.665Z] WIFI_PORTAL_CLOSED reason=connected
+[364898][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[364914|2026-12-10T13:25:02.682Z] MQTT_LOST state=-3 count=4
+[364914|2026-12-10T13:25:02.682Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[367535|2026-12-10T13:25:05.302Z] MQTT_TIMING tls_ms=1907 mqtt_ms=703 blocked_ms=2610
+[367535|2026-12-10T13:25:05.303Z] MQTT_CONNECTED
+[367556|2026-12-10T13:25:05.324Z] HEALTH uptime_s=367 heap=184568 min_heap=145048 rssi=-39 wifi_drops=0 mqtt_drops=4 max_loop_ms=6939
+[367568|2026-12-10T13:25:05.336Z] PRESENCE_CLEARED
+[367568|2026-12-10T13:25:05.337Z] PRESENCE_LED_OFF
+[367575|2026-12-10T13:25:05.343Z] REPORT_TX seq=18 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":18,"device_ts":1796909105337}}}
+[368038|2026-12-10T13:25:05.806Z] GET_TX
+[368372|2026-12-10T13:25:06.140Z] GET_RX version=846
+[368560|2026-12-10T13:25:06.328Z] REPORT_TX seq=19 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"heartbeat","origin":"boot","seq":19,"device_ts":1796909106323},"desired":{"cmd_origin":null}}}
+[369392|2026-12-10T13:25:07.160Z] PRESENCE_DETECTED
+[369392|2026-12-10T13:25:07.160Z] PRESENCE_LED_ON
+[369560|2026-12-10T13:25:07.328Z] REPORT_TX seq=20 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":20,"device_ts":1796909107323}}}
+[380013|2026-12-10T13:25:17.781Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[410692][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[410861][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[412636][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[412756][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[419456|2026-12-10T13:25:57.223Z] PRESENCE_CLEARED
+[419456|2026-12-10T13:25:57.224Z] PRESENCE_LED_OFF
+[419463|2026-12-10T13:25:57.231Z] REPORT_TX seq=21 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":21,"device_ts":1796909157224}}}
+[426243|2026-12-10T13:26:04.010Z] PRESENCE_DETECTED
+[426243|2026-12-10T13:26:04.011Z] PRESENCE_LED_ON
+[426250|2026-12-10T13:26:04.018Z] REPORT_TX seq=22 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":22,"device_ts":1796909164012}}}
+[427398][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[427416][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[427557|2026-12-10T13:26:05.325Z] HEALTH uptime_s=427 heap=179880 min_heap=145048 rssi=-44 wifi_drops=0 mqtt_drops=4 max_loop_ms=2552
+[438050|2026-12-10T13:26:15.817Z] PRESENCE_CLEARED
+[438050|2026-12-10T13:26:15.818Z] PRESENCE_LED_OFF
+[438057|2026-12-10T13:26:15.825Z] REPORT_TX seq=23 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":23,"device_ts":1796909175819}}}
+[438669|2026-12-10T13:26:16.437Z] WIFI_CREDENTIALS_SUBMITTED
+[441297|2026-12-10T13:26:19.065Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[442395|2026-12-10T13:26:20.163Z] WIFI_PORTAL_CLOSED reason=connected
+[442396][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[442411|2026-12-10T13:26:20.179Z] MQTT_LOST state=-3 count=5
+[442412|2026-12-10T13:26:20.180Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[445023|2026-12-10T13:26:22.790Z] MQTT_TIMING tls_ms=2216 mqtt_ms=384 blocked_ms=2600
+[445023|2026-12-10T13:26:22.791Z] MQTT_CONNECTED
+[445525|2026-12-10T13:26:23.293Z] GET_TX
+[445643|2026-12-10T13:26:23.411Z] PRESENCE_DETECTED
+[445643|2026-12-10T13:26:23.412Z] PRESENCE_LED_ON
+[445650|2026-12-10T13:26:23.418Z] REPORT_TX seq=24 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":24,"device_ts":1796909183412}}}
+[445829|2026-12-10T13:26:23.597Z] GET_RX version=851
+[446649|2026-12-10T13:26:24.417Z] REPORT_TX seq=25 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":25,"device_ts":1796909184411},"desired":{"cmd_origin":null}}}
+[460750|2026-12-10T13:26:38.518Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[469527][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[469601][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[471447][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[471496][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[488130|2026-12-10T13:27:05.898Z] HEALTH uptime_s=488 heap=169320 min_heap=145048 rssi=-47 wifi_drops=0 mqtt_drops=5 max_loop_ms=6381
+[493156][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[493175][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[499389|2026-12-10T13:27:17.157Z] PRESENCE_CLEARED
+[499390|2026-12-10T13:27:17.158Z] PRESENCE_LED_OFF
+[499397|2026-12-10T13:27:17.165Z] REPORT_TX seq=26 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":26,"device_ts":1796909237158}}}
+[500165|2026-12-10T13:27:17.933Z] WIFI_CREDENTIALS_SUBMITTED
+[503795|2026-12-10T13:27:21.563Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[504832|2026-12-10T13:27:22.600Z] WIFI_PORTAL_CLOSED reason=connected
+[504833][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[504849|2026-12-10T13:27:22.617Z] MQTT_LOST state=-3 count=6
+[504849|2026-12-10T13:27:22.617Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[507012|2026-12-10T13:27:24.780Z] MQTT_TIMING tls_ms=1740 mqtt_ms=412 blocked_ms=2152
+[507013|2026-12-10T13:27:24.781Z] MQTT_CONNECTED
+[507515|2026-12-10T13:27:25.283Z] GET_TX
+[507811|2026-12-10T13:27:25.579Z] GET_RX version=854
+[507820|2026-12-10T13:27:25.588Z] REPORT_TX seq=27 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"heartbeat","origin":"boot","seq":27,"device_ts":1796909245583},"desired":{"cmd_origin":null}}}
+[508451|2026-12-10T13:27:26.219Z] PRESENCE_DETECTED
+[508451|2026-12-10T13:27:26.220Z] PRESENCE_LED_ON
+[508806|2026-12-10T13:27:26.574Z] REPORT_TX seq=28 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":28,"device_ts":1796909246568}}}
+[517399|2026-12-10T13:27:35.167Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[532743][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[532847][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[534735][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[534773][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[548131|2026-12-10T13:28:05.899Z] HEALTH uptime_s=548 heap=179932 min_heap=145048 rssi=-45 wifi_drops=0 mqtt_drops=6 max_loop_ms=6875
+[568807|2026-12-10T13:28:26.574Z] REPORT_TX seq=29 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":29,"device_ts":1796909306568}}}
+[569514][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[569533][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[576343|2026-12-10T13:28:34.111Z] WIFI_CREDENTIALS_SUBMITTED
+[578779|2026-12-10T13:28:36.547Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[579815|2026-12-10T13:28:37.583Z] WIFI_PORTAL_CLOSED reason=connected
+[579816][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[579831|2026-12-10T13:28:37.599Z] MQTT_LOST state=-3 count=7
+[579832|2026-12-10T13:28:37.600Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[581966|2026-12-10T13:28:39.734Z] MQTT_TIMING tls_ms=1824 mqtt_ms=299 blocked_ms=2123
+[581966|2026-12-10T13:28:39.735Z] MQTT_CONNECTED
+[581987|2026-12-10T13:28:39.755Z] PRESENCE_CLEARED
+[581987|2026-12-10T13:28:39.756Z] PRESENCE_LED_OFF
+[581995|2026-12-10T13:28:39.763Z] REPORT_TX seq=30 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":30,"device_ts":1796909319756}}}
+[582036|2026-12-10T13:28:39.804Z] PRESENCE_DETECTED
+[582036|2026-12-10T13:28:39.804Z] PRESENCE_LED_ON
+[582469|2026-12-10T13:28:40.237Z] GET_TX
+[582795|2026-12-10T13:28:40.563Z] GET_RX version=858
+[582992|2026-12-10T13:28:40.759Z] REPORT_TX seq=31 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":31,"device_ts":1796909320754},"desired":{"cmd_origin":null}}}
+[583991|2026-12-10T13:28:41.759Z] REPORT_TX seq=32 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"heartbeat","origin":"boot","seq":32,"device_ts":1796909321754}}}
+[608131|2026-12-10T13:29:05.899Z] HEALTH uptime_s=608 heap=190580 min_heap=145048 rssi=-54 wifi_drops=0 mqtt_drops=7 max_loop_ms=5650
+[629091|2026-12-10T13:29:26.859Z] PRESENCE_CLEARED
+[629091|2026-12-10T13:29:26.859Z] PRESENCE_LED_OFF
+[629098|2026-12-10T13:29:26.865Z] REPORT_TX seq=33 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":33,"device_ts":1796909366860}}}
+[631591|2026-12-10T13:29:29.359Z] PRESENCE_DETECTED
+[631591|2026-12-10T13:29:29.360Z] PRESENCE_LED_ON
+[631597|2026-12-10T13:29:29.365Z] REPORT_TX seq=34 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":34,"device_ts":1796909369360}}}
+[648741|2026-12-10T13:29:46.509Z] PRESENCE_CLEARED
+[648742|2026-12-10T13:29:46.510Z] PRESENCE_LED_OFF
+[648748|2026-12-10T13:29:46.516Z] REPORT_TX seq=35 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":35,"device_ts":1796909386510}}}
+[651891|2026-12-10T13:29:49.659Z] PRESENCE_DETECTED
+[651891|2026-12-10T13:29:49.660Z] PRESENCE_LED_ON
+[651897|2026-12-10T13:29:49.665Z] REPORT_TX seq=36 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":36,"device_ts":1796909389660}}}
+[668131|2026-12-10T13:30:05.899Z] HEALTH uptime_s=668 heap=191476 min_heap=145048 rssi=-57 wifi_drops=0 mqtt_drops=7 max_loop_ms=48
+[670491|2026-12-10T13:30:08.259Z] PRESENCE_CLEARED
+[670491|2026-12-10T13:30:08.260Z] PRESENCE_LED_OFF
+[670497|2026-12-10T13:30:08.265Z] REPORT_TX seq=37 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":37,"device_ts":1796909408260}}}
+[678941|2026-12-10T13:30:16.709Z] PRESENCE_DETECTED
+[678941|2026-12-10T13:30:16.710Z] PRESENCE_LED_ON
+[678947|2026-12-10T13:30:16.715Z] REPORT_TX seq=38 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":38,"device_ts":1796909416710}}}
+[718492|2026-12-10T13:30:56.259Z] PRESENCE_CLEARED
+[718492|2026-12-10T13:30:56.260Z] PRESENCE_LED_OFF
+[718498|2026-12-10T13:30:56.266Z] REPORT_TX seq=39 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":39,"device_ts":1796909456260}}}
+[720591|2026-12-10T13:30:58.359Z] PRESENCE_DETECTED
+[720591|2026-12-10T13:30:58.360Z] PRESENCE_LED_ON
+[720597|2026-12-10T13:30:58.365Z] REPORT_TX seq=40 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":40,"device_ts":1796909458360}}}
+[728131|2026-12-10T13:31:05.899Z] HEALTH uptime_s=728 heap=193100 min_heap=145048 rssi=-48 wifi_drops=0 mqtt_drops=7 max_loop_ms=49
+[733491|2026-12-10T13:31:11.259Z] PRESENCE_CLEARED
+[733491|2026-12-10T13:31:11.259Z] PRESENCE_LED_OFF
+[733497|2026-12-10T13:31:11.265Z] REPORT_TX seq=41 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":41,"device_ts":1796909471260}}}
+[735541|2026-12-10T13:31:13.309Z] PRESENCE_DETECTED
+[735541|2026-12-10T13:31:13.310Z] PRESENCE_LED_ON
+[735547|2026-12-10T13:31:13.315Z] REPORT_TX seq=42 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":42,"device_ts":1796909473310}}}
+[749900|2026-12-10T13:31:27.668Z] WIFI_PORTAL_OPEN ap=smartloft-739264-lights reason=button
+[764577][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[764752][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[765724][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[765804][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[786378][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[786397][E][WebServer.cpp:638] _handleRequest(): request handler not found
+[788132|2026-12-10T13:32:05.900Z] HEALTH uptime_s=788 heap=179992 min_heap=145048 rssi=-60 wifi_drops=0 mqtt_drops=7 max_loop_ms=3015
+[791611|2026-12-10T13:32:09.379Z] WIFI_CREDENTIALS_SUBMITTED
+[793958|2026-12-10T13:32:11.726Z] WIFI_CREDENTIALS_SAVED ssid=iPhone de Dabner
+[794995|2026-12-10T13:32:12.763Z] WIFI_PORTAL_CLOSED reason=connected
+[794996][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
+[795011|2026-12-10T13:32:12.779Z] MQTT_LOST state=-3 count=8
+[795012|2026-12-10T13:32:12.780Z] MQTT_CONNECTING client_id=smartloft-739264-lights
+[797097|2026-12-10T13:32:14.865Z] MQTT_TIMING tls_ms=1780 mqtt_ms=294 blocked_ms=2074
+[797097|2026-12-10T13:32:14.866Z] MQTT_CONNECTED
+[797118|2026-12-10T13:32:14.886Z] PRESENCE_CLEARED
+[797118|2026-12-10T13:32:14.886Z] PRESENCE_LED_OFF
+[797123|2026-12-10T13:32:14.891Z] REPORT_TX seq=43 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":43,"device_ts":1796909534886}}}
+[797600|2026-12-10T13:32:15.367Z] GET_TX
+[797896|2026-12-10T13:32:15.664Z] GET_RX version=871
+[798122|2026-12-10T13:32:15.890Z] REPORT_TX seq=44 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"heartbeat","origin":"boot","seq":44,"device_ts":1796909535885},"desired":{"cmd_origin":null}}}
+[799004|2026-12-10T13:32:16.772Z] PRESENCE_DETECTED
+[799004|2026-12-10T13:32:16.772Z] PRESENCE_LED_ON
+[799122|2026-12-10T13:32:16.890Z] REPORT_TX seq=45 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":45,"device_ts":1796909536885}}}
+[810804|2026-12-10T13:32:28.572Z] PRESENCE_CLEARED
+[810804|2026-12-10T13:32:28.573Z] PRESENCE_LED_OFF
+[810810|2026-12-10T13:32:28.578Z] REPORT_TX seq=46 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":46,"device_ts":1796909548573}}}
+[812304|2026-12-10T13:32:30.072Z] PRESENCE_DETECTED
+[812304|2026-12-10T13:32:30.073Z] PRESENCE_LED_ON
+[812310|2026-12-10T13:32:30.078Z] REPORT_TX seq=47 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":47,"device_ts":1796909550073}}}

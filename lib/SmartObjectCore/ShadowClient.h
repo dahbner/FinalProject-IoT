@@ -14,9 +14,11 @@
  * On every connection it subscribes to the Shadow topics and requests the full
  * document, so a desired state set while offline is applied on return.
  *
- * Retries are spaced in time. A single attempt can still hold the loop for the
- * TCP and TLS time limits defined in config_common.h, because PubSubClient connects
- * synchronously.
+ * PubSubClient connects synchronously, so a connection attempt holds the loop.
+ * To keep that short without Internet (D-08): the DNS lookup is a call of its
+ * own and its result is cached, the TCP limit is short, and retries back off
+ * after each failure. Every attempt logs the time of each stage (dns_ms,
+ * tls_ms, mqtt_ms) and how long the loop was blocked.
  */
 class ShadowClient : public ShadowTransport {
  public:
@@ -32,6 +34,9 @@ class ShadowClient : public ShadowTransport {
 
  private:
   void connect();
+  void resolveEndpoint();
+  void connectSession();
+  void onAttemptFailed(const char* stage, uint32_t startMs, uint32_t stageMs);
   void onConnected(uint32_t nowMs);
   void markDisconnected();
   void requestShadowIfDue(uint32_t nowMs);
@@ -56,5 +61,11 @@ class ShadowClient : public ShadowTransport {
   bool getPending_ = false;
   uint32_t disconnections_ = 0;
   uint32_t lastAttemptMs_ = 0;
+  uint32_t retryDelayMs_ = 0;      // Wait before the next attempt [ms]
+  uint8_t failedAttempts_ = 0;     // Failed attempts in a row
+  uint8_t cachedIpFailures_ = 0;   // Failed attempts in a row with the cached IP
+  bool endpointResolved_ = false;
+  IPAddress endpointIp_;
+  bool wifiWasDown_ = true;
   uint32_t nextGetMs_ = 0;
 };

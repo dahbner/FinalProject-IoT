@@ -34,7 +34,7 @@ void ShadowReporter::update(uint32_t nowMs) {
   // Attempted even while offline: seq must advance (contract V2) and the
   // log shows which reports were lost. Failed reports are not retried (no
   // offline buffer); the resync after reconnecting publishes the full state.
-  if (!publish(nowMs)) {
+  if (!publish()) {
     events_.clear();
   }
   reportPending_ = false;
@@ -67,9 +67,12 @@ const char* ShadowReporter::nextEvent() {
   return request.event;
 }
 
-bool ShadowReporter::publish(uint32_t nowMs) {
+bool ShadowReporter::publish() {
   // A failed attempt also waits for the minimum interval before the next.
-  lastReportMs_ = nowMs;
+  // The interval starts now, not at the start of the loop: earlier
+  // components of the same loop (an NVS write, a light switch) take tens of
+  // ms, and two reports could otherwise leave less than 1 s apart (PF-A07).
+  lastReportMs_ = millis();
   ++seq_;
 
   const char* event = nextEvent();

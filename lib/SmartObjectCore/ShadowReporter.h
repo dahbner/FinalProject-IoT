@@ -44,7 +44,7 @@ class ShadowReporter {
  private:
   void collectComponentRequests();
   const char* nextEvent();
-  bool publish(uint32_t nowMs);
+  bool publish();
 
   ShadowTransport& transport_;
   DeviceComponent* const* components_;

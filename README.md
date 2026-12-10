@@ -3,7 +3,7 @@
 Maqueta de un monoambiente con **dos objetos inteligentes** conectados a AWS IoT Core:
 
 - **Placa 1 — ventilación:** un MQ-2 mide gas y humo; si el índice supera un umbral, un servo SG90 abre la ventana y la cierra al volver a la normalidad. La regla funciona en la placa (Edge), aun sin Internet.
-- **Placa 2 — luces y entrada:** cinco LEDs representan las luces de la cocina, la sala de estar, el comedor, el baño y la habitación; un PIR AM312 detecta presencia en la entrada (solo se consulta, no acciona nada).
+- **Placa 2 — luces y entrada:** cinco LEDs representan las luces de la cocina, la habitación, la sala de estar, el baño y el escritorio (con nombres que se cambian por voz); un PIR AM312 detecta presencia en la entrada y un LED la indica.
 
 Se controlan por voz o texto desde la skill de Alexa **"monoambiente inteligente"**. Alexa y la Nube nunca hablan con las placas: todo pasa por el **Device Shadow** de cada una. Cada reporte se guarda en DynamoDB con su origen (`voice`, `edge`, `cloud`, `boot`).
 
@@ -29,8 +29,9 @@ Shadows → reglas de AWS IoT → Lambda de datos   → DynamoDB (histórico)
 | ESP32-DevKitC (38 pines) — placa 2 | Python 3.11 o más reciente (para los scripts) |
 | Sensor MQ-2 (módulo con salida AO) y servo SG90 | Cuenta de AWS (región `us-east-2`, Ohio) |
 | Sensor PIR AM312 | Cuenta de Amazon Developer (Alexa Developer Console) |
-| 5 LEDs blancos con resistencias de 220 Ω, un LED indicador de gas y un LED de conexión | Una red WiFi de 2.4 GHz (un solo hotspot para las dos placas) |
+| 5 LEDs blancos con resistencias de 220 Ω, un LED indicador de gas, un LED de presencia y dos LEDs de conexión (uno por placa) | Una red WiFi de 2.4 GHz (un solo hotspot para las dos placas) |
 | Divisor de 10 kΩ / 15 kΩ y capacitor de 100 nF para el MQ-2 | |
+| Módulo buzzer activo de 3 pines (se activa con LOW) | |
 | Fuente de 5 V / 2 A para el servo y el MQ-2, y un capacitor de 1000 µF / 10 V | |
 
 ## 2. Conexiones
@@ -44,7 +45,9 @@ Shadows → reglas de AWS IoT → Lambda de datos   → DynamoDB (histórico)
 | MQ-2 | AO | Divisor: AO → 10 kΩ → **GPIO34** → 15 kΩ → GND, con 100 nF de GPIO34 a GND (cable `MQ2`) |
 | MQ-2 | VCC / GND | Fuente 5 V / GND común |
 | LED indicador de gas | D32 → LED → 220 Ω → GND | Apagado: aire normal · Encendido: alarma · Parpadeo lento: sensor calentando |
-| (Buzzer) | GPIO25 | Reservado, sin conectar |
+| Buzzer (módulo de 3 pines) | I/O | GPIO25: suena con LOW, intermitente mientras hay alarma de gas en modo automático |
+| Buzzer (módulo de 3 pines) | VCC / GND | VCC → GPIO33, que el firmware deja en HIGH (el pin 3V3 queda tapado por la protoboard, y con VCC a 5 V un HIGH de 3.3 V no lo silenciaba) / GND común |
+| LED de estado de la conexión (blanco) | D26 → LED → 220 Ω → GND | Destello corto: portal WiFi abierto · Parpadeo rápido: sin WiFi · Parpadeo lento: sin AWS · Fijo: en línea |
 
 El divisor deja 5 V × 15 / 25 = **3.0 V** en GPIO34. **Antes de conectar el AO real**, comprobarlo con la punta del AO en +5 V: el multímetro debe marcar unos 3.0 V en GPIO34, nunca más de 3.3 V.
 
@@ -52,13 +55,16 @@ El divisor deja 5 V × 15 / 25 = **3.0 V** en GPIO34. **Antes de conectar el AO 
 
 | Componente | Conexión | Cable |
 |---|---|---|
-| Luz de la cocina | GPIO22 → 220 Ω → LED → GND | `L-COC` |
+| Luz de la cocina | GPIO23 → 220 Ω → LED → GND | `L-COC` |
+| Luz de la habitación | GPIO22 | `L-HAB` |
 | Luz de la sala de estar | GPIO21 | `L-SAL` |
-| Luz del comedor | GPIO23 | `L-COM` |
 | Luz del baño | GPIO19 | `L-BAN` |
-| Luz de la habitación | GPIO18 | `L-HAB` |
+| Luz del escritorio | GPIO18 | `L-ESC` |
 | PIR AM312 | OUT → GPIO26; VCC → 3V3; GND → GND | `PIR` |
-| LED de estado de la conexión | GPIO32 → 220 Ω → LED → GND | Fijo: en línea · Parpadeo rápido: sin WiFi · Parpadeo lento: sin AWS |
+| LED de presencia | GPIO33 → 220 Ω → LED → GND | Encendido mientras el PIR detecta presencia |
+| LED de estado de la conexión | GPIO32 → 220 Ω → LED → GND | Destello corto: portal WiFi abierto · Parpadeo rápido: sin WiFi · Parpadeo lento: sin AWS · Fijo: en línea |
+
+Esquemáticos: [placa 1](docs/img/esquematico_vent.svg) y [placa 2](docs/img/esquematico_lights.svg).
 
 ## 3. Puesta en marcha
 

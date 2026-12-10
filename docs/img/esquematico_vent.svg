@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 770" width="1060" height="770" font-family="Arial, Helvetica, sans-serif">
-  <title>Placa 1 (ventilación): ESP32 DOIT DevKit V1, MQ-2 con divisor 10 kΩ / 15 kΩ y filtro de 100 nF hacia D34, servo SG90 en D13 con capacitor de 1000 µF, LED indicador de gas en D32, fuente externa de 5 V y tierra común</title>
-  <rect x="0" y="0" width="1060" height="770" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 810" width="1060" height="810" font-family="Arial, Helvetica, sans-serif">
+  <title>Placa 1 (ventilación): ESP32 DOIT DevKit V1, MQ-2 con divisor 10 kΩ / 15 kΩ y filtro de 100 nF hacia D34, servo SG90 en D13 con capacitor de 1000 µF, LED indicador de gas en D32, módulo buzzer con señal en D25 y VCC desde D33, LED blanco de estado en D26, fuente externa de 5 V y tierra común</title>
+  <rect x="0" y="0" width="1060" height="810" fill="#ffffff"/>
   <text x="30" y="32" font-size="18" font-weight="bold" fill="#1a1a1a">Placa 1 · ventilación (Thing smartloft-739264-vent)</text>
 
   <!-- ===== Rails ===== -->
@@ -38,7 +38,7 @@
   <!-- VCC to +5 V -->
   <path d="M260 340 H290 V70" fill="none" stroke="#c62828" stroke-width="3"/>
   <circle cx="290" cy="70" r="5" fill="#c62828"/>
-  <text x="296" y="210" font-size="11" fill="#c62828">calefactor ≈ 150 mA</text>
+  <text x="296" y="236" font-size="11" fill="#c62828">calefactor ≈ 150 mA</text>
   <!-- DO not connected -->
   <line x1="260" y1="420" x2="282" y2="420" stroke="#9e9e9e" stroke-width="2"/>
   <line x1="276" y1="414" x2="288" y2="426" stroke="#9e9e9e" stroke-width="2"/>
@@ -82,10 +82,49 @@
   <circle cx="560" cy="460" r="4" fill="#2b2b2b"/><text x="570" y="464" font-size="13" fill="#1a1a1a">GND</text>
   <circle cx="780" cy="290" r="4" fill="#2b2b2b"/><text x="770" y="294" text-anchor="end" font-size="13" fill="#1a1a1a">D13 (GPIO13)</text>
   <circle cx="780" cy="420" r="4" fill="#2b2b2b"/><text x="770" y="424" text-anchor="end" font-size="13" fill="#1a1a1a">D32 (GPIO32)</text>
-  <circle cx="780" cy="330" r="4" fill="#bdbdbd"/><text x="770" y="334" text-anchor="end" font-size="12" fill="#9e9e9e">D25 (reservado)</text>
+  <circle cx="560" cy="260" r="4" fill="#2b2b2b"/><text x="570" y="264" font-size="13" fill="#1a1a1a">D33 (HIGH fijo)</text>
+  <circle cx="560" cy="290" r="4" fill="#2b2b2b"/><text x="570" y="294" font-size="13" fill="#1a1a1a">D25 (GPIO25)</text>
+  <circle cx="560" cy="320" r="4" fill="#2b2b2b"/><text x="570" y="324" font-size="13" fill="#1a1a1a">D26 (GPIO26)</text>
   <!-- ESP32 GND to rail -->
   <path d="M560 460 H540 V620" fill="none" stroke="#3e2723" stroke-width="3"/>
   <circle cx="540" cy="620" r="5" fill="#3e2723"/>
+
+  <!-- ===== Buzzer module: I/O on D25 (sounds with LOW), VCC from D33 kept HIGH ===== -->
+  <rect x="310" y="96" width="160" height="94" rx="8" fill="#fdf0f6" stroke="#2b2b2b" stroke-width="2"/>
+  <text x="318" y="122" font-size="14" font-weight="bold" fill="#1a1a1a">Buzzer</text>
+  <text x="318" y="140" font-size="11" fill="#555555">módulo activo</text>
+  <text x="318" y="155" font-size="11" fill="#555555">suena con LOW</text>
+  <text x="318" y="170" font-size="11" fill="#555555">alarma de gas</text>
+  <text x="460" y="126" text-anchor="end" font-size="12" fill="#1a1a1a">VCC</text>
+  <text x="460" y="150" text-anchor="end" font-size="12" fill="#1a1a1a">I/O</text>
+  <text x="460" y="174" text-anchor="end" font-size="12" fill="#1a1a1a">GND</text>
+  <circle cx="470" cy="122" r="4" fill="#2b2b2b"/>
+  <circle cx="470" cy="146" r="4" fill="#2b2b2b"/>
+  <circle cx="470" cy="170" r="4" fill="#2b2b2b"/>
+  <path d="M560 260 H520 V122 H470" fill="none" stroke="#6a1b9a" stroke-width="3"/>
+  <text x="495" y="115" text-anchor="middle" font-size="10" fill="#6a1b9a">3.3 V</text>
+  <path d="M560 290 H505 V146 H470" fill="none" stroke="#ef6c00" stroke-width="3"/>
+  <line x1="470" y1="170" x2="488" y2="170" stroke="#3e2723" stroke-width="3"/>
+  <line x1="488" y1="170" x2="488" y2="180" stroke="#3e2723" stroke-width="3"/>
+  <line x1="479" y1="180" x2="497" y2="180" stroke="#3e2723" stroke-width="2.5"/>
+  <line x1="482" y1="184" x2="494" y2="184" stroke="#3e2723" stroke-width="2.5"/>
+  <line x1="485" y1="188" x2="491" y2="188" stroke="#3e2723" stroke-width="2.5"/>
+
+  <!-- ===== White status LED on D26 (D26 -> LED -> 220 ohm -> GND) ===== -->
+  <line x1="560" y1="320" x2="548" y2="320" stroke="#455a64" stroke-width="3"/>
+  <polygon points="548,306 548,334 524,320" fill="#ffffff" stroke="#2b2b2b" stroke-width="2"/>
+  <line x1="524" y1="306" x2="524" y2="334" stroke="#2b2b2b" stroke-width="2"/>
+  <line x1="532" y1="336" x2="524" y2="346" stroke="#2b2b2b" stroke-width="1.5"/>
+  <line x1="540" y1="336" x2="532" y2="346" stroke="#2b2b2b" stroke-width="1.5"/>
+  <line x1="524" y1="320" x2="500" y2="320" stroke="#455a64" stroke-width="3"/>
+  <rect x="444" y="310" width="56" height="20" fill="#ffffff" stroke="#2b2b2b" stroke-width="2"/>
+  <text x="472" y="304" text-anchor="middle" font-size="11" fill="#1a1a1a">220 Ω</text>
+  <line x1="444" y1="320" x2="428" y2="320" stroke="#455a64" stroke-width="3"/>
+  <line x1="428" y1="320" x2="428" y2="330" stroke="#3e2723" stroke-width="3"/>
+  <line x1="419" y1="330" x2="437" y2="330" stroke="#3e2723" stroke-width="2.5"/>
+  <line x1="422" y1="334" x2="434" y2="334" stroke="#3e2723" stroke-width="2.5"/>
+  <line x1="425" y1="338" x2="431" y2="338" stroke="#3e2723" stroke-width="2.5"/>
+  <text x="472" y="352" text-anchor="middle" font-size="11" fill="#1a1a1a">LED de estado (blanco)</text>
 
   <!-- ===== Servo SG90 ===== -->
   <rect x="850" y="200" width="135" height="150" rx="8" fill="#eef4ff" stroke="#2b2b2b" stroke-width="2"/>
@@ -130,14 +169,24 @@
   <circle cx="940" cy="620" r="5" fill="#3e2723"/>
 
   <!-- ===== Calculations and legend ===== -->
-  <rect x="250" y="652" width="790" height="104" rx="6" fill="#f7f7f5" stroke="#d6d4cd"/>
+  <rect x="250" y="652" width="790" height="144" rx="6" fill="#f7f7f5" stroke="#d6d4cd"/>
   <text x="262" y="674" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Divisor:</tspan> V_D34 = V_AO × 15 / (10 + 15) = 0.6 × V_AO → con AO = 5 V, D34 = 3.0 V (menor que 3.3 V)</text>
   <text x="262" y="694" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Índice de gas:</tspan> gas_pct = (V_D34 / 0.6) / 5340 mV × 100 · <tspan font-weight="bold">Filtro:</tspan> 10 kΩ ∥ 15 kΩ = 6 kΩ → f_c = 1 / (2π · 6 kΩ · 100 nF) ≈ 265 Hz</text>
   <text x="262" y="714" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Por qué D34:</tspan> es del ADC1; el ADC2 no funciona con el WiFi activo. <tspan font-weight="bold">LED:</tspan> I = (3.3 V − V_LED) / 220 Ω ≈ 6 mA con V_LED ≈ 2 V</text>
   <text x="262" y="734" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Alimentación:</tspan> MQ-2 y servo desde la fuente externa; la ESP32 por USB. Solo comparten el GND.</text>
+  <text x="262" y="754" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">Buzzer:</tspan> módulo activo de 3 pines; I/O en D25, suena con LOW. VCC desde D33 en HIGH (salida a máxima corriente),</text>
+  <text x="262" y="770" font-size="12" fill="#1a1a1a">porque el pin 3V3 queda tapado por la protoboard y con VCC a 5 V un HIGH de 3.3 V no lo silenciaba.</text>
+  <text x="262" y="788" font-size="12" fill="#1a1a1a"><tspan font-weight="bold">LED de estado:</tspan> ≈ 6 mA. Portal abierto: destello de 100 ms cada 1 s · sin WiFi: 200 ms · sin MQTT: 1 s · conectado: fijo.</text>
   <line x1="30" y1="664" x2="56" y2="664" stroke="#c62828" stroke-width="3"/><text x="62" y="668" font-size="11" fill="#1a1a1a">+5 V externa</text>
   <line x1="30" y1="682" x2="56" y2="682" stroke="#3e2723" stroke-width="3"/><text x="62" y="686" font-size="11" fill="#1a1a1a">GND común</text>
   <line x1="30" y1="700" x2="56" y2="700" stroke="#2e7d32" stroke-width="3"/><text x="62" y="704" font-size="11" fill="#1a1a1a">Señal del sensor</text>
   <line x1="30" y1="718" x2="56" y2="718" stroke="#ef6c00" stroke-width="3"/><text x="62" y="722" font-size="11" fill="#1a1a1a">Señal del actuador</text>
   <line x1="30" y1="736" x2="56" y2="736" stroke="#1565c0" stroke-width="3"/><text x="62" y="740" font-size="11" fill="#1a1a1a">LED indicador de gas</text>
+  <line x1="30" y1="754" x2="56" y2="754" stroke="#6a1b9a" stroke-width="3"/><text x="62" y="758" font-size="11" fill="#1a1a1a">VCC del buzzer (D33)</text>
+  <line x1="30" y1="772" x2="56" y2="772" stroke="#455a64" stroke-width="3"/><text x="62" y="776" font-size="11" fill="#1a1a1a">LED de estado</text>
+  <line x1="43" y1="782" x2="43" y2="792" stroke="#3e2723" stroke-width="3"/>
+  <line x1="34" y1="792" x2="52" y2="792" stroke="#3e2723" stroke-width="2.5"/>
+  <line x1="37" y1="796" x2="49" y2="796" stroke="#3e2723" stroke-width="2.5"/>
+  <line x1="40" y1="800" x2="46" y2="800" stroke="#3e2723" stroke-width="2.5"/>
+  <text x="62" y="798" font-size="11" fill="#1a1a1a">GND común</text>
 </svg>

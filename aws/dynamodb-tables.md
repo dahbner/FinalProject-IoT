@@ -38,8 +38,8 @@ Cada código de casa crea **dos ítems** por usuario, uno por placa:
 | `recordType` | S | `reading` (`heartbeat`, `gas_changed`) o `event` (el resto) |
 | `event`, `origin` | S | `origin` = quién causó el último cambio: `voice`, `cloud`, `edge`, `boot` (RF12) |
 | `eventKey` | S | `<thingName>#<event>`, **solo en eventos**: el índice es disperso y no carga las lecturas |
-| `gasPct` (N), `gasMv` (N), `gasAlarm` (BOOL), `warmingUp` (BOOL), `window` (S), `servoAngle` (N), `mode` (S), `gasHighPct` (N), `gasLowPct` (N) | | Ítems de `vent` |
-| `lightKitchen`, `lightLiving`, `lightDining`, `lightBathroom`, `lightBedroom` (S), `presence` (BOOL) | | Ítems de `lights` |
+| `gasPct` (N), `gasMv` (N), `gasAlarm` (BOOL), `warmingUp` (BOOL), `window` (S), `servoAngle` (N), `mode` (S), `gasHighPct` (N), `gasLowPct` (N), `buzzer` (S: `on`/`off`) | | Ítems de `vent` |
+| `lightKitchen`, `lightBedroom`, `lightLiving`, `lightBathroom`, `lightDesk` (S), `presence` (BOOL), `lightNames` (M: clave del Shadow de cada luz → nombre vigente) | | Ítems de `lights`. Los ítems de la P4 conservan `lightDining`, sin `lightDesk` ni `lightNames` |
 | `seq`, `deviceTs`, `storedTs` | N | Integridad (`seq`) y latencia (`storedTs − timestamp`, `storedTs − deviceTs`) |
 
 `timestamp` es palabra reservada de DynamoDB: en expresiones escritas a mano se usa `#ts` con `ExpressionAttributeNames`.

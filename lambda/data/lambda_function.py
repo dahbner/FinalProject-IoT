@@ -56,20 +56,47 @@ SERVO_ANGLE_MIN, SERVO_ANGLE_MAX = 0, 180  # SG90 range [deg]
 THRESHOLD_MIN, THRESHOLD_MAX = 1, 99   # gas_high_pct / gas_low_pct [%]
 WINDOW_STATES = {"open", "closed"}
 MODES = {"auto", "manual"}
+BUZZER_STATES = {"on", "off"}  # Alarm buzzer (config::shadow_doc::KEY_BUZZER)
 
 # Board 2 (-lights) contract (include/config_lights.h).
 LIGHTS_EVENTS = COMMON_EVENTS | {
-    "light_changed", "presence_detected", "presence_cleared",
+    "light_changed", "light_names_changed", "presence_detected", "presence_cleared",
 }
 LIGHT_STATES = {"on", "off"}
-# Shadow attribute -> item attribute, one per zone.
+# Shadow attribute -> item attribute, one per zone. The key is the fixed
+# identity of each light; its spoken name travels in light_names.
 LIGHT_ATTRIBUTES = {
     "light_kitchen": "lightKitchen",
-    "light_living": "lightLiving",
-    "light_dining": "lightDining",
-    "light_bathroom": "lightBathroom",
     "light_bedroom": "lightBedroom",
+    "light_living": "lightLiving",
+    "light_bathroom": "lightBathroom",
+    "light_desk": "lightDesk",
 }
+# Light names: the same rules the board applies (config::light_names,
+# LightNames::checkName and LightNames::normalized).
+LIGHT_NAME_MIN_CHARS, LIGHT_NAME_MAX_CHARS = 2, 20  # [characters]
+LIGHT_NAME_RESERVED = "todas"  # Means every light in the skill
+LIGHT_NAME_ACCENTED = "áéíóúüñÁÉÍÓÚÜÑ"  # Accepted letters besides ASCII
+LIGHT_NAME_PLAIN = str.maketrans("áéíóúüÁÉÍÓÚÜÑ", "aeiouuaeiouuñ")  # ñ is kept
+
+
+def light_name_problem(name):
+    """Returns why a light name breaks the board's rules, or None."""
+    if not isinstance(name, str):
+        return "not_text"
+    if any(not (ch.isascii() and ch.isalnum()) and ch not in " -" + LIGHT_NAME_ACCENTED
+           for ch in name):
+        return "bad_characters"
+    if not LIGHT_NAME_MIN_CHARS <= len(name) <= LIGHT_NAME_MAX_CHARS:
+        return "bad_length"
+    if normalized_light_name(name) == LIGHT_NAME_RESERVED:
+        return "reserved_name"
+    return None
+
+
+def normalized_light_name(name):
+    """Lower case, without accents (ñ kept), single spaces: used to compare names."""
+    return " ".join(name.translate(LIGHT_NAME_PLAIN).lower().split())
 
 
 class InvalidReport(Exception):
@@ -152,11 +179,24 @@ class ReportValidator:
         self._check_int(reported, "gas_low_pct", THRESHOLD_MIN, THRESHOLD_MAX)
         if reported["gas_low_pct"] >= reported["gas_high_pct"]:
             raise InvalidReport("low_not_below_high")
+        self._check_in(reported, "buzzer", BUZZER_STATES)
 
     def _check_lights(self, reported):
         for key in LIGHT_ATTRIBUTES:
             self._check_in(reported, key, LIGHT_STATES)
         self._check_bool(reported, "presence")
+        self._check_light_names(self._require(reported, "light_names"))
+
+    @staticmethod
+    def _check_light_names(names):
+        """One valid, unique name for each of the five lights."""
+        if not isinstance(names, dict) or set(names) != set(LIGHT_ATTRIBUTES):
+            raise InvalidReport("bad_light_names")
+        if any(light_name_problem(name) for name in names.values()):
+            raise InvalidReport("bad_light_name")
+        plain = [normalized_light_name(name) for name in names.values()]
+        if len(set(plain)) != len(plain):
+            raise InvalidReport("duplicate_light_name")
 
 
 class ItemBuilder:
@@ -195,11 +235,14 @@ class ItemBuilder:
                 "mode": reported["mode"],
                 "gasHighPct": reported["gas_high_pct"],
                 "gasLowPct": reported["gas_low_pct"],
+                "buzzer": reported["buzzer"],
             })
         else:
             for shadow_key, item_key in LIGHT_ATTRIBUTES.items():
                 item[item_key] = reported[shadow_key]
             item["presence"] = reported["presence"]
+            # Same Shadow keys inside, so each name stays tied to its light.
+            item["lightNames"] = dict(reported["light_names"])
         return item
 
 

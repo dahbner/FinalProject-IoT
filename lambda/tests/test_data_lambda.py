@@ -37,11 +37,18 @@ class FakeTable:
         self.items.append(Item)
 
 
+# Default names reported by the board (config::light_names).
+DEFAULT_NAMES = {
+    "light_kitchen": "cocina", "light_bedroom": "habitación", "light_living": "sala",
+    "light_bathroom": "baño", "light_desk": "escritorio",
+}
+
+
 def vent_payload(**reported_changes):
     reported = {
         "gas_pct": 8.4, "gas_mv": 420, "gas_alarm": False, "warming_up": False,
         "window": "closed", "servo_angle": 0,
-        "mode": "auto", "gas_high_pct": 15, "gas_low_pct": 8,
+        "mode": "auto", "gas_high_pct": 15, "gas_low_pct": 8, "buzzer": "off",
         "event": "heartbeat", "origin": "boot", "seq": 1532,
         "device_ts": DEVICE_TS_MS,
     }
@@ -58,9 +65,10 @@ def vent_payload(**reported_changes):
 
 def lights_payload(**reported_changes):
     reported = {
-        "light_kitchen": "on", "light_living": "off", "light_dining": "off",
-        "light_bathroom": "off", "light_bedroom": "off",
+        "light_kitchen": "on", "light_bedroom": "off", "light_living": "off",
+        "light_bathroom": "off", "light_desk": "off",
         "presence": False,
+        "light_names": dict(DEFAULT_NAMES),
         "event": "light_changed", "origin": "voice", "seq": 812,
         "device_ts": DEVICE_TS_MS,
     }
@@ -142,11 +150,83 @@ class DataLambdaTest(unittest.TestCase):
         self.assertEqual(item["place"], "lights")
         self.assertEqual(item["lightKitchen"], "on")
         self.assertEqual(item["lightLiving"], "off")
-        self.assertEqual(item["lightDining"], "off")
+        self.assertEqual(item["lightDesk"], "off")
         self.assertEqual(item["lightBathroom"], "off")
         self.assertEqual(item["lightBedroom"], "off")
         self.assertIs(item["presence"], False)
+        self.assertEqual(item["lightNames"], DEFAULT_NAMES)
         self.assertNotIn("gasPct", item)
+        self.assertNotIn("lightDining", item)
+        self.assertNotIn("buzzer", item)
+
+    # --- Final project: new Shadow keys (light_desk, light_names, buzzer) ---
+
+    def test_pf_vent_buzzer_is_stored(self):
+        self.record(vent_payload(event="gas_alarm_on", gas_alarm=True, origin="edge",
+                                 buzzer="on"))
+        self.assertEqual(self.table.items[0]["buzzer"], "on")
+        self.assertNotIn("lightNames", self.table.items[0])
+
+    def test_pf_discards_vent_report_without_buzzer(self):
+        payload = vent_payload()
+        del payload["reported"]["buzzer"]
+        self.assert_discarded(payload, "missing_buzzer")
+
+    def test_pf_discards_bad_buzzer_state(self):
+        self.assert_discarded(vent_payload(buzzer="loud"), "bad_buzzer")
+
+    def test_pf_old_report_with_light_dining_is_discarded(self):
+        # A board still running the P4 firmware sends light_dining and no light_desk.
+        payload = lights_payload(light_dining="off")
+        del payload["reported"]["light_desk"]
+        self.assert_discarded(payload, "missing_light_desk")
+
+    def test_pf_renamed_light_is_stored_and_is_an_event(self):
+        names = dict(DEFAULT_NAMES, light_living="salón de juegos")
+        result = self.record(lights_payload(event="light_names_changed", light_names=names))
+        self.assertEqual(result["recordType"], "event")
+        item = self.table.items[0]
+        self.assertEqual(item["lightNames"]["light_living"], "salón de juegos")
+        self.assertEqual(item["eventKey"], "smartloft-739264-lights#light_names_changed")
+
+    def test_pf_discards_lights_report_without_names(self):
+        payload = lights_payload()
+        del payload["reported"]["light_names"]
+        self.assert_discarded(payload, "missing_light_names")
+
+    def test_pf_discards_names_missing_a_light(self):
+        names = dict(DEFAULT_NAMES)
+        del names["light_desk"]
+        self.assert_discarded(lights_payload(light_names=names), "bad_light_names")
+
+    def test_pf_discards_names_with_unknown_light(self):
+        names = dict(DEFAULT_NAMES, light_dining="comedor")
+        self.assert_discarded(lights_payload(light_names=names), "bad_light_names")
+
+    def test_pf_discards_names_that_are_not_an_object(self):
+        self.assert_discarded(lights_payload(light_names="sala"), "bad_light_names")
+
+    def test_pf_discards_reserved_name(self):
+        names = dict(DEFAULT_NAMES, light_desk="Todas")
+        self.assert_discarded(lights_payload(light_names=names), "bad_light_name")
+
+    def test_pf_discards_name_too_short_or_too_long(self):
+        self.assert_discarded(lights_payload(light_names=dict(DEFAULT_NAMES, light_desk="e")),
+                              "bad_light_name")
+        self.assert_discarded(lights_payload(light_names=dict(DEFAULT_NAMES, light_desk="x" * 21)),
+                              "bad_light_name")
+
+    def test_pf_discards_name_with_bad_characters(self):
+        names = dict(DEFAULT_NAMES, light_desk="sala!")
+        self.assert_discarded(lights_payload(light_names=names), "bad_light_name")
+
+    def test_pf_discards_duplicate_names_ignoring_case_and_accents(self):
+        names = dict(DEFAULT_NAMES, light_desk="Habitacion")  # same as "habitación"
+        self.assert_discarded(lights_payload(light_names=names), "duplicate_light_name")
+
+    def test_pf_accepts_accents_enye_digits_and_hyphen(self):
+        names = dict(DEFAULT_NAMES, light_desk="Niño-2 Ü")
+        self.assertEqual(self.record(lights_payload(light_names=names))["status"], "stored")
 
     def test_rf11_device_ts_zero_is_accepted_without_ntp(self):
         result = self.record(vent_payload(device_ts=0))

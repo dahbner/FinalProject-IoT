@@ -164,7 +164,12 @@ void WifiConnection::retrySavedNetwork(uint32_t nowMs) {
     lastAttemptMs_ = nowMs;
     EventLog::recordf("WIFI_CONNECTING", "ssid=%s",
                       portal_.getWiFiSSID(true).c_str());
-    WiFi.begin();  // Saved network; does not write the flash again.
+    // reconnect() (disconnect, then connect to the saved network) instead of
+    // begin(): after an AUTH_EXPIRE drop the core still reports WL_CONNECTED,
+    // and begin() skips the connection in that state (PF-A09).
+    if (!WiFi.reconnect()) {
+      WiFi.begin();  // Station not started: start it with the saved network.
+    }
   }
 }
 

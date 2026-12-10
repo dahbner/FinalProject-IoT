@@ -29,7 +29,7 @@ SmartLoft pasa de la Práctica 4 a dos productos que se vinculan por separado co
 | Orden pendiente al reconectar | Se aplica sola | 795 y 786 ms después de reconectar | PASS |
 | Pruebas unitarias | 100 % | 135/135 | PASS |
 | Actualidad de los reportes (RNF-PF3) | ≤ 120 s | No verificado: no se corrió la exportación con los datos del periodo de estabilidad antes de la entrega | No verificado |
-| Gas sin Internet (RNF-PF6) | Hueco < 3 s | 4013 ms (en la P4, 10 809 ms) | FAIL, mejoró 2.7 veces |
+| Gas sin Internet (RNF-PF6) | Hueco < 3 s | 4013 ms con hora válida; 14 243 ms al arrancar sin NTP (en la P4, 10 809 ms) | FAIL |
 
 Las pruebas encontraron siete defectos, todos corregidos (§4.11). Quedan abiertos dos resultados negativos: sin Internet el gas queda hasta 4 s sin muestrear (objetivo < 3 s, §4.10), y una caída de MQTT con Internet lo dejó 18.5 s sin muestrear (§4.4).
 
@@ -393,6 +393,8 @@ smartloft-data ──(Query de solo lectura)──> tools/export_dynamo.py ─�
 
 El [reports/data/data.js](reports/data/data.js) publicado viene del CSV de la P4 (A08, 230 ítems); en la demo se regenera con `python tools/export_dynamo.py --watch 60`. La actualidad del dashboard con los datos del proyecto final (PF-A08) no se midió.
 
+- **Datos publicados.** El `reports/data/data.js` del repositorio se generó con `csv_to_data_js.py` a partir del CSV de la P4 (por eso aparece `lightDining`); en la demostración se regenera con `python tools/export_dynamo.py --watch 60` para mostrar los datos del momento.
+
 ### 3.7 Nube y skill
 
 | Componente | Cambio | Archivo |
@@ -686,7 +688,7 @@ No se ejecutaron: PF-A08 (actualidad del dashboard) y la captura del dashboard c
 | F6: LED de presencia | 14 detecciones, LED fijo durante toda la presencia, sin parpadeos | PF-A03 | PASS |
 | RF17: reportes con datos reales | Dashboard con filtros por *Thing* y fechas y nueve indicadores (§2.7), probado con los datos reales de la P4; no se capturó con los datos del proyecto final | §3.6 | PASS parcial |
 | RF18: flujo DynamoDB → reportes | Exportación solo con `Query` (11 de 11 pruebas unitarias; cualquier otra operación falla); recarga cada 60 s ; actualidad y `AccessDenied` no verificados (§3.6) | PF-B01 | PASS parcial |
-| RF19: observaciones de la P4 | Atendidas O1, O3, O4, O6 y O8; parcialmente O5 y O9; atendida O7; no atendida O2 | §6 | — |
+| RF19: observaciones de la P4 | Atendidas O1, O3, O4, O6, O7 y O8; parcialmente O5 y O9; no atendida O2 | §6 | — |
 
 ### 5.3 Análisis crítico
 
@@ -703,7 +705,7 @@ No se ejecutaron: PF-A08 (actualidad del dashboard) y la captura del dashboard c
 |---|---|---|---|
 | O1 | Sin Internet, la conexión MQTT bloqueaba el bucle unos 7 s y el gas quedó hasta 10.8 s sin muestrear (D-08) | DNS en una llamada aparte con la IP guardada, límite de TCP de 3 s, espera creciente entre intentos y tiempo de cada etapa en el log (§3.2) | Commit `008d7f8`; PF-A10: hueco de 10 809 → 4013 ms, sin llegar al objetivo de 3 s (§4.10) |
 | O2 | Políticas mínimas escritas pero no aplicadas | No atendida: las políticas siguen escritas en `aws/` y sin aplicar, por falta de tiempo para volver a probar todo con permisos reducidos (§3.7) | [aws/](aws/) |
-| O3 | `check_secrets` se corrió antes de subir tres logs que contenían el endpoint | Se reemplazó el endpoint en los tres logs (61 líneas) y se volvió a correr `check_secrets` después del último commit. El endpoint sigue en dos commits de la P4 (`467c6a3`, `93cea4f`) y en las líneas borradas del commit que lo reemplazó (`20e4c15`): no se reescribió el historial porque eso cambia los hashes y borra la evidencia de autoría. Según la revisión, el endpoint no es una credencial: sin el certificado y la clave de una placa no da acceso | Commit `20e4c15`; salida de `check_secrets` en PF-B02 (0 hallazgos en los archivos, 3 en el historial, con esta causa) |
+| O3 | `check_secrets` se corrió antes de subir tres logs que contenían el endpoint | Se reemplazó el endpoint en los tres logs (61 líneas) y se volvió a correr `check_secrets` después del último commit. El endpoint sigue en dos commits de la P4 (`467c6a3`, `93cea4f`) y en las líneas borradas del commit que lo reemplazó (`20e4c15`): no se reescribió el historial porque eso cambia los hashes y borra la evidencia de autoría. Según la revisión, el endpoint no es una credencial: sin el certificado y la clave de una placa no da acceso `check_secrets` lo sigue reportando en el historial (3 coincidencias, en `467c6a3`, `93cea4f` y `20e4c15`); no se reescribió el historial para no romper los commits de los dos integrantes. | Commit `20e4c15`; salida de `check_secrets` en PF-B02 (0 hallazgos en los archivos, 3 en el historial, con esta causa) |
 | O4 | C1 medido solo dos veces | Diez ciclos con gas real en `manual`: C1 entre 476 y 4249 ms, todos ≤ 5000 ms; los siete ciclos seguidos, unos 0.5 s (§4.7) | PF-A06 |
 | O5 | Segundo usuario probado sin otra cuenta de Alexa | No se atendió del todo: el grupo no consiguió una segunda cuenta de Alexa. Las cuatro combinaciones de productos se probaron en el simulador (15/15), y el aislamiento entre usuarios con un segundo `userId` en las pruebas unitarias | PF-A05 (§4.9), PF-B01 |
 | O6 | Los comentarios del código citaban una "technical guide" que no está en el repositorio | Se quitaron las citas en 12 archivos de `include/`, `lib/`, `src/`, `lambda/` y `tools/` | Commit `9ec1d9f` |

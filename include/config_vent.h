@@ -23,6 +23,7 @@ namespace pins {
 constexpr uint8_t SERVO_SIGNAL = 13;  // SG90 PWM signal, cable "SERVO"
 constexpr uint8_t GAS_SENSOR = 34;    // MQ-2 AO through the 10k/15k divider (ADC1), cable "MQ2"
 constexpr uint8_t GAS_LED = 32;       // Gas indicator LED (D32 -> LED -> 220 ohm -> GND)
+constexpr int STATUS_LED = 26;        // White connection LED (D26 -> LED -> 220 ohm -> GND)
 constexpr uint8_t BUZZER = 25;        // Active buzzer module, signal input (I/O)
 // The module VCC: the 3V3 pin is covered by the breadboard, and with VCC at 5 V
 // a 3.3 V HIGH could not silence it. A GPIO kept HIGH feeds it 3.3 V instead.

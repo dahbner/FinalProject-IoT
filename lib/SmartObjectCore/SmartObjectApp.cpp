@@ -53,7 +53,8 @@ void SmartObjectApp::update(uint32_t nowMs) {
     components_[i]->update(nowMs);
   }
   reporter_.update(nowMs);
-  statusLed_.update(nowMs, wifi_.isConnected(), shadow_.isConnected());
+  statusLed_.update(nowMs, wifi_.isPortalActive(), wifi_.isConnected(),
+                    shadow_.isConnected());
 }
 
 void SmartObjectApp::applyDesired(JsonObjectConst desired,

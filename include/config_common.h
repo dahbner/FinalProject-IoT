@@ -126,13 +126,17 @@ constexpr size_t MAX_CONSUMED_KEYS = 4;   // desired keys a component clears per
 }  // namespace report_doc
 
 /**
- * Connection status LED. Only board 2 has one (its pin is in config_lights.h);
- * on board 1 GPIO32 is the gas indicator instead (config_vent.h).
+ * Connection status LED (white) of both boards; each pin is in its
+ * config_<board>.h. Patterns, from highest priority:
+ * portal open: short flash (PORTAL_ON_MS on, PORTAL_OFF_MS off);
+ * no WiFi: fast blink; WiFi without MQTT: slow blink; online: steady on.
  */
 namespace status_led {
 constexpr int NO_LED = -1;                       // Board without a status LED
 constexpr uint32_t BLINK_WIFI_DOWN_MS = 200;     // Half period without WiFi [ms]
 constexpr uint32_t BLINK_SHADOW_DOWN_MS = 1000;  // Half period without MQTT [ms]
+constexpr uint32_t PORTAL_ON_MS = 100;           // Flash while the portal is open [ms]
+constexpr uint32_t PORTAL_OFF_MS = 900;          // Dark time between flashes [ms]
 }  // namespace status_led
 
 /** Serial protocol of the *_local_test builds. */

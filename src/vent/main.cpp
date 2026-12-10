@@ -39,8 +39,8 @@ const SmartObjectApp::Settings settings = {
     secrets::PORTAL_PASSWORD,
     {secrets::AWS_IOT_ENDPOINT, secrets::ROOT_CA, secrets::DEVICE_CERTIFICATE,
      secrets::DEVICE_PRIVATE_KEY, config::board::THING_SUFFIX},
-    // GPIO32 of this board is the gas indicator, not a connection LED.
-    config::status_led::NO_LED,
+    // GPIO32 is the gas indicator; the connection LED is on D26.
+    config::pins::STATUS_LED,
 };
 
 SmartObjectApp app(settings, components, COMPONENT_COUNT);

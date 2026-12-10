@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartLoft - Dashboard</title>
+<link rel="stylesheet" href="dashboard.css">
+<!-- dashboard.js loads data/data.js, written by tools/export_dynamo.py
+     (or tools/csv_to_data_js.py). -->
+<script src="dashboard.js" defer></script>
+</head>
+<body class="viz-root">
+<header>
+  <div>
+    <h1>SmartLoft · Dashboard</h1>
+    <p>Gas y ventilación en la cocina, luces y presencia en la entrada. Datos de la tabla smartloft-data.</p>
+  </div>
+  <div class="badges">
+    <span class="badge" id="exportedBadge">Sin datos</span>
+    <span class="badge" id="lastDataBadge"></span>
+  </div>
+</header>
+
+<div class="notice" id="noData" hidden>
+  No se encontró <code>reports/data/data.js</code>. Ejecuta <code>python tools/export_dynamo.py</code>
+  desde la raíz del proyecto y vuelve a abrir esta página.
+</div>
+
+<form class="filters" id="filters" autocomplete="off">
+  <label>Placa (Thing)
+    <select id="thingFilter"></select>
+  </label>
+  <label>Desde
+    <input type="datetime-local" id="fromFilter">
+  </label>
+  <label>Hasta
+    <input type="datetime-local" id="toFilter">
+  </label>
+  <div class="presets">
+    <button type="button" data-preset="hour">Última hora</button>
+    <button type="button" data-preset="day">Últimas 24 h</button>
+    <button type="button" data-preset="week">Últimos 7 días</button>
+    <button type="button" data-preset="all">Todo</button>
+  </div>
+  <label class="auto">
+    <input type="checkbox" id="autoReload"> Recargar cada <span id="reloadSeconds"></span> s
+  </label>
+</form>
+
+<main id="dashboard">
+  <div class="row tiles">
+    <div class="card tile">
+      <div class="label">Alarmas de gas</div>
+      <div class="value" id="alarmCount">—</div>
+      <div class="note" id="alarmNote"></div>
+    </div>
+    <div class="card tile">
+      <div class="label">Tiempo con la ventana abierta</div>
+      <div class="value" id="windowOpen">—</div>
+      <div class="note" id="windowNote"></div>
+    </div>
+    <div class="card tile">
+      <div class="label">Tiempo en modo manual</div>
+      <div class="value" id="manualTime">—</div>
+      <div class="note" id="manualNote"></div>
+    </div>
+    <div class="card tile">
+      <div class="label">Intervenciones de la Nube (C1)</div>
+      <div class="value" id="cloudCount">—</div>
+      <div class="note" id="cloudNote"></div>
+    </div>
+  </div>
+
+  <div class="row two">
+    <div class="card">
+      <h2>Alarmas de gas por día</h2>
+      <p class="sub">Eventos gas_alarm_on por día (hora local); encima, el pico de gas del día</p>
+      <div id="alarmsPerDay"></div>
+    </div>
+    <div class="card">
+      <h2>Últimas alarmas</h2>
+      <p class="sub">Duración, pico de gas, quién abrió la ventana y modo al empezar</p>
+      <div id="alarmTable"></div>
+    </div>
+  </div>
+
+  <div class="row half">
+    <div class="card">
+      <h2>Tiempo encendido por luz</h2>
+      <p class="sub">Con el nombre vigente de cada luz (light_names)</p>
+      <div id="lightTime"></div>
+    </div>
+    <div class="card">
+      <h2>Presencias por hora del día</h2>
+      <p class="sub">Eventos presence_detected del sensor PIR, por hora local</p>
+      <div id="presenceByHour"></div>
+    </div>
+  </div>
+
+  <div class="row half">
+    <div class="card">
+      <h2>Eventos por origen</h2>
+      <p class="sub">Quién causó cada evento: voz, borde (sensores), Nube (C1) o arranque</p>
+      <div id="eventsByOrigin"></div>
+    </div>
+    <div class="card">
+      <h2>Última conexión por placa</h2>
+      <p class="sub" id="offlineRule"></p>
+      <div id="lastSeen"></div>
+    </div>
+  </div>
+
+  <div class="decision"><b>Decisiones que apoya:</b> si las alarmas se repiten o el pico pasa del 60 %,
+    revisar la instalación de gas; si hay muchas alarmas cortas apenas sobre el umbral, subir
+    <i>gas_high_pct</i> por voz. Una luz con muchas horas encendida sin presencias cerca se puede apagar
+    por voz. Una placa «sin conexión» necesita revisión antes de confiar en sus datos.</div>
+</main>
+<footer id="footer"></footer>
+</body>
+</html>

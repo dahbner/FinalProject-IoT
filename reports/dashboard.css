@@ -1,0 +1,89 @@
+/* SmartLoft dashboard (RF17). Same palette and cards as docs/mockups,
+   with a fluid width and form controls for the filters. Light mode only. */
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f3f2ef;
+  --surface-1: #fcfcfb;
+  --border: #e2e0da;
+  --grid: #ecebe6;
+  --text-primary: #0b0b0b;
+  --text-secondary: #52514e;
+  --text-muted: #7a7973;
+  --series-1: #2a78d6;  /* blue */
+  --series-2: #eb6834;  /* orange */
+  --series-3: #1baf7a;  /* aqua */
+  --critical: #c62828;
+  --ok: #1b7f55;
+}
+* { box-sizing: border-box; }
+body.viz-root {
+  margin: 0 auto;
+  max-width: 1280px;
+  min-width: 900px;
+  background: var(--surface-0);
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: var(--text-primary);
+}
+header {
+  padding: 22px 32px 12px;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+}
+header h1 { margin: 0; font-size: 24px; }
+header p { margin: 2px 0 0; color: var(--text-secondary); }
+.badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.badge {
+  font-size: 12px; color: var(--text-secondary);
+  border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+  background: var(--surface-1); white-space: nowrap;
+}
+.badge.stale { color: var(--critical); border-color: #efc4c4; }
+.filters {
+  display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+  margin: 0 32px 16px; padding: 12px 16px;
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px;
+}
+.filters label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-secondary); }
+.filters select, .filters input, .filters button {
+  font: 14px "Segoe UI", system-ui, sans-serif; color: var(--text-primary);
+  background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px;
+}
+.filters button { cursor: pointer; }
+.filters button:hover { border-color: var(--series-1); }
+.filters .presets { display: flex; gap: 6px; }
+.filters .auto { flex-direction: row; align-items: center; gap: 6px; margin-left: auto; }
+main { padding: 0 32px 24px; display: grid; gap: 16px; }
+.row { display: grid; gap: 16px; }
+.row.tiles { grid-template-columns: repeat(4, 1fr); }
+.row.two { grid-template-columns: 3fr 2fr; }
+.row.half { grid-template-columns: 1fr 1fr; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 12px; padding: 16px 18px; min-width: 0;
+}
+.card h2 { margin: 0 0 2px; font-size: 16px; }
+.card .sub { margin: 0 0 10px; color: var(--text-secondary); font-size: 13px; }
+.tile .label { color: var(--text-secondary); font-size: 13px; }
+.tile .value { font-size: 34px; font-weight: 650; line-height: 1.15; }
+.tile .note { color: var(--text-muted); font-size: 12px; }
+.tile .alert { color: var(--critical); font-size: 12px; font-weight: 600; }
+.empty { color: var(--text-muted); font-size: 13px; padding: 18px 0; }
+.decision {
+  background: #eef4fc; border: 1px solid #c9dcf5; border-radius: 12px;
+  padding: 12px 16px; font-size: 14px;
+}
+.decision b { color: var(--series-1); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 600; border-bottom: 1px solid var(--border); padding: 6px 4px; }
+td { border-bottom: 1px solid var(--grid); padding: 6px 4px; }
+.status-online { color: var(--ok); font-weight: 600; }
+.status-offline { color: var(--critical); font-weight: 600; }
+.notice {
+  margin: 0 32px 16px; padding: 14px 16px; border-radius: 12px;
+  background: #fdf1f1; border: 1px solid #efc4c4; color: var(--critical);
+}
+.notice code { font-family: Consolas, "Cascadia Mono", monospace; }
+svg { display: block; }
+svg text { font-family: "Segoe UI", sans-serif; }
+.axis { fill: var(--text-muted); font-size: 12px; }
+.val { fill: var(--text-primary); font-size: 12px; font-weight: 600; }
+footer { padding: 0 32px 20px; color: var(--text-muted); font-size: 12px; }

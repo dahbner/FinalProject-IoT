@@ -54,6 +54,14 @@ class VentilationController : public DeviceComponent {
   /** @return true while the gas alarm (rule E1 hysteresis) is on. */
   bool gasAlarm() const { return gasAlarm_; }
 
+  /**
+   * @return true while the alarm buzzer must sound (F4): gas alarm on and
+   * mode auto. In manual the user is in control, so it never sounds.
+   */
+  bool buzzerShouldSound() const {
+    return gasAlarm_ && settings_.mode == VentMode::kAuto;
+  }
+
  private:
   bool applyMode(JsonObjectConst desired, const char* origin);
   bool applyThresholds(JsonObjectConst desired, const char* origin);

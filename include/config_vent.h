@@ -23,7 +23,10 @@ namespace pins {
 constexpr uint8_t SERVO_SIGNAL = 13;  // SG90 PWM signal, cable "SERVO"
 constexpr uint8_t GAS_SENSOR = 34;    // MQ-2 AO through the 10k/15k divider (ADC1), cable "MQ2"
 constexpr uint8_t GAS_LED = 32;       // Gas indicator LED (D32 -> LED -> 220 ohm -> GND)
-constexpr uint8_t BUZZER = 25;        // Reserved, not connected and not used yet
+constexpr uint8_t BUZZER = 25;        // Active buzzer module, signal input (I/O)
+// The module VCC: the 3V3 pin is covered by the breadboard, and with VCC at 5 V
+// a 3.3 V HIGH could not silence it. A GPIO kept HIGH feeds it 3.3 V instead.
+constexpr uint8_t BUZZER_POWER = 33;  // Buzzer module VCC (always HIGH)
 }  // namespace pins
 
 /** Shadow document contract of the -vent Thing. */
@@ -41,6 +44,9 @@ constexpr char KEY_GAS_HIGH_PCT[] = "gas_high_pct";  // desired and reported: in
 constexpr char KEY_GAS_LOW_PCT[] = "gas_low_pct";    // desired and reported: integer 1-99
 constexpr char MODE_AUTO[] = "auto";               // Valid value of KEY_MODE
 constexpr char MODE_MANUAL[] = "manual";           // Valid value of KEY_MODE
+constexpr char KEY_BUZZER[] = "buzzer";            // reported: string
+constexpr char BUZZER_ON[] = "on";                 // Valid value of KEY_BUZZER: alarm sounding
+constexpr char BUZZER_OFF[] = "off";               // Valid value of KEY_BUZZER
 }  // namespace shadow_doc
 
 /**
@@ -104,6 +110,13 @@ constexpr char KEY_SIM_GAS_PCT[] = "sim_gas_pct";  // number 0-100, or < 0 to st
 namespace gas_led {
 constexpr uint32_t WARMUP_BLINK_HALF_PERIOD_MS = 1000;  // Slow blink while warming up [ms]
 }  // namespace gas_led
+
+/** Alarm buzzer (F4): sounds while gas_alarm is on in auto mode. */
+namespace buzzer {
+constexpr bool ACTIVE_HIGH = false;  // The module sounds with its input LOW
+constexpr uint32_t ON_MS = 500;      // Sounding part of the pattern [ms]
+constexpr uint32_t OFF_MS = 500;     // Silent part of the pattern [ms]
+}  // namespace buzzer
 
 /** NVS (Preferences) storage of mode and thresholds (rule E3). */
 namespace settings_store {

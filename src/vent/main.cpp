@@ -8,6 +8,7 @@
  */
 #include <Arduino.h>
 
+#include "AlarmBuzzer.h"
 #include "GasIndicatorLed.h"
 #include "GasSensor.h"
 #include "SettingsStore.h"
@@ -24,12 +25,14 @@ WindowActuator window;
 SettingsStore settingsStore;
 VentilationController ventilation(gasSensor, window, settingsStore);
 GasIndicatorLed gasLed(gasSensor, ventilation);
+AlarmBuzzer buzzer(ventilation);
 
 // Add new sensors and actuators of this board here. The controller goes
 // after the gas sensor, so each loop decides with the newest reading, and
-// the indicator goes last, so it shows that decision in the same loop.
+// the indicator and the buzzer go last, so they follow that decision in the
+// same loop.
 DeviceComponent* const components[] = {&gasSensor, &window, &ventilation,
-                                       &gasLed};
+                                       &gasLed,    &buzzer};
 constexpr size_t COMPONENT_COUNT = sizeof(components) / sizeof(components[0]);
 
 const SmartObjectApp::Settings settings = {

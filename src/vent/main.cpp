@@ -24,15 +24,15 @@ GasSensor gasSensor;
 WindowActuator window;
 SettingsStore settingsStore;
 VentilationController ventilation(gasSensor, window, settingsStore);
-GasIndicatorLed gasLed(gasSensor, ventilation);
 AlarmBuzzer buzzer(ventilation);
+GasIndicatorLed gasLed(buzzer);
 
 // Add new sensors and actuators of this board here. The controller goes
 // after the gas sensor, so each loop decides with the newest reading, and
 // the indicator and the buzzer go last, so they follow that decision in the
-// same loop.
+// same loop. The buzzer goes before the LED, which copies its phase.
 DeviceComponent* const components[] = {&gasSensor, &window, &ventilation,
-                                       &gasLed,    &buzzer};
+                                       &buzzer,    &gasLed};
 constexpr size_t COMPONENT_COUNT = sizeof(components) / sizeof(components[0]);
 
 const SmartObjectApp::Settings settings = {

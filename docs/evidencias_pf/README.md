@@ -43,12 +43,12 @@ python tools/analyze_log.py docs/evidencias_pf/PF-A02/PF-A02_local_vent_ESP32.lo
 
 | # | Situación | Esperado |
 |---|---|---|
-| 1 | Sensor calentando después del arranque | No suena |
-| 2 | `auto` + alarma de gas | Suena intermitente (500 ms / 500 ms) |
+| 1 | Sensor calentando después del arranque | No suena y el LED de gas está apagado |
+| 2 | `auto` + alarma de gas | Suena como alarma (2 s sonando / 2 s en silencio) y el LED de gas parpadea con el mismo ritmo |
 | 3 | Alarma activa y la voz pone `manual` | Deja de sonar |
 | 4 | Alarma activa en `manual` y la Nube (C1) pone `auto` | Vuelve a sonar |
 | 5 | El gas vuelve a la normalidad | Deja de sonar |
-| 6 | `manual` + alarma de gas | No suena nunca |
+| 6 | `manual` + alarma de gas | No suena nunca y el LED de gas queda apagado |
 | 7 | Reporte al Shadow | `buzzer` pasa a `"on"` con la alarma y a `"off"` al terminar |
 
 **Después con gas real**: firmware `vent`, log grabando, el encendedor cerca del MQ-2 en `auto` y luego en `manual`. Filmar el buzzer junto con el LED de gas.

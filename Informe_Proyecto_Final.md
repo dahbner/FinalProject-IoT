@@ -39,7 +39,7 @@
 
 SmartLoft es la maqueta de un monoambiente con dos objetos inteligentes que ahora se tratan como **productos separados**, como si el grupo fuera un proveedor que los vende por separado:
 
-- **Ventilación (placa 1, `smartloft-739264-vent`).** Un MQ-2 mide gas y humo en la cocina. En modo `auto`, si el índice supera `gas_high_pct`, un servo abre la ventana y un buzzer suena de forma intermitente; al bajar de `gas_low_pct` la ventana se cierra y el buzzer se calla. La regla funciona en la placa, aun sin Internet.
+- **Ventilación (placa 1, `smartloft-739264-vent`).** Un MQ-2 mide gas y humo en la cocina. En modo `auto`, si el índice supera `gas_high_pct`, un servo abre la ventana y un buzzer suena como alarma (2 s sonando y 2 s en silencio) mientras el LED de gas parpadea con él; al bajar de `gas_low_pct` la ventana se cierra, el buzzer se calla y el LED se apaga. En modo `manual` el buzzer y el LED de gas no se activan. La regla funciona en la placa, aun sin Internet.
 - **Iluminación (placa 2, `smartloft-739264-lights`).** Cinco luces por zona (cocina, habitación, sala, baño y escritorio), con nombres que el usuario cambia por voz, y un PIR en la entrada que enciende un LED de presencia.
 
 Una casa puede tener uno de los dos productos o ambos. Alexa es la única aplicación que los controla. Cada placa se conecta a la red del usuario desde un portal WiFi, sin reprogramarla.
@@ -51,7 +51,7 @@ Una casa puede tener uno de los dos productos o ambos. Alexa es la única aplica
 | F1: renombrar las luces por voz | La identidad de cada luz (clave del Shadow, pin, atributo de DynamoDB) no cambia; su nombre es un dato que se guarda en la NVS de la placa y se reporta en `light_names` | §3.4 |
 | F2: productos separados | Vinculación de la casa y de cada producto por separado; mensaje propio si se pide algo de un producto no vinculado | §2.6 |
 | F3: portal WiFi (RF16) | `tzapu/WiFiManager@2.0.17`; las credenciales del WiFi ya no están en el firmware | §3.1 |
-| F4: buzzer de alarma | Módulo buzzer en la placa 1, intermitente durante la alarma de gas en `auto` | §3.3 |
+| F4: buzzer de alarma | Módulo buzzer en la placa 1: durante la alarma de gas en `auto` suena 2 s y calla 2 s, y el LED de gas parpadea con el mismo ritmo | §3.3 |
 | F5: hardware nuevo | Pines de las luces según el cableado de la maqueta (`light_dining` → `light_desk`), luces amarillas y LED blanco de estado en la placa 1 | §2.2 |
 | F6: LED de presencia | LED en GPIO33 de la placa 2, encendido mientras el PIR detecta a alguien | §3.5 |
 | RF17, RF18: reportes implementados | Exportación de DynamoDB y dashboard HTML con filtros por *Thing* y fechas | §2.7, §3.6 |
@@ -189,8 +189,9 @@ Las constantes están en [config_common.h](include/config_common.h).
 | | | Sin WiFi | Parpadeo de 200 ms |
 | | | WiFi sin MQTT | Parpadeo de 1000 ms |
 | | | En línea | Fijo |
-| LED de gas | 1 (D32) | Aire normal / alarma / sensor calentando | Apagado / encendido / parpadeo lento |
-| Buzzer | 1 (D25) | Alarma de gas en `auto` | 500 ms sonando, 500 ms en silencio |
+| LED de gas | 1 (D32) | Alarma de gas en `auto` | Parpadea con el buzzer: 2 s encendido, 2 s apagado |
+| | | Aire normal, sensor calentando o modo `manual` | Apagado |
+| Buzzer | 1 (D25) | Alarma de gas en `auto` | 2 s sonando, 2 s en silencio |
 | LED de presencia | 2 (GPIO33) | El PIR detecta a alguien (`presence = true`) | Encendido |
 
 El patrón del portal es un destello corto para distinguirlo de los otros dos parpadeos aun a la distancia. El LED de presencia es un LED propio y no el de estado: con la placa conectada, el LED de estado queda fijo y una presencia no se notaría.
@@ -323,7 +324,9 @@ bool buzzerShouldSound() const { return gasAlarm_ && settings_.mode == VentMode:
 | Calentamiento del sensor (E2) | No suena | No hay alarma durante el calentamiento |
 | Sin Internet | Funciona igual | Es lógica del Edge |
 
-El patrón es intermitente, `buzzer::ON_MS = 500` y `buzzer::OFF_MS = 500` ([config_vent.h](include/config_vent.h)), con `millis()` y sin `delay()`. El estado se reporta como `buzzer: "on"/"off"`. Los cambios quedan en el log como `BUZZER_ON` y `BUZZER_OFF`.
+El patrón es de alarma: `buzzer::ON_MS = 2000` y `buzzer::OFF_MS = 2000` ([config_vent.h](include/config_vent.h)), con `millis()` y sin `delay()`. Un pitido de 2 s con pausas de 2 s se reconoce como alarma y no como un aviso corto. El estado se reporta como `buzzer: "on"/"off"`, y los cambios quedan en el log como `BUZZER_ON` y `BUZZER_OFF`.
+
+**LED de gas sincronizado.** Mientras el buzzer está activo, [GasIndicatorLed](src/vent/GasIndicatorLed.cpp) no lleva un reloj propio: copia la fase del buzzer (`AlarmBuzzer::isSounding()`), así la luz y el sonido empiezan y terminan juntos. Por eso el buzzer va antes que el LED en la lista de componentes de [main.cpp](src/vent/main.cpp). En `manual` el buzzer no suena y el LED tampoco se enciende: los dos indican la alarma que actúa en `auto`, y en `manual` el usuario tomó el control de la ventana. Como el LED solo copia al buzzer, ya no tiene constantes propias (en la P4 se encendía con cualquier alarma y parpadeaba durante el calentamiento).
 
 ### 3.4 Nombres de las luces
 

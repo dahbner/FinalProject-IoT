@@ -46,8 +46,8 @@ Shadows → reglas de AWS IoT → Lambda de datos   → DynamoDB (histórico)
 | Servo SG90 | V+ (rojo) / GND (marrón) | Fuente 5 V / GND común, con un capacitor de 1000 µF / 10 V entre 5 V y GND cerca del servo (franja "−" a GND) |
 | MQ-2 | AO | Divisor: AO → 10 kΩ → **GPIO34** → 15 kΩ → GND, con 100 nF de GPIO34 a GND (cable `MQ2`) |
 | MQ-2 | VCC / GND | Fuente 5 V / GND común |
-| LED indicador de gas | D32 → LED → 220 Ω → GND | Apagado: aire normal · Encendido: alarma · Parpadeo lento: sensor calentando |
-| Buzzer (módulo de 3 pines) | I/O | GPIO25: suena con LOW, intermitente mientras hay alarma de gas en modo automático |
+| LED indicador de gas | D32 → LED → 220 Ω → GND | Parpadea con el buzzer (2 s / 2 s) durante la alarma de gas en modo automático; apagado en cualquier otro caso, también en manual |
+| Buzzer (módulo de 3 pines) | I/O | GPIO25: suena con LOW; mientras hay alarma de gas en modo automático suena 2 s y calla 2 s, con el LED de gas a la par |
 | Buzzer (módulo de 3 pines) | VCC / GND | VCC → GPIO33, que el firmware deja en HIGH (el pin 3V3 queda tapado por la protoboard, y con VCC a 5 V un HIGH de 3.3 V no lo silenciaba) / GND común |
 | LED de estado de la conexión (blanco) | D26 → LED → 220 Ω → GND | Destello corto: portal WiFi abierto · Parpadeo rápido: sin WiFi · Parpadeo lento: sin AWS · Fijo: en línea |
 

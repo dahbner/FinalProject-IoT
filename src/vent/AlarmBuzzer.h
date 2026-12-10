@@ -31,6 +31,9 @@ class AlarmBuzzer : public DeviceComponent {
   /** Adds "buzzer": "on" while the alarm sounds, else "off". */
   void fillReported(JsonObject reported) const override;
 
+  /** True during the sounding half of the pattern; the gas LED follows it. */
+  bool isSounding() const { return active_ && sounding_; }
+
  private:
   void write(bool sounding);
 

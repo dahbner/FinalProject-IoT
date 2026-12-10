@@ -103,20 +103,21 @@ namespace gas_simulation {
 constexpr char KEY_SIM_GAS_PCT[] = "sim_gas_pct";  // number 0-100, or < 0 to stop
 }  // namespace gas_simulation
 
-/**
- * Gas indicator LED on D32: off = normal air, on = gas alarm, slow blink =
- * sensor warming up. It shows the edge decision even when the window does
- * not move (manual mode) and works offline; it is not an actuator.
+/*
+ * Gas indicator LED on D32: it blinks with the buzzer (2 s on, 2 s off) during
+ * a gas alarm in auto mode and stays off otherwise, also in manual mode and
+ * while the sensor warms up. It has no constants of its own: it copies the
+ * buzzer's phase (GasIndicatorLed).
  */
-namespace gas_led {
-constexpr uint32_t WARMUP_BLINK_HALF_PERIOD_MS = 1000;  // Slow blink while warming up [ms]
-}  // namespace gas_led
 
-/** Alarm buzzer (F4): sounds while gas_alarm is on in auto mode. */
+/**
+ * Alarm buzzer (F4): sounds while gas_alarm is on in auto mode, as an alarm
+ * pattern of 2 s sounding and 2 s silent. The gas LED blinks with it.
+ */
 namespace buzzer {
 constexpr bool ACTIVE_HIGH = false;  // The module sounds with its input LOW
-constexpr uint32_t ON_MS = 500;      // Sounding part of the pattern [ms]
-constexpr uint32_t OFF_MS = 500;     // Silent part of the pattern [ms]
+constexpr uint32_t ON_MS = 2000;     // Sounding part of the pattern [ms]
+constexpr uint32_t OFF_MS = 2000;    // Silent part of the pattern [ms]
 }  // namespace buzzer
 
 /** NVS (Preferences) storage of mode and thresholds (rule E3). */

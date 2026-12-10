@@ -1,30 +1,31 @@
 /**
  * @file GasIndicatorLed.h
- * @brief LED on D32 that shows the gas state of board 1.
+ * @brief LED on D32 that shows the gas alarm of board 1 together with the buzzer.
  */
 #pragma once
 
 #include <stdint.h>
 
+#include "AlarmBuzzer.h"
 #include "DeviceComponent.h"
-#include "GasSensor.h"
-#include "VentilationController.h"
 
 /**
- * @brief Off = normal air, on = gas alarm, slow blink = sensor warming up.
+ * @brief Blinks with the buzzer during a gas alarm in auto mode; off otherwise.
  *
- * It makes the edge decision visible in the demo even when the window does
- * not move (manual mode), helps during the calibration and works without
- * Internet. It is an indicator, not an actuator: it reports nothing.
+ * It does not keep its own clock: it copies the buzzer's phase, so light and
+ * sound start and stop together (2 s on, 2 s off). In manual mode, while the
+ * sensor warms up and with normal air the buzzer is silent, so the LED stays
+ * off. It works without Internet. It is an indicator, not an actuator: it
+ * reports nothing.
  */
 class GasIndicatorLed : public DeviceComponent {
  public:
-  GasIndicatorLed(const GasSensor& gas, const VentilationController& ventilation);
+  explicit GasIndicatorLed(const AlarmBuzzer& buzzer);
 
   /** Configures the pin, LED off. */
   void begin() override;
 
-  /** Follows the warm-up and the alarm without blocking. */
+  /** Follows the buzzer without blocking. */
   void update(uint32_t nowMs) override;
 
   /** The LED is not part of the Shadow document. */
@@ -33,8 +34,6 @@ class GasIndicatorLed : public DeviceComponent {
  private:
   void write(bool on);
 
-  const GasSensor& gas_;
-  const VentilationController& ventilation_;
+  const AlarmBuzzer& buzzer_;
   bool on_ = false;
-  uint32_t lastToggleMs_ = 0;
 };

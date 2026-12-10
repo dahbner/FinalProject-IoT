@@ -1,6 +1,6 @@
 /**
  * @file GasIndicatorLed.cpp
- * @brief LED patterns of the gas indicator.
+ * @brief Gas LED that blinks with the alarm buzzer.
  */
 #include "GasIndicatorLed.h"
 
@@ -8,9 +8,7 @@
 
 #include "config_vent.h"
 
-GasIndicatorLed::GasIndicatorLed(const GasSensor& gas,
-                                 const VentilationController& ventilation)
-    : gas_(gas), ventilation_(ventilation) {}
+GasIndicatorLed::GasIndicatorLed(const AlarmBuzzer& buzzer) : buzzer_(buzzer) {}
 
 void GasIndicatorLed::begin() {
   pinMode(config::pins::GAS_LED, OUTPUT);
@@ -18,16 +16,10 @@ void GasIndicatorLed::begin() {
 }
 
 void GasIndicatorLed::update(uint32_t nowMs) {
-  if (gas_.isWarmingUp()) {
-    if (nowMs - lastToggleMs_ >= config::gas_led::WARMUP_BLINK_HALF_PERIOD_MS) {
-      lastToggleMs_ = nowMs;
-      write(!on_);
-    }
-    return;
-  }
-  const bool alarm = ventilation_.gasAlarm();
-  if (alarm != on_) {
-    write(alarm);
+  (void)nowMs;  // The buzzer keeps the time of the pattern.
+  const bool wanted = buzzer_.isSounding();  // Only during an alarm in auto
+  if (wanted != on_) {
+    write(wanted);
   }
 }
 

@@ -1,4 +1,4 @@
-"""Measures the P4 requirements from the Serial logs of the SmartLoft boards.
+"""Measures the P4 and final project requirements from the SmartLoft Serial logs.
 
 Usage, from the project root:
     python tools/analyze_log.py LOG [LOG ...] [options] [-o OUTPUT.txt]
@@ -16,6 +16,10 @@ Sections and tests:
     C1 / RNF8 cloud response ...... A06 (board side)
     RNF5 / RNF9 offline ........... A09
     RNF2 PIR ...................... A12
+    RNF-PF2 WiFi portal ........... PF-A01
+    F4 alarm buzzer ............... PF-A02 (board 1)
+    F5 presence LED ............... PF-A03 (board 2)
+    D-08 connection blocking ...... PF-A10 (before: a P4 log; after: a new one)
 
 Options:
     --from-ms / --to-ms   analyze only that part of the log (millis() of the
@@ -54,6 +58,15 @@ MIN_INTEGRITY_PCT = 99.0          # A08: stored seq / expected seq
 PIR_WARMUP_MS = 30_000            # config::pir::WARMUP_MS
 PRESENCE_HOLD_MS = 10_000         # config::pir::PRESENCE_HOLD_MS
 SEARCH_MS = 3_000                 # Window to find the reaction to a line
+# Final project (PLAN, section 6).
+MAX_PORTAL_SETUP_MS = 120_000     # PF-A01: portal open -> WIFI_CONNECTED
+MIN_PORTAL_SETUPS = 10            # PF-A01: configurations measured
+PORTAL_SEARCH_MS = 200_000        # Portal timeout (180 s) + margin
+MAX_INDICATOR_MS = 100            # PF-A02/PF-A03: event -> buzzer or LED
+MIN_INDICATOR_CYCLES = 10         # PF-A02/PF-A03: cycles measured
+MAX_SAMPLE_GAP_MS = 3_000         # PF-A10: longest gap between GAS_SAMPLE
+MIN_CONNECT_ATTEMPTS = 10         # PF-A10: failed MQTT attempts measured
+WATCHDOG_RESETS = ("task_watchdog", "interrupt_watchdog")
 TOLERANCE_MS = 500                # Loop and logging delays
 
 VENT_KEYS = ("gas_pct", "gas_mv", "gas_alarm", "warming_up", "window",
@@ -114,7 +127,8 @@ class Report:
     def result(self, requirement, text, passed, enough=True):
         if passed is None:
             word = "INFO"
-        elif not enough:
+        elif not enough and passed:
+            # A measured violation is a FAIL even with few samples.
             word = "NOT ENOUGH DATA"
         else:
             word = "PASS" if passed else "FAIL"
@@ -244,7 +258,8 @@ def analyze_overview(events, board, report):
         "JSON_ERROR", "INVALID_VALUE", "UPDATE_REJECTED", "REPORT_TX_FAILED",
         "REPORT_TOO_LARGE", "REPORT_EVENT_DROPPED", "CONSUMED_KEYS_FULL",
         "MQTT_CONNECT_FAILED", "MQTT_SUBSCRIBE_FAILED", "STALE_IGNORED",
-        "GET_REJECTED", "COMMAND_REJECTED", "SETTINGS_SAVE_FAILED")]
+        "GET_REJECTED", "COMMAND_REJECTED", "SETTINGS_SAVE_FAILED",
+        "WIFI_CREDENTIALS_FAILED", "LIGHT_NAMES_SAVE_FAILED")]
     report.info(f"error/warning lines: {len(warnings)}")
     for event in warnings[:LIST_LIMIT]:
         report.info(f"  line {event.line_no} t={event.t_ms} {event.name} "
@@ -551,6 +566,185 @@ def analyze_presence(events, report):
                   f"{len(short)} (0)", not short, enough=bool(durations))
 
 
+def latencies(events, causes, effect, predicate=None):
+    """(delays in ms, causes without an effect) from each cause to the effect."""
+    delays, missing = [], []
+    for index, event in enumerate(events):
+        if event not in causes:
+            continue
+        got = next_event(events, index, (effect,), SEARCH_MS, predicate)
+        if got:
+            delays.append(got.t_ms - event.t_ms)
+        else:
+            missing.append(event)
+    return delays, missing
+
+
+def analyze_portal(events, report):
+    report.title("RNF-PF2 WiFi portal (PF-A01)")
+    opens = [(i, e) for i, e in enumerate(events) if e.name == "WIFI_PORTAL_OPEN"]
+    if not opens:
+        report.result("RNF-PF2", "no WIFI_PORTAL_OPEN in the log", None)
+        return
+    reasons = {}
+    for _, event in opens:
+        reason = event.fields().get("reason", "?")
+        reasons[reason] = reasons.get(reason, 0) + 1
+    report.info(f"portal openings by reason: {reasons}")
+
+    setups, timeouts = [], 0
+    for index, event in opens:
+        end = next_event(events, index, ("WIFI_CONNECTED", "WIFI_PORTAL_CLOSED"),
+                         PORTAL_SEARCH_MS)
+        if end is None:
+            continue
+        if end.name == "WIFI_PORTAL_CLOSED" and end.fields().get("reason") == "timeout":
+            timeouts += 1
+            continue
+        saved = any(e.name == "WIFI_CREDENTIALS_SAVED" and event.t_ms <= e.t_ms <= end.t_ms
+                    for e in events)
+        if end.name == "WIFI_CONNECTED" and saved:
+            setups.append(end.t_ms - event.t_ms)
+    report.info(f"portal open -> WIFI_CONNECTED with new credentials, ms: {stats(setups)}; "
+                f"portals closed by timeout: {timeouts}")
+    report.result("RNF-PF2", f"configuration time max {max(setups, default=0) / 1000:.1f} s "
+                  f"(<= {MAX_PORTAL_SETUP_MS // 1000} s, {len(setups)}/{MIN_PORTAL_SETUPS} measured)",
+                  bool(setups) and max(setups) <= MAX_PORTAL_SETUP_MS,
+                  enough=len(setups) >= MIN_PORTAL_SETUPS)
+
+    failed = [(i, e) for i, e in enumerate(events) if e.name == "WIFI_CREDENTIALS_FAILED"]
+    stayed = 0
+    for index, _ in failed:
+        closed = next_event(events, index, ("WIFI_PORTAL_CLOSED",), SEARCH_MS)
+        stayed += closed is None
+    report.result("RNF-PF2", f"wrong credentials that kept the portal open: {stayed}/{len(failed)}",
+                  stayed == len(failed), enough=bool(failed))
+
+    rejoined = 0
+    for part in segments(events)[1:]:
+        first = next((e for e in part if e.name in ("WIFI_CONNECTED", "WIFI_PORTAL_OPEN")), None)
+        rejoined += first is not None and first.name == "WIFI_CONNECTED"
+    report.result("RNF-PF2", f"restarts that joined the saved network without the portal: "
+                  f"{rejoined} (>= 1)", rejoined >= 1, enough=len(segments(events)) > 1)
+    report.info(f"portal reopened with the BOOT button: {reasons.get('button', 0)}")
+
+    # E1 keeps working while the portal is open.
+    inside = []
+    for index, event in opens:
+        end = next_event(events, index, ("WIFI_PORTAL_CLOSED",), PORTAL_SEARCH_MS)
+        stop = end.t_ms if end else event.t_ms + PORTAL_SEARCH_MS
+        inside += [e for e in events if e.name == "GAS_ALARM_ON"
+                   and event.t_ms <= e.t_ms <= stop and e.fields().get("mode") == "auto"]
+    delays, missing = latencies(events, inside, "ACTUATOR_DONE")
+    report.result("RNF-PF2", f"E1 with the portal open: {len(delays)}/{len(inside)} alarms "
+                  f"moved the window, max {max(delays, default=0)} ms (<= {MAX_EDGE_RESPONSE_MS})",
+                  not missing and max(delays, default=0) <= MAX_EDGE_RESPONSE_MS,
+                  enough=bool(inside))
+    watchdogs = [e for e in events if e.name == "RESET_REASON"
+                 and e.fields().get("reason") in WATCHDOG_RESETS]
+    report.result("RNF-PF2", f"watchdog resets: {len(watchdogs)} (0)", not watchdogs)
+
+
+def analyze_buzzer(events, report):
+    report.title("F4 alarm buzzer (PF-A02)")
+    if not any(e.name in ("BUZZER_ON", "BUZZER_OFF") for e in events):
+        report.result("F4", "no BUZZER_ON/BUZZER_OFF in the log (firmware without buzzer)", None)
+        return
+    mode, alarm, sounding = None, False, False
+    start_causes, stop_causes, manual_sounds = [], [], []
+    for event in events:
+        fields = event.fields()
+        if event.name == "BOOT":
+            mode, alarm, sounding = None, False, False
+        elif event.name == "SETTINGS_LOADED":
+            mode = fields.get("mode", mode)
+        elif event.name == "GAS_ALARM_ON":
+            alarm, mode = True, fields.get("mode", mode)
+            if mode == "auto":
+                start_causes.append(event)
+        elif event.name == "GAS_ALARM_OFF":
+            alarm = False
+            if sounding:
+                stop_causes.append(event)
+        elif event.name == "MODE_APPLIED":
+            new_mode = fields.get("mode", mode)
+            if alarm and new_mode == "auto" and mode != "auto":
+                start_causes.append(event)
+            if sounding and new_mode == "manual":
+                stop_causes.append(event)
+            mode = new_mode
+        elif event.name == "BUZZER_ON":
+            sounding = True
+            if mode == "manual":
+                manual_sounds.append(event)
+        elif event.name == "BUZZER_OFF":
+            sounding = False
+    on_ms, on_missing = latencies(events, start_causes, "BUZZER_ON")
+    off_ms, off_missing = latencies(events, stop_causes, "BUZZER_OFF")
+    report.info(f"alarm or C1 -> BUZZER_ON ms: {stats(on_ms)}; missing: {len(on_missing)}")
+    report.info(f"alarm off or manual -> BUZZER_OFF ms: {stats(off_ms)}; missing: {len(off_missing)}")
+    for event in (on_missing + off_missing)[:LIST_LIMIT]:
+        report.info(f"  no buzzer change after line {event.line_no} {event.name} {event.details[:60]}")
+    report.result("F4", f"buzzer on: max {max(on_ms, default=0)} ms (<= {MAX_INDICATOR_MS}), "
+                  f"{len(on_ms)}/{MIN_INDICATOR_CYCLES} cycles, missing {len(on_missing)} (0)",
+                  not on_missing and max(on_ms, default=0) <= MAX_INDICATOR_MS,
+                  enough=len(on_ms) >= MIN_INDICATOR_CYCLES)
+    report.result("F4", f"buzzer off: max {max(off_ms, default=0)} ms (<= {MAX_INDICATOR_MS}), "
+                  f"{len(off_ms)}/{MIN_INDICATOR_CYCLES} cycles, missing {len(off_missing)} (0)",
+                  not off_missing and max(off_ms, default=0) <= MAX_INDICATOR_MS,
+                  enough=len(off_ms) >= MIN_INDICATOR_CYCLES)
+    report.result("F4", f"BUZZER_ON in manual mode: {len(manual_sounds)} (0)", not manual_sounds)
+
+
+def analyze_presence_led(events, report):
+    report.title("F5 presence LED (PF-A03)")
+    if not any(e.name in ("PRESENCE_LED_ON", "PRESENCE_LED_OFF") for e in events):
+        report.result("F5", "no PRESENCE_LED_ON/OFF in the log (firmware without the LED)", None)
+        return
+    for cause, effect in (("PRESENCE_DETECTED", "PRESENCE_LED_ON"),
+                          ("PRESENCE_CLEARED", "PRESENCE_LED_OFF")):
+        causes = [e for e in events if e.name == cause]
+        delays, missing = latencies(events, causes, effect)
+        report.info(f"{cause} -> {effect} ms: {stats(delays)}")
+        report.result("F5", f"{effect}: max {max(delays, default=0)} ms (<= {MAX_INDICATOR_MS}), "
+                      f"{len(delays)}/{MIN_INDICATOR_CYCLES} cycles, missing {len(missing)} (0)",
+                      not missing and max(delays, default=0) <= MAX_INDICATOR_MS,
+                      enough=len(delays) >= MIN_INDICATOR_CYCLES)
+
+
+def analyze_blocking(events, report):
+    report.title("D-08 connection blocking (PF-A10)")
+    failures = [e for e in events if e.name == "MQTT_CONNECT_FAILED"]
+    stages = {}
+    for event in failures:
+        stage = event.fields().get("stage", "not logged")
+        stages[stage] = stages.get(stage, 0) + 1
+    blocked = [int(e.fields()["blocked_ms"]) for e in failures if "blocked_ms" in e.fields()]
+    report.info(f"failed MQTT attempts: {len(failures)} by stage {stages or '-'}")
+    report.info(f"blocked_ms per failed attempt: {stats(blocked)}")
+    timing = [int(e.fields()["blocked_ms"]) for e in events
+              if e.name == "MQTT_TIMING" and "blocked_ms" in e.fields()]
+    if timing:
+        report.info(f"blocked_ms per successful connection: {stats(timing)}")
+    loops = [int(e.fields()["max_loop_ms"]) for e in events
+             if e.name == "HEALTH" and "max_loop_ms" in e.fields()]
+    report.info(f"HEALTH max_loop_ms: {stats(loops)}")
+
+    gaps = []
+    for part in segments(events):
+        samples = [e for e in part if e.name == "GAS_SAMPLE"]
+        gaps += [(b.t_ms - a.t_ms, b) for a, b in zip(samples, samples[1:])]
+    if not gaps:
+        report.result("D-08", "no GAS_SAMPLE lines (board 2): only max_loop_ms applies", None)
+        return
+    longest, where = max(gaps, key=lambda gap: gap[0])
+    report.info(f"GAS_SAMPLE gaps ms: {stats([gap for gap, _ in gaps])}; "
+                f"longest ends at line {where.line_no}")
+    report.result("D-08", f"longest gap between GAS_SAMPLE {longest} ms (< {MAX_SAMPLE_GAP_MS}) "
+                  f"with {len(failures)}/{MIN_CONNECT_ATTEMPTS} failed attempts",
+                  longest < MAX_SAMPLE_GAP_MS, enough=len(failures) >= MIN_CONNECT_ATTEMPTS)
+
+
 # ---------------------------------------------------------------- DynamoDB
 
 def load_dynamo(path):
@@ -652,9 +846,13 @@ def main(argv=None):
         if board == "vent":
             analyze_edge(events, report)
             analyze_cloud(events, report)
+            analyze_buzzer(events, report)
         if board == "lights":
             analyze_presence(events, report)
+            analyze_presence_led(events, report)
         analyze_offline(events, report)
+        analyze_portal(events, report)
+        analyze_blocking(events, report)
 
     if arguments.dynamo:
         analyze_dynamo(load_dynamo(arguments.dynamo), device_logs, report)

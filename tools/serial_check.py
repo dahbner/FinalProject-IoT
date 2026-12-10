@@ -13,9 +13,14 @@ persistence (E3) are checked without smoke.
 Board 2 (lights): the five zones, repeated and invalid commands, the
 clean-up of cmd_origin and the grouping of an "all lights" command.
 
+Buzzer (board 1, test PF-A02): the seven buzzer situations, repeated
+--cycles times, with simulated gas; analyze the log afterwards with
+tools/analyze_log.py (section "F4 alarm buzzer").
+
 Usage, from the project root, with the Serial Monitor closed:
     python tools/serial_check.py --board vent --port COM3 --log docs/evidencias_p4/B02/B02_vent_ESP32.log
     python tools/serial_check.py --board lights --port COM4 --log docs/evidencias_p4/B02/B02_lights_ESP32.log
+    python tools/serial_check.py --board buzzer --port COM3 --log docs/evidencias_pf/PF-A02/PF-A02_vent_ESP32.log
 
 Add --skip-heartbeat to leave out the last case, which waits about 60 s.
 Exit code 0 when every case passes.
@@ -56,7 +61,10 @@ DEFAULT_LOW_PCT = 8
 
 COMMON_KEYS = ("event", "origin", "seq", "device_ts")
 VENT_KEYS = ("gas_pct", "gas_mv", "gas_alarm", "warming_up", "window",
-             "servo_angle", "mode", "gas_high_pct", "gas_low_pct")
+             "servo_angle", "mode", "gas_high_pct", "gas_low_pct", "buzzer")
+BUZZER_CYCLES = 10             # PF-A02: x10 on and off
+BUZZER_HIGH_PCT = TEST_HIGH_PCT + 10   # Simulated gas above the high threshold
+BUZZER_LOW_PCT = TEST_LOW_PCT - 10     # Simulated gas below the low threshold
 ZONES = ("kitchen", "bedroom", "living", "bathroom", "desk")
 LIGHT_KEYS = tuple(f"light_{zone}" for zone in ZONES) + ("presence",)
 
@@ -458,6 +466,85 @@ def run_vent(checker, skip_heartbeat):
 
 
 # --------------------------------------------------------------------------
+# Board 1: alarm buzzer (PF-A02)
+# --------------------------------------------------------------------------
+
+def buzzer_step(checker, case, send, cause, effect, expected, text):
+    """Sends a delta; the effect line must (or must not) follow the cause."""
+    dev = checker.device
+    start = dev.mark()
+    send()
+    got_cause = dev.wait_for(start, cause[0], RESPONSE_TIMEOUT_S,
+                             lambda line: cause[1] in line[2])
+    if expected:
+        got = dev.wait_for(start, effect, RESPONSE_TIMEOUT_S)
+        delay = got[0] - got_cause[0] if got and got_cause else None
+        checker.record(case, "F4", got_cause is not None and got is not None,
+                       f"{text}: {cause[0]} -> {effect} {delay} ms")
+    else:
+        time.sleep(QUIET_WINDOW_S)
+        sounds = dev.events_since(start, effect)
+        checker.record(case, "F4", got_cause is not None and not sounds,
+                       f"{text}: {cause[0]} logged, {effect} lines={len(sounds)} (0)")
+
+
+def run_buzzer(checker, cycles):
+    dev = checker.device
+    checker.boot("Z01", VENT_KEYS)
+    time.sleep(QUIET_WINDOW_S)
+    checker.record("Z02", "F4", not dev.events_since(0, "BUZZER_ON"),
+                   "sensor warming up after boot: buzzer silent")
+
+    start = dev.mark()
+    dev.send_state({"mode": "auto", "gas_high_pct": TEST_HIGH_PCT,
+                    "gas_low_pct": TEST_LOW_PCT, "cmd_origin": "voice"})
+    set_gas(dev, BUZZER_LOW_PCT)
+    ready = dev.wait_report(start, lambda d: has(
+        d, mode="auto", warming_up=False, gas_alarm=False, buzzer="off"))
+    checker.record("Z03", "F4", ready is not None,
+                   "auto, clean air: report with buzzer=off")
+
+    gas_on = ("GAS_ALARM_ON", "")
+    gas_off = ("GAS_ALARM_OFF", "")
+    for n in range(1, cycles + 1):
+        prefix = f"Z{n:02d}"
+        buzzer_step(checker, f"{prefix}a", lambda: set_gas(dev, BUZZER_HIGH_PCT),
+                    gas_on, "BUZZER_ON", True, "auto + gas alarm: sounds")
+        buzzer_step(checker, f"{prefix}b",
+                    lambda: dev.send_state({"mode": "manual", "cmd_origin": "voice"}),
+                    ("MODE_APPLIED", "mode=manual"), "BUZZER_OFF", True,
+                    "alarm on, voice sets manual: stops")
+        buzzer_step(checker, f"{prefix}c",
+                    lambda: dev.send_state({"mode": "auto", "cmd_origin": "cloud"}),
+                    ("MODE_APPLIED", "mode=auto"), "BUZZER_ON", True,
+                    "alarm on in manual, the Cloud (C1) sets auto: sounds again")
+        buzzer_step(checker, f"{prefix}d", lambda: set_gas(dev, BUZZER_LOW_PCT),
+                    gas_off, "BUZZER_OFF", True, "gas back to normal: stops")
+        dev.send_state({"mode": "manual", "cmd_origin": "voice"})
+        buzzer_step(checker, f"{prefix}e", lambda: set_gas(dev, BUZZER_HIGH_PCT),
+                    gas_on, "BUZZER_ON", False, "manual + gas alarm: never sounds")
+        buzzer_step(checker, f"{prefix}f", lambda: set_gas(dev, BUZZER_LOW_PCT),
+                    gas_off, "BUZZER_ON", False, "manual, gas back to normal: still silent")
+        start = dev.mark()
+        dev.send_state({"mode": "auto", "cmd_origin": "voice"})
+        dev.wait_for(start, "MODE_APPLIED", RESPONSE_TIMEOUT_S)
+
+    start = dev.mark()
+    set_gas(dev, BUZZER_HIGH_PCT)
+    sounding = dev.wait_report(start, lambda d: has(d, gas_alarm=True, buzzer="on"))
+    set_gas(dev, BUZZER_LOW_PCT)
+    silent = dev.wait_report(start, lambda d: has(d, gas_alarm=False, buzzer="off"))
+    checker.record("Z90", "F4", sounding is not None and silent is not None,
+                   "reported buzzer follows the alarm: on, then off")
+
+    # Leave the board in its normal state (calibrated thresholds in the NVS).
+    dev.send_state({"mode": "auto", "gas_high_pct": DEFAULT_HIGH_PCT,
+                    "gas_low_pct": DEFAULT_LOW_PCT, "cmd_origin": "voice",
+                    "sim_gas_pct": -1})
+    time.sleep(1.5)
+
+
+# --------------------------------------------------------------------------
 # Board 2: lights and entrance
 # --------------------------------------------------------------------------
 
@@ -519,7 +606,9 @@ def run_lights(checker, skip_heartbeat):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--board", choices=("vent", "lights"), required=True)
+    parser.add_argument("--board", choices=("vent", "lights", "buzzer"), required=True)
+    parser.add_argument("--cycles", type=int, default=BUZZER_CYCLES,
+                        help="buzzer cycles (--board buzzer)")
     parser.add_argument("--port", default="COM3")
     parser.add_argument("--log", default="B02_ESP32.log")
     parser.add_argument("--skip-heartbeat", action="store_true")
@@ -530,6 +619,8 @@ def main():
     try:
         if arguments.board == "vent":
             run_vent(checker, arguments.skip_heartbeat)
+        elif arguments.board == "buzzer":
+            run_buzzer(checker, arguments.cycles)
         else:
             run_lights(checker, arguments.skip_heartbeat)
     finally:

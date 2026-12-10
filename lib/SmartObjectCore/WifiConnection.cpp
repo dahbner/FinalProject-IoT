@@ -27,6 +27,12 @@ void WifiConnection::begin() {
   // erase from the portal.
   std::vector<const char*> menu = {"wifi", "info", "exit"};
   portal_.setMenu(menu);
+  // Runs when the form is sent, before WiFiManager tries the network; the
+  // save callback below only runs if that network accepted the password.
+  portal_.setPreSaveConfigCallback([this] {
+    credentialsSubmitted_ = true;
+    EventLog::record("WIFI_CREDENTIALS_SUBMITTED");
+  });
   portal_.setSaveConfigCallback([] {
     EventLog::recordf("WIFI_CREDENTIALS_SAVED", "ssid=%s", WiFi.SSID().c_str());
   });
@@ -49,7 +55,14 @@ void WifiConnection::begin() {
 
 void WifiConnection::update(uint32_t nowMs) {
   if (portalActive_) {
-    portal_.process();
+    portal_.process();  // Tries a sent network synchronously, within this call.
+    if (credentialsSubmitted_) {
+      credentialsSubmitted_ = false;
+      if (WiFi.status() != WL_CONNECTED) {
+        // Wrong password or network out of reach: the portal stays open.
+        EventLog::record("WIFI_CREDENTIALS_FAILED");
+      }
+    }
   }
   trackPortal();
   trackLink(nowMs);

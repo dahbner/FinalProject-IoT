@@ -65,6 +65,7 @@ class WifiConnection {
   String apName_;
   bool connected_ = false;
   bool portalActive_ = false;
+  bool credentialsSubmitted_ = false;  // The portal form was sent in this process()
   uint32_t disconnections_ = 0;
   uint32_t lastAttemptMs_ = 0;
   uint32_t disconnectedSinceMs_ = 0;

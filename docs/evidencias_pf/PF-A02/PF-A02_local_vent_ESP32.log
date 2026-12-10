@@ -1,0 +1,654 @@
+# RESET
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[29|-] BOOT
+[30|-] RESET_REASON reason=power_on
+[30|-] LINK_CODE 739264
+[31|-] GAS_WARMUP_START warmup_ms=60000 supply_mv=5340
+[35|-] SETTINGS_LOADED mode=manual gas_high_pct=15 gas_low_pct=8
+[133|-] WIFI_CONNECTING ssid=iPhone de Dabner
+[11340|-] WIFI_PORTAL_OPEN ap=smartloft-739264-vent reason=connect_failed
+[11340|-] LOCAL_TEST_MODE send a delta line: {"state":{...}}
+[11355|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=1 simulated=0
+[11356|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":true,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"boot","origin":"boot","seq":1,"device_ts":0}}}
+[11377|-] REPORT_TX seq=1 event=boot origin=boot {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":true,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"boot","origin":"boot","seq":1,"device_ts":0}}}
+[12353|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=19 warming_up=1 simulated=0
+# TX {"version": 1, "state": {"mode": "auto", "gas_high_pct": 30, "gas_low_pct": 20, "cmd_origin": "voice"}}
+# TX {"version": 2, "state": {"sim_gas_pct": 10}}
+[13071|-] DELTA_RX version=1 {"version": 1, "state": {"mode": "auto", "gas_high_pct": 30, "gas_low_pct": 20, "cmd_origin": "voice"}}
+[13088|-] SETTINGS_SAVED mode=auto gas_high_pct=15 gas_low_pct=8
+[13088|-] MODE_APPLIED mode=auto origin=voice
+[13093|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[13093|-] THRESHOLDS_APPLIED gas_high_pct=30 gas_low_pct=20 origin=voice
+[13106|-] DELTA_RX version=2 {"version": 2, "state": {"sim_gas_pct": 10}}
+[13106|-] GAS_SIMULATION active=1 gas_pct=10.0
+[13118|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":true,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":2,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[13139|-] REPORT_TX seq=2 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":true,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":2,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[13353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=1 simulated=1
+[13353|-] GAS_READY gas_pct=10.0
+[14120|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"thresholds_changed","origin":"voice","seq":3,"device_ts":0}}}
+[14140|-] REPORT_TX seq=3 event=thresholds_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"thresholds_changed","origin":"voice","seq":3,"device_ts":0}}}
+# TX {"version": 3, "state": {"sim_gas_pct": 40}}
+[14271|-] DELTA_RX version=3 {"version": 3, "state": {"sim_gas_pct": 40}}
+[14272|-] GAS_SIMULATION active=1 gas_pct=40.0
+[14353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[14353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[14364|-] ACTUATOR_START window=open origin=edge
+[14364|-] EDGE_ACTION window=open gas_pct=40.0
+[14375|-] BUZZER_ON
+# TX {"version": 4, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[14535|-] DELTA_RX version=4 {"version": 4, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[14542|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[14542|-] MODE_APPLIED mode=manual origin=voice
+[14553|-] BUZZER_OFF
+# TX {"version": 5, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[14723|-] DELTA_RX version=5 {"version": 5, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[14730|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[14730|-] MODE_APPLIED mode=auto origin=cloud
+[14730|-] BUZZER_ON
+[14766|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 6, "state": {"sim_gas_pct": 10}}
+[14906|-] DELTA_RX version=6 {"version": 6, "state": {"sim_gas_pct": 10}}
+[14907|-] GAS_SIMULATION active=1 gas_pct=10.0
+[15121|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":4,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[15142|-] REPORT_TX seq=4 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":4,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[15353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[15353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[15364|-] ACTUATOR_START window=closed origin=edge
+[15364|-] EDGE_ACTION window=closed gas_pct=10.0
+[15375|-] BUZZER_OFF
+# TX {"version": 7, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[15494|-] DELTA_RX version=7 {"version": 7, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[15501|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[15501|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 8, "state": {"sim_gas_pct": 40}}
+[15554|-] DELTA_RX version=8 {"version": 8, "state": {"sim_gas_pct": 40}}
+[15555|-] GAS_SIMULATION active=1 gas_pct=40.0
+[15766|-] ACTUATOR_DONE window=closed angle=0
+[16122|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":5,"device_ts":0},"desired":{"cmd_origin":null}}}
+[16143|-] REPORT_TX seq=5 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":5,"device_ts":0},"desired":{"cmd_origin":null}}}
+[16353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[16353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[17123|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":6,"device_ts":0}}}
+[17143|-] REPORT_TX seq=6 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":6,"device_ts":0}}}
+[17353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 9, "state": {"sim_gas_pct": 10}}
+[18025|-] DELTA_RX version=9 {"version": 9, "state": {"sim_gas_pct": 10}}
+[18026|-] GAS_SIMULATION active=1 gas_pct=10.0
+[18124|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":7,"device_ts":0}}}
+[18144|-] REPORT_TX seq=7 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":7,"device_ts":0}}}
+[18353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[18353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[19125|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":8,"device_ts":0}}}
+[19145|-] REPORT_TX seq=8 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":8,"device_ts":0}}}
+[19353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 10, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[20013|-] DELTA_RX version=10 {"version": 10, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[20020|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[20020|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 11, "state": {"sim_gas_pct": 40}}
+[20126|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":9,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[20147|-] REPORT_TX seq=9 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":9,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[20181|-] DELTA_RX version=11 {"version": 11, "state": {"sim_gas_pct": 40}}
+[20182|-] GAS_SIMULATION active=1 gas_pct=40.0
+[20353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[20353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[20364|-] ACTUATOR_START window=open origin=edge
+[20364|-] EDGE_ACTION window=open gas_pct=40.0
+[20374|-] BUZZER_ON
+# TX {"version": 12, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[20554|-] DELTA_RX version=12 {"version": 12, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[20561|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[20561|-] MODE_APPLIED mode=manual origin=voice
+[20572|-] BUZZER_OFF
+# TX {"version": 13, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[20738|-] DELTA_RX version=13 {"version": 13, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[20745|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[20745|-] MODE_APPLIED mode=auto origin=cloud
+[20745|-] BUZZER_ON
+[20766|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 14, "state": {"sim_gas_pct": 10}}
+[20924|-] DELTA_RX version=14 {"version": 14, "state": {"sim_gas_pct": 10}}
+[20925|-] GAS_SIMULATION active=1 gas_pct=10.0
+[21127|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":10,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[21148|-] REPORT_TX seq=10 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":10,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[21353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[21353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[21364|-] ACTUATOR_START window=closed origin=edge
+[21364|-] EDGE_ACTION window=closed gas_pct=10.0
+[21375|-] BUZZER_OFF
+# TX {"version": 15, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[21445|-] DELTA_RX version=15 {"version": 15, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[21452|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[21452|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 16, "state": {"sim_gas_pct": 40}}
+[21505|-] DELTA_RX version=16 {"version": 16, "state": {"sim_gas_pct": 40}}
+[21506|-] GAS_SIMULATION active=1 gas_pct=40.0
+[21766|-] ACTUATOR_DONE window=closed angle=0
+[22128|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":11,"device_ts":0},"desired":{"cmd_origin":null}}}
+[22149|-] REPORT_TX seq=11 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":11,"device_ts":0},"desired":{"cmd_origin":null}}}
+[22353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[22353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[23129|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":12,"device_ts":0}}}
+[23149|-] REPORT_TX seq=12 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":12,"device_ts":0}}}
+[23353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 17, "state": {"sim_gas_pct": 10}}
+[24028|-] DELTA_RX version=17 {"version": 17, "state": {"sim_gas_pct": 10}}
+[24029|-] GAS_SIMULATION active=1 gas_pct=10.0
+[24130|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":13,"device_ts":0}}}
+[24151|-] REPORT_TX seq=13 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":13,"device_ts":0}}}
+[24353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[24353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[25131|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":14,"device_ts":0}}}
+[25151|-] REPORT_TX seq=14 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":14,"device_ts":0}}}
+[25353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 18, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[26017|-] DELTA_RX version=18 {"version": 18, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[26024|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[26024|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 19, "state": {"sim_gas_pct": 40}}
+[26132|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":15,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[26153|-] REPORT_TX seq=15 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":15,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[26187|-] DELTA_RX version=19 {"version": 19, "state": {"sim_gas_pct": 40}}
+[26188|-] GAS_SIMULATION active=1 gas_pct=40.0
+[26353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[26353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[26364|-] ACTUATOR_START window=open origin=edge
+[26364|-] EDGE_ACTION window=open gas_pct=40.0
+[26374|-] BUZZER_ON
+# TX {"version": 20, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[26561|-] DELTA_RX version=20 {"version": 20, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[26568|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[26568|-] MODE_APPLIED mode=manual origin=voice
+[26579|-] BUZZER_OFF
+# TX {"version": 21, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[26748|-] DELTA_RX version=21 {"version": 21, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[26755|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[26755|-] MODE_APPLIED mode=auto origin=cloud
+[26755|-] BUZZER_ON
+[26768|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 22, "state": {"sim_gas_pct": 10}}
+[26932|-] DELTA_RX version=22 {"version": 22, "state": {"sim_gas_pct": 10}}
+[26933|-] GAS_SIMULATION active=1 gas_pct=10.0
+[27133|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":16,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[27154|-] REPORT_TX seq=16 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":16,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[27353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[27353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[27364|-] ACTUATOR_START window=closed origin=edge
+[27364|-] EDGE_ACTION window=closed gas_pct=10.0
+[27375|-] BUZZER_OFF
+# TX {"version": 23, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[27448|-] DELTA_RX version=23 {"version": 23, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[27455|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[27455|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 24, "state": {"sim_gas_pct": 40}}
+[27504|-] DELTA_RX version=24 {"version": 24, "state": {"sim_gas_pct": 40}}
+[27505|-] GAS_SIMULATION active=1 gas_pct=40.0
+[27766|-] ACTUATOR_DONE window=closed angle=0
+[28134|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":17,"device_ts":0},"desired":{"cmd_origin":null}}}
+[28155|-] REPORT_TX seq=17 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":17,"device_ts":0},"desired":{"cmd_origin":null}}}
+[28353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[28353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[29135|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":18,"device_ts":0}}}
+[29155|-] REPORT_TX seq=18 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":18,"device_ts":0}}}
+[29353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 25, "state": {"sim_gas_pct": 10}}
+[30032|-] DELTA_RX version=25 {"version": 25, "state": {"sim_gas_pct": 10}}
+[30033|-] GAS_SIMULATION active=1 gas_pct=10.0
+[30136|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":19,"device_ts":0}}}
+[30156|-] REPORT_TX seq=19 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":19,"device_ts":0}}}
+[30353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[30353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[31137|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":20,"device_ts":0}}}
+[31157|-] REPORT_TX seq=20 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":20,"device_ts":0}}}
+[31353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 26, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[32018|-] DELTA_RX version=26 {"version": 26, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[32025|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[32025|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 27, "state": {"sim_gas_pct": 40}}
+[32136|-] DELTA_RX version=27 {"version": 27, "state": {"sim_gas_pct": 40}}
+[32137|-] GAS_SIMULATION active=1 gas_pct=40.0
+[32141|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":21,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[32172|-] REPORT_TX seq=21 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":21,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[32353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[32353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[32364|-] ACTUATOR_START window=open origin=edge
+[32364|-] EDGE_ACTION window=open gas_pct=40.0
+[32375|-] BUZZER_ON
+# TX {"version": 28, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[32563|-] DELTA_RX version=28 {"version": 28, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[32570|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[32570|-] MODE_APPLIED mode=manual origin=voice
+[32581|-] BUZZER_OFF
+# TX {"version": 29, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[32747|-] DELTA_RX version=29 {"version": 29, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[32754|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[32754|-] MODE_APPLIED mode=auto origin=cloud
+[32754|-] BUZZER_ON
+[32767|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 30, "state": {"sim_gas_pct": 10}}
+[32932|-] DELTA_RX version=30 {"version": 30, "state": {"sim_gas_pct": 10}}
+[32933|-] GAS_SIMULATION active=1 gas_pct=10.0
+[33142|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":22,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[33163|-] REPORT_TX seq=22 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":22,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[33353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[33353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[33364|-] ACTUATOR_START window=closed origin=edge
+[33364|-] EDGE_ACTION window=closed gas_pct=10.0
+[33375|-] BUZZER_OFF
+# TX {"version": 31, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[33448|-] DELTA_RX version=31 {"version": 31, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[33455|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[33455|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 32, "state": {"sim_gas_pct": 40}}
+[33508|-] DELTA_RX version=32 {"version": 32, "state": {"sim_gas_pct": 40}}
+[33509|-] GAS_SIMULATION active=1 gas_pct=40.0
+[33766|-] ACTUATOR_DONE window=closed angle=0
+[34143|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":23,"device_ts":0},"desired":{"cmd_origin":null}}}
+[34164|-] REPORT_TX seq=23 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":23,"device_ts":0},"desired":{"cmd_origin":null}}}
+[34353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[34353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[35144|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":24,"device_ts":0}}}
+[35164|-] REPORT_TX seq=24 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":24,"device_ts":0}}}
+[35353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 33, "state": {"sim_gas_pct": 10}}
+[36041|-] DELTA_RX version=33 {"version": 33, "state": {"sim_gas_pct": 10}}
+[36042|-] GAS_SIMULATION active=1 gas_pct=10.0
+[36145|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":25,"device_ts":0}}}
+[36165|-] REPORT_TX seq=25 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":25,"device_ts":0}}}
+[36353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[36353|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[37146|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":26,"device_ts":0}}}
+[37166|-] REPORT_TX seq=26 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":26,"device_ts":0}}}
+[37353|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 34, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[38037|-] DELTA_RX version=34 {"version": 34, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[38044|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[38044|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 35, "state": {"sim_gas_pct": 40}}
+[38147|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":27,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[38168|-] REPORT_TX seq=27 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":27,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[38202|-] DELTA_RX version=35 {"version": 35, "state": {"sim_gas_pct": 40}}
+[38203|-] GAS_SIMULATION active=1 gas_pct=40.0
+[38353|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[38353|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[38364|-] ACTUATOR_START window=open origin=edge
+[38364|-] EDGE_ACTION window=open gas_pct=40.0
+[38375|-] BUZZER_ON
+# TX {"version": 36, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[38575|-] DELTA_RX version=36 {"version": 36, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[38582|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[38582|-] MODE_APPLIED mode=manual origin=voice
+[38593|-] BUZZER_OFF
+# TX {"version": 37, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[38763|-] DELTA_RX version=37 {"version": 37, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[38770|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[38770|-] MODE_APPLIED mode=auto origin=cloud
+[38770|-] BUZZER_ON
+[38783|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 38, "state": {"sim_gas_pct": 10}}
+[38944|-] DELTA_RX version=38 {"version": 38, "state": {"sim_gas_pct": 10}}
+[38945|-] GAS_SIMULATION active=1 gas_pct=10.0
+[39148|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":28,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[39169|-] REPORT_TX seq=28 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":28,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[39354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[39354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[39365|-] ACTUATOR_START window=closed origin=edge
+[39365|-] EDGE_ACTION window=closed gas_pct=10.0
+[39376|-] BUZZER_OFF
+# TX {"version": 39, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[39464|-] DELTA_RX version=39 {"version": 39, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[39471|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[39471|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 40, "state": {"sim_gas_pct": 40}}
+[39526|-] DELTA_RX version=40 {"version": 40, "state": {"sim_gas_pct": 40}}
+[39527|-] GAS_SIMULATION active=1 gas_pct=40.0
+[39767|-] ACTUATOR_DONE window=closed angle=0
+[40149|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":29,"device_ts":0},"desired":{"cmd_origin":null}}}
+[40170|-] REPORT_TX seq=29 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":29,"device_ts":0},"desired":{"cmd_origin":null}}}
+[40354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[40354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[41150|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":30,"device_ts":0}}}
+[41170|-] REPORT_TX seq=30 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":30,"device_ts":0}}}
+[41354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 41, "state": {"sim_gas_pct": 10}}
+[42071|-] DELTA_RX version=41 {"version": 41, "state": {"sim_gas_pct": 10}}
+[42072|-] GAS_SIMULATION active=1 gas_pct=10.0
+[42151|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":31,"device_ts":0}}}
+[42171|-] REPORT_TX seq=31 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":31,"device_ts":0}}}
+[42354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[42354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[43152|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":32,"device_ts":0}}}
+[43172|-] REPORT_TX seq=32 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":32,"device_ts":0}}}
+[43354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 42, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[44069|-] DELTA_RX version=42 {"version": 42, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[44076|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[44076|-] MODE_APPLIED mode=auto origin=voice
+[44153|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":33,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+# TX {"version": 43, "state": {"sim_gas_pct": 40}}
+[44174|-] REPORT_TX seq=33 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":33,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[44208|-] DELTA_RX version=43 {"version": 43, "state": {"sim_gas_pct": 40}}
+[44209|-] GAS_SIMULATION active=1 gas_pct=40.0
+[44354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[44354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[44365|-] ACTUATOR_START window=open origin=edge
+[44365|-] EDGE_ACTION window=open gas_pct=40.0
+[44375|-] BUZZER_ON
+# TX {"version": 44, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[44538|-] DELTA_RX version=44 {"version": 44, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[44545|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[44545|-] MODE_APPLIED mode=manual origin=voice
+[44556|-] BUZZER_OFF
+# TX {"version": 45, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[44725|-] DELTA_RX version=45 {"version": 45, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[44732|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[44732|-] MODE_APPLIED mode=auto origin=cloud
+[44732|-] BUZZER_ON
+[44767|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 46, "state": {"sim_gas_pct": 10}}
+[44905|-] DELTA_RX version=46 {"version": 46, "state": {"sim_gas_pct": 10}}
+[44906|-] GAS_SIMULATION active=1 gas_pct=10.0
+[45154|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":34,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[45175|-] REPORT_TX seq=34 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":34,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[45354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[45354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[45365|-] ACTUATOR_START window=closed origin=edge
+[45365|-] EDGE_ACTION window=closed gas_pct=10.0
+[45376|-] BUZZER_OFF
+# TX {"version": 47, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[45503|-] DELTA_RX version=47 {"version": 47, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[45510|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[45510|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 48, "state": {"sim_gas_pct": 40}}
+[45564|-] DELTA_RX version=48 {"version": 48, "state": {"sim_gas_pct": 40}}
+[45565|-] GAS_SIMULATION active=1 gas_pct=40.0
+[45767|-] ACTUATOR_DONE window=closed angle=0
+[46155|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":35,"device_ts":0},"desired":{"cmd_origin":null}}}
+[46176|-] REPORT_TX seq=35 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":35,"device_ts":0},"desired":{"cmd_origin":null}}}
+[46354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[46354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[47156|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":36,"device_ts":0}}}
+[47176|-] REPORT_TX seq=36 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":36,"device_ts":0}}}
+[47354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 49, "state": {"sim_gas_pct": 10}}
+[48023|-] DELTA_RX version=49 {"version": 49, "state": {"sim_gas_pct": 10}}
+[48024|-] GAS_SIMULATION active=1 gas_pct=10.0
+[48157|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":37,"device_ts":0}}}
+[48177|-] REPORT_TX seq=37 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":37,"device_ts":0}}}
+[48354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[48354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[49158|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":38,"device_ts":0}}}
+[49178|-] REPORT_TX seq=38 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":38,"device_ts":0}}}
+[49354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 50, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[50028|-] DELTA_RX version=50 {"version": 50, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[50035|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[50035|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 51, "state": {"sim_gas_pct": 40}}
+[50152|-] DELTA_RX version=51 {"version": 51, "state": {"sim_gas_pct": 40}}
+[50153|-] GAS_SIMULATION active=1 gas_pct=40.0
+[50159|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":39,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[50180|-] REPORT_TX seq=39 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":39,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[50354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[50354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[50365|-] ACTUATOR_START window=open origin=edge
+[50365|-] EDGE_ACTION window=open gas_pct=40.0
+[50376|-] BUZZER_ON
+# TX {"version": 52, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[50569|-] DELTA_RX version=52 {"version": 52, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[50576|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[50576|-] MODE_APPLIED mode=manual origin=voice
+[50587|-] BUZZER_OFF
+# TX {"version": 53, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[50755|-] DELTA_RX version=53 {"version": 53, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[50762|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[50762|-] MODE_APPLIED mode=auto origin=cloud
+[50762|-] BUZZER_ON
+[50775|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 54, "state": {"sim_gas_pct": 10}}
+[50939|-] DELTA_RX version=54 {"version": 54, "state": {"sim_gas_pct": 10}}
+[50940|-] GAS_SIMULATION active=1 gas_pct=10.0
+[51160|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":40,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[51181|-] REPORT_TX seq=40 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":40,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[51354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[51354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[51365|-] ACTUATOR_START window=closed origin=edge
+[51365|-] EDGE_ACTION window=closed gas_pct=10.0
+[51376|-] BUZZER_OFF
+# TX {"version": 55, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[51449|-] DELTA_RX version=55 {"version": 55, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[51456|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[51456|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 56, "state": {"sim_gas_pct": 40}}
+[51508|-] DELTA_RX version=56 {"version": 56, "state": {"sim_gas_pct": 40}}
+[51509|-] GAS_SIMULATION active=1 gas_pct=40.0
+[51767|-] ACTUATOR_DONE window=closed angle=0
+[52161|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":41,"device_ts":0},"desired":{"cmd_origin":null}}}
+[52182|-] REPORT_TX seq=41 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":41,"device_ts":0},"desired":{"cmd_origin":null}}}
+[52354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[52354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[53162|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":42,"device_ts":0}}}
+[53182|-] REPORT_TX seq=42 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":42,"device_ts":0}}}
+[53354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 57, "state": {"sim_gas_pct": 10}}
+[54048|-] DELTA_RX version=57 {"version": 57, "state": {"sim_gas_pct": 10}}
+[54048|-] GAS_SIMULATION active=1 gas_pct=10.0
+[54163|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":43,"device_ts":0}}}
+[54183|-] REPORT_TX seq=43 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":43,"device_ts":0}}}
+[54354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[54355|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[55164|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":44,"device_ts":0}}}
+[55184|-] REPORT_TX seq=44 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":44,"device_ts":0}}}
+[55354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 58, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[56044|-] DELTA_RX version=58 {"version": 58, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[56051|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[56051|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 59, "state": {"sim_gas_pct": 40}}
+[56165|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":45,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[56186|-] REPORT_TX seq=45 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":45,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[56220|-] DELTA_RX version=59 {"version": 59, "state": {"sim_gas_pct": 40}}
+[56221|-] GAS_SIMULATION active=1 gas_pct=40.0
+[56354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[56354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[56365|-] ACTUATOR_START window=open origin=edge
+[56365|-] EDGE_ACTION window=open gas_pct=40.0
+[56375|-] BUZZER_ON
+# TX {"version": 60, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[56515|-] DELTA_RX version=60 {"version": 60, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[56522|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[56522|-] MODE_APPLIED mode=manual origin=voice
+[56533|-] BUZZER_OFF
+# TX {"version": 61, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[56697|-] DELTA_RX version=61 {"version": 61, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[56704|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[56704|-] MODE_APPLIED mode=auto origin=cloud
+[56704|-] BUZZER_ON
+[56767|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 62, "state": {"sim_gas_pct": 10}}
+[56878|-] DELTA_RX version=62 {"version": 62, "state": {"sim_gas_pct": 10}}
+[56879|-] GAS_SIMULATION active=1 gas_pct=10.0
+[57166|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":46,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[57187|-] REPORT_TX seq=46 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":46,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[57354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[57354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[57365|-] ACTUATOR_START window=closed origin=edge
+[57365|-] EDGE_ACTION window=closed gas_pct=10.0
+[57376|-] BUZZER_OFF
+# TX {"version": 63, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[57471|-] DELTA_RX version=63 {"version": 63, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[57478|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[57478|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 64, "state": {"sim_gas_pct": 40}}
+[57527|-] DELTA_RX version=64 {"version": 64, "state": {"sim_gas_pct": 40}}
+[57528|-] GAS_SIMULATION active=1 gas_pct=40.0
+[57767|-] ACTUATOR_DONE window=closed angle=0
+[58167|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":47,"device_ts":0},"desired":{"cmd_origin":null}}}
+[58188|-] REPORT_TX seq=47 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":47,"device_ts":0},"desired":{"cmd_origin":null}}}
+[58354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[58354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[59168|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":48,"device_ts":0}}}
+[59189|-] REPORT_TX seq=48 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":48,"device_ts":0}}}
+[59354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 65, "state": {"sim_gas_pct": 10}}
+[60062|-] DELTA_RX version=65 {"version": 65, "state": {"sim_gas_pct": 10}}
+[60063|-] GAS_SIMULATION active=1 gas_pct=10.0
+[60169|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":49,"device_ts":0}}}
+[60189|-] REPORT_TX seq=49 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":49,"device_ts":0}}}
+[60354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[60354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[61170|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":50,"device_ts":0}}}
+[61190|-] REPORT_TX seq=50 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":50,"device_ts":0}}}
+[61354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 66, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[62052|-] DELTA_RX version=66 {"version": 66, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[62059|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[62059|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 67, "state": {"sim_gas_pct": 40}}
+[62170|-] DELTA_RX version=67 {"version": 67, "state": {"sim_gas_pct": 40}}
+[62171|-] GAS_SIMULATION active=1 gas_pct=40.0
+[62175|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":51,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[62206|-] REPORT_TX seq=51 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":51,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[62354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[62354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[62365|-] ACTUATOR_START window=open origin=edge
+[62365|-] EDGE_ACTION window=open gas_pct=40.0
+[62376|-] BUZZER_ON
+# TX {"version": 68, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[62520|-] DELTA_RX version=68 {"version": 68, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[62527|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[62527|-] MODE_APPLIED mode=manual origin=voice
+[62538|-] BUZZER_OFF
+# TX {"version": 69, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[62703|-] DELTA_RX version=69 {"version": 69, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[62710|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[62710|-] MODE_APPLIED mode=auto origin=cloud
+[62710|-] BUZZER_ON
+[62767|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 70, "state": {"sim_gas_pct": 10}}
+[62887|-] DELTA_RX version=70 {"version": 70, "state": {"sim_gas_pct": 10}}
+[62888|-] GAS_SIMULATION active=1 gas_pct=10.0
+[63176|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":52,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[63197|-] REPORT_TX seq=52 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":52,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[63354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[63354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[63365|-] ACTUATOR_START window=closed origin=edge
+[63365|-] EDGE_ACTION window=closed gas_pct=10.0
+[63376|-] BUZZER_OFF
+# TX {"version": 71, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[63472|-] DELTA_RX version=71 {"version": 71, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[63479|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[63479|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 72, "state": {"sim_gas_pct": 40}}
+[63531|-] DELTA_RX version=72 {"version": 72, "state": {"sim_gas_pct": 40}}
+[63532|-] GAS_SIMULATION active=1 gas_pct=40.0
+[63767|-] ACTUATOR_DONE window=closed angle=0
+[64177|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":53,"device_ts":0},"desired":{"cmd_origin":null}}}
+[64198|-] REPORT_TX seq=53 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":53,"device_ts":0},"desired":{"cmd_origin":null}}}
+[64354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[64354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[65178|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":54,"device_ts":0}}}
+[65198|-] REPORT_TX seq=54 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":54,"device_ts":0}}}
+[65354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 73, "state": {"sim_gas_pct": 10}}
+[66063|-] DELTA_RX version=73 {"version": 73, "state": {"sim_gas_pct": 10}}
+[66064|-] GAS_SIMULATION active=1 gas_pct=10.0
+[66179|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":55,"device_ts":0}}}
+[66199|-] REPORT_TX seq=55 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":55,"device_ts":0}}}
+[66354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[66354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[67180|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":56,"device_ts":0}}}
+[67200|-] REPORT_TX seq=56 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":56,"device_ts":0}}}
+[67354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 74, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[68052|-] DELTA_RX version=74 {"version": 74, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[68059|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[68059|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 75, "state": {"sim_gas_pct": 40}}
+[68171|-] DELTA_RX version=75 {"version": 75, "state": {"sim_gas_pct": 40}}
+[68172|-] GAS_SIMULATION active=1 gas_pct=40.0
+[68181|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":57,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[68202|-] REPORT_TX seq=57 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":57,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[68354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[68354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[68365|-] ACTUATOR_START window=open origin=edge
+[68365|-] EDGE_ACTION window=open gas_pct=40.0
+[68376|-] BUZZER_ON
+# TX {"version": 76, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[68521|-] DELTA_RX version=76 {"version": 76, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[68528|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[68528|-] MODE_APPLIED mode=manual origin=voice
+[68539|-] BUZZER_OFF
+# TX {"version": 77, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[68706|-] DELTA_RX version=77 {"version": 77, "state": {"mode": "auto", "cmd_origin": "cloud"}}
+[68713|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[68713|-] MODE_APPLIED mode=auto origin=cloud
+[68713|-] BUZZER_ON
+[68767|-] ACTUATOR_DONE window=open angle=90
+# TX {"version": 78, "state": {"sim_gas_pct": 10}}
+[68889|-] DELTA_RX version=78 {"version": 78, "state": {"sim_gas_pct": 10}}
+[68890|-] GAS_SIMULATION active=1 gas_pct=10.0
+[69182|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":58,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[69203|-] REPORT_TX seq=58 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":58,"device_ts":0},"desired":{"cmd_origin":null,"window":null}}}
+[69354|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[69354|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=auto
+[69365|-] ACTUATOR_START window=closed origin=edge
+[69365|-] EDGE_ACTION window=closed gas_pct=10.0
+[69376|-] BUZZER_OFF
+# TX {"version": 79, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[69484|-] DELTA_RX version=79 {"version": 79, "state": {"mode": "manual", "cmd_origin": "voice"}}
+[69491|-] SETTINGS_SAVED mode=manual gas_high_pct=30 gas_low_pct=20
+[69491|-] MODE_APPLIED mode=manual origin=voice
+# TX {"version": 80, "state": {"sim_gas_pct": 40}}
+[69544|-] DELTA_RX version=80 {"version": 80, "state": {"sim_gas_pct": 40}}
+[69545|-] GAS_SIMULATION active=1 gas_pct=40.0
+[69767|-] ACTUATOR_DONE window=closed angle=0
+[70183|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":59,"device_ts":0},"desired":{"cmd_origin":null}}}
+[70204|-] REPORT_TX seq=59 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":59,"device_ts":0},"desired":{"cmd_origin":null}}}
+[70354|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+[70354|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=manual
+[71184|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":60,"device_ts":0}}}
+[71204|-] REPORT_TX seq=60 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_on","origin":"edge","seq":60,"device_ts":0}}}
+[71352|-] HEALTH uptime_s=71 heap=237544 min_heap=235484 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=104
+[71355|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=1
+# TX {"version": 81, "state": {"sim_gas_pct": 10}}
+[72004|-] DELTA_RX version=81 {"version": 81, "state": {"sim_gas_pct": 10}}
+[72005|-] GAS_SIMULATION active=1 gas_pct=10.0
+[72185|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":61,"device_ts":0}}}
+[72205|-] REPORT_TX seq=61 event=window_changed origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":true,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"window_changed","origin":"edge","seq":61,"device_ts":0}}}
+[72355|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[72355|-] GAS_ALARM_OFF gas_pct=10.0 gas_low_pct=20 mode=manual
+[73186|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":62,"device_ts":0}}}
+[73206|-] REPORT_TX seq=62 event=gas_alarm_off origin=edge {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"manual","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"gas_alarm_off","origin":"edge","seq":62,"device_ts":0}}}
+[73355|-] GAS_SAMPLE pin_mv=142 ao_mv=534 gas_pct=10.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+# TX {"version": 82, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[74010|-] DELTA_RX version=82 {"version": 82, "state": {"mode": "auto", "cmd_origin": "voice"}}
+[74017|-] SETTINGS_SAVED mode=auto gas_high_pct=30 gas_low_pct=20
+[74017|-] MODE_APPLIED mode=auto origin=voice
+# TX {"version": 83, "state": {"sim_gas_pct": 40}}
+[74128|-] DELTA_RX version=83 {"version": 83, "state": {"sim_gas_pct": 40}}
+[74129|-] GAS_SIMULATION active=1 gas_pct=40.0
+[74187|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":63,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[74208|-] REPORT_TX seq=63 event=mode_changed origin=voice {"state":{"reported":{"gas_pct":10,"gas_mv":534,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"off","event":"mode_changed","origin":"voice","seq":63,"device_ts":0},"desired":{"window":null,"cmd_origin":null}}}
+[74355|-] GAS_SAMPLE pin_mv=142 ao_mv=2136 gas_pct=40.0 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=1
+[74355|-] GAS_ALARM_ON gas_pct=40.0 gas_high_pct=30 mode=auto
+[74366|-] ACTUATOR_START window=open origin=edge
+[74366|-] EDGE_ACTION window=open gas_pct=40.0
+[74377|-] BUZZER_ON
+[74768|-] ACTUATOR_DONE window=open angle=90
+[75188|-] LOCAL_REPORT {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":64,"device_ts":0}}}
+[75208|-] REPORT_TX seq=64 event=gas_alarm_on origin=edge {"state":{"reported":{"gas_pct":40,"gas_mv":2136,"warming_up":false,"window":"open","servo_angle":90,"gas_alarm":true,"mode":"auto","gas_high_pct":30,"gas_low_pct":20,"buzzer":"on","event":"gas_alarm_on","origin":"edge","seq":64,"device_ts":0}}}
+# TX {"version": 84, "state": {"sim_gas_pct": 10}}
+[75276|-] DELTA_RX version=84 {"version": 84, "state": {"sim_gas_pct": 10}}
+[75277|-] GAS_SIMULATION active=1 gas_pct=10.0
+# TX {"version": 85, "state": {"mode": "auto", "gas_high_pct": 15, "gas_low_pct": 8, "cmd_origin": "voice", "sim_gas_pct": -1}}

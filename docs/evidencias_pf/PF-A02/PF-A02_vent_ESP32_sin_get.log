@@ -1,0 +1,549 @@
+# 2026-12-10T10:34:20.485 logger start on COM5
+# 2026-12-10T10:34:20.487 port open
+[11178|-] WIFI_PORTAL_OPEN ap=smartloft-739264-vent reason=connect_failed
+[11184|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=1 simulated=0
+[12180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[13180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[14180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[15180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[16180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[17180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[18180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[19180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[20180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[21180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[22180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[23180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[24180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[25180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[26180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[27180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[28180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[29180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[30180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[31180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[32180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[33180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[34180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[35180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[36180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[37180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[38180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[39180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[40180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[41180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[42180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[43180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[44180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[45180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[46180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[47180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[48180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[49180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[50180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[51180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[52180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[53180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[54180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[55180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[56180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[57180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[58181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[59180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[60002|-] REPORT_TX_FAILED seq=1 event=boot
+[60181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[60181|-] GAS_READY gas_pct=4.4
+[61003|-] REPORT_TX_FAILED seq=2 event=boot
+[61181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[62180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[63180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[64180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[65180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[66180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[67180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[68180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[69180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[70180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[71179|-] HEALTH uptime_s=71 heap=232052 min_heap=229616 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=12
+[71182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[72181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[73180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[74180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[75181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[76180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[77180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[78180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[79180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[80180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[81180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[82180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[83180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[84180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[85180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[86180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[87180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[88180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[89180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[90180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[91180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[92180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[93180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[94180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[95180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[96180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[97180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[98180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[99180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[100180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[101180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[102180|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[36|-] BOOT
+[37|-] RESET_REASON reason=power_on
+[37|-] LINK_CODE 739264
+[39|-] GAS_WARMUP_START warmup_ms=60000 supply_mv=5340
+[43|-] SETTINGS_LOADED mode=auto gas_high_pct=15 gas_low_pct=8
+[149|-] WIFI_CONNECTING ssid=iPhone de Dabner
+[11179|-] WIFI_PORTAL_OPEN ap=smartloft-739264-vent reason=connect_failed
+[11185|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=1 simulated=0
+[12181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[13181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[14181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[15181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[16181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[17181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[18181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[19181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[20181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[21181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[22181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[23181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[24181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[25181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[26181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[27181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[28181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[29181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[30181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[31181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[32181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[33181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[34181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[35181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[36181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[37181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[38181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[39181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[40181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[41181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[42181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[43181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[44181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[45181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[46181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[47181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[48181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[49181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[50181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[51181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[52181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[53181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[54181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[55181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[56181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[57181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[58181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[59181|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[60002|-] REPORT_TX_FAILED seq=1 event=boot
+[60182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[60182|-] GAS_READY gas_pct=4.4
+[61003|-] REPORT_TX_FAILED seq=2 event=boot
+[61182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[62182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[63182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[64182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[65182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[66182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[67182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[68182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[69182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[70182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[71180|-] HEALTH uptime_s=71 heap=232052 min_heap=229960 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=12
+[71183|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[72182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[73182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[74182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[75182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[76182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[77182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[78182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[79182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[80182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[81182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[82182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[83182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[84182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[85182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[86182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[87182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[88182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[89182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[90182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[91182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[92182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[93182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[94182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[95182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[96182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[97182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[98182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[99182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[100182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[101182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[102182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[103182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[104182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[105182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[106182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[107182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[108182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[109182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[110182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[111182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[112182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[113182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[114182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[115182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[116182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[117182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[118182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[119182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[120182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[121004|-] REPORT_TX_FAILED seq=3 event=boot
+[121182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[122182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[123182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[124182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[125182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[126182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[127182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[128182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[129182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[130182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[131180|-] HEALTH uptime_s=131 heap=231900 min_heap=226000 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=13
+[131183|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[132182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[133182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[134182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[135182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[136182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[137182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[138182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[139182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[140182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[141182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[142182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[143182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[144182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[145182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[146182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[147182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[148182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[149182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[150182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[151182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[152182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[153182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[154182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[155182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[156182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[157182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[158182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[159182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[160182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[161182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[162182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[163182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[164182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[165182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[166182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[167182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[168182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[169182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[170182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[171182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[172182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[173182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[174182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[175182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[176182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[177182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[178182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[179182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[180182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[181005|-] REPORT_TX_FAILED seq=4 event=boot
+[181182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[182182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[183182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[184182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[185182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[186182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[187182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[188182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[189182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[190182|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[191715|-] WIFI_PORTAL_CLOSED reason=timeout
+[191716|-] WIFI_CONNECTING ssid=iPhone de Dabner
+[191718|-] HEALTH uptime_s=191 heap=237636 min_heap=226000 rssi=0 wifi_drops=0 mqtt_drops=0 max_loop_ms=1044
+[191731|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=10 warming_up=0 simulated=0
+[192718|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[193719|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[193775|-] WIFI_CONNECTED ssid=iPhone de Dabner ip=172.20.10.4
+[193776|-] TIME_SYNC_START server=pool.ntp.org
+[193777|-] MQTT_DNS host=endpoint
+[196017|-] MQTT_DNS_OK dns_ms=2239
+[196017|-] MQTT_CONNECTING client_id=smartloft-739264-vent
+[201273|2026-12-10T14:39:21.022Z] MQTT_TIMING tls_ms=1801 mqtt_ms=3454 blocked_ms=5255
+[201274|2026-12-10T14:39:21.022Z] MQTT_CONNECTED
+[201295|2026-12-10T14:39:21.043Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=2 warming_up=0 simulated=0
+[201296|2026-12-10T14:39:21.045Z] TIME_SYNCED
+[201309|2026-12-10T14:39:21.057Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
+[201775|2026-12-10T14:39:21.524Z] GET_TX
+[202297|2026-12-10T14:39:22.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[203297|2026-12-10T14:39:23.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[204297|2026-12-10T14:39:24.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[205297|2026-12-10T14:39:25.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[206297|2026-12-10T14:39:26.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[206776|2026-12-10T14:39:26.524Z] GET_TX
+[207297|2026-12-10T14:39:27.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[208297|2026-12-10T14:39:28.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[209297|2026-12-10T14:39:29.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[210297|2026-12-10T14:39:30.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[211297|2026-12-10T14:39:31.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[211776|2026-12-10T14:39:31.524Z] GET_TX
+[212297|2026-12-10T14:39:32.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[213297|2026-12-10T14:39:33.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[214297|2026-12-10T14:39:34.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[215297|2026-12-10T14:39:35.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[216297|2026-12-10T14:39:36.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[216775|2026-12-10T14:39:36.524Z] GET_TX
+[217297|2026-12-10T14:39:37.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[218298|2026-12-10T14:39:38.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[219297|2026-12-10T14:39:39.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[220297|2026-12-10T14:39:40.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[221297|2026-12-10T14:39:41.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[221776|2026-12-10T14:39:41.524Z] GET_TX
+[222297|2026-12-10T14:39:42.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[223297|2026-12-10T14:39:43.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[224297|2026-12-10T14:39:44.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[225297|2026-12-10T14:39:45.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[226297|2026-12-10T14:39:46.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[226776|2026-12-10T14:39:46.524Z] GET_TX
+[227297|2026-12-10T14:39:47.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[228297|2026-12-10T14:39:48.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[229297|2026-12-10T14:39:49.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[230297|2026-12-10T14:39:50.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[231298|2026-12-10T14:39:51.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[231775|2026-12-10T14:39:51.524Z] GET_TX
+[232297|2026-12-10T14:39:52.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[233297|2026-12-10T14:39:53.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[234297|2026-12-10T14:39:54.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[235297|2026-12-10T14:39:55.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[236297|2026-12-10T14:39:56.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[236776|2026-12-10T14:39:56.524Z] GET_TX
+[237297|2026-12-10T14:39:57.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[238297|2026-12-10T14:39:58.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[239297|2026-12-10T14:39:59.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[240297|2026-12-10T14:40:00.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[241010|2026-12-10T14:40:00.758Z] REPORT_TX seq=5 event=boot origin=boot {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"boot","origin":"boot","seq":5,"device_ts":1796913600753}}}
+[241297|2026-12-10T14:40:01.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[241776|2026-12-10T14:40:01.524Z] GET_TX
+[242297|2026-12-10T14:40:02.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[243297|2026-12-10T14:40:03.045Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[244297|2026-12-10T14:40:04.046Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[35|-] BOOT
+[36|-] RESET_REASON reason=power_on
+[36|-] LINK_CODE 739264
+[38|-] GAS_WARMUP_START warmup_ms=60000 supply_mv=5340
+[42|-] SETTINGS_LOADED mode=auto gas_high_pct=15 gas_low_pct=8
+[143|-] WIFI_CONNECTING ssid=iPhone de Dabner
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1184
+load:0x40078000,len:13232
+load:0x40080400,len:3028
+entry 0x400805e4
+[35|-] BOOT
+[35|-] RESET_REASON reason=power_on
+[35|-] LINK_CODE 739264
+[37|-] GAS_WARMUP_START warmup_ms=60000 supply_mv=5340
+[41|-] SETTINGS_LOADED mode=auto gas_high_pct=15 gas_low_pct=8
+[145|-] WIFI_CONNECTING ssid=iPhone de Dabner
+[858|-] WIFI_CONNECTED ssid=iPhone de Dabner ip=172.20.10.4
+[860|-] TIME_SYNC_START server=pool.ntp.org
+[860|-] MQTT_DNS host=endpoint
+[884|-] MQTT_DNS_OK dns_ms=24
+[886|-] MQTT_CONNECTING client_id=smartloft-739264-vent
+[12669|-] MQTT_CONNECT_FAILED stage=mqtt state=-4 stage_ms=10005 blocked_ms=11782 failures=1 next_retry_ms=5000
+[12671|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=2 warming_up=1 simulated=0
+[13669|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[14669|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[15669|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[16669|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[17668|-] MQTT_CONNECTING client_id=smartloft-739264-vent
+[19771|-] MQTT_TIMING tls_ms=1751 mqtt_ms=351 blocked_ms=2102
+[19771|-] MQTT_CONNECTED
+[19781|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[20273|-] GET_TX
+[20728|-] MQTT_LOST state=-3 count=1
+[20780|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[21779|-] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[22317|2026-12-10T14:40:28.970Z] TIME_SYNCED
+[22780|2026-12-10T14:40:29.433Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[23780|2026-12-10T14:40:30.433Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[24770|2026-12-10T14:40:31.424Z] MQTT_CONNECTING client_id=smartloft-739264-vent
+[36512|2026-12-10T14:40:43.166Z] MQTT_CONNECT_FAILED stage=mqtt state=-4 stage_ms=10006 blocked_ms=11741 failures=1 next_retry_ms=5000
+[36525|2026-12-10T14:40:43.179Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[37524|2026-12-10T14:40:44.177Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[38524|2026-12-10T14:40:45.177Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[39524|2026-12-10T14:40:46.177Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[40524|2026-12-10T14:40:47.177Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[41511|2026-12-10T14:40:48.165Z] MQTT_CONNECTING client_id=smartloft-739264-vent
+[46863|2026-12-10T14:40:53.517Z] MQTT_TIMING tls_ms=1780 mqtt_ms=3571 blocked_ms=5351
+[46864|2026-12-10T14:40:53.518Z] MQTT_CONNECTED
+[46888|2026-12-10T14:40:53.541Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[47365|2026-12-10T14:40:54.019Z] GET_TX
+[47884|2026-12-10T14:40:54.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[48884|2026-12-10T14:40:55.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[49884|2026-12-10T14:40:56.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[50884|2026-12-10T14:40:57.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[51884|2026-12-10T14:40:58.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[52366|2026-12-10T14:40:59.020Z] GET_TX
+[52884|2026-12-10T14:40:59.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[53884|2026-12-10T14:41:00.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[54884|2026-12-10T14:41:01.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[55884|2026-12-10T14:41:02.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[56884|2026-12-10T14:41:03.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[57366|2026-12-10T14:41:04.019Z] GET_TX
+[57884|2026-12-10T14:41:04.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[58884|2026-12-10T14:41:05.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[59884|2026-12-10T14:41:06.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[60006|2026-12-10T14:41:06.660Z] REPORT_TX seq=1 event=boot origin=boot {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":true,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"boot","origin":"boot","seq":1,"device_ts":1796913666654}}}
+[60859|2026-12-10T14:41:07.513Z] HEALTH uptime_s=60 heap=183108 min_heap=178716 rssi=-65 wifi_drops=0 mqtt_drops=1 max_loop_ms=11784
+[60885|2026-12-10T14:41:07.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=1 simulated=0
+[60885|2026-12-10T14:41:07.539Z] GAS_READY gas_pct=4.4
+[61006|2026-12-10T14:41:07.659Z] REPORT_TX seq=2 event=gas_changed origin=boot {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"gas_changed","origin":"boot","seq":2,"device_ts":1796913667654}}}
+[61884|2026-12-10T14:41:08.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[62366|2026-12-10T14:41:09.019Z] GET_TX
+[62884|2026-12-10T14:41:09.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[63884|2026-12-10T14:41:10.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[64884|2026-12-10T14:41:11.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[65884|2026-12-10T14:41:12.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[66884|2026-12-10T14:41:13.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[67364|2026-12-10T14:41:14.017Z] GET_TX
+[67884|2026-12-10T14:41:14.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[68884|2026-12-10T14:41:15.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[69884|2026-12-10T14:41:16.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[70884|2026-12-10T14:41:17.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[71884|2026-12-10T14:41:18.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[72364|2026-12-10T14:41:19.017Z] GET_TX
+[72884|2026-12-10T14:41:19.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[73884|2026-12-10T14:41:20.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[74884|2026-12-10T14:41:21.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[75884|2026-12-10T14:41:22.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[76884|2026-12-10T14:41:23.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[77364|2026-12-10T14:41:24.017Z] GET_TX
+[77884|2026-12-10T14:41:24.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[78884|2026-12-10T14:41:25.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[79884|2026-12-10T14:41:26.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[80884|2026-12-10T14:41:27.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[81884|2026-12-10T14:41:28.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[82364|2026-12-10T14:41:29.017Z] GET_TX
+[82884|2026-12-10T14:41:29.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[83884|2026-12-10T14:41:30.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[84884|2026-12-10T14:41:31.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[85884|2026-12-10T14:41:32.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[86884|2026-12-10T14:41:33.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[87364|2026-12-10T14:41:34.017Z] GET_TX
+[87884|2026-12-10T14:41:34.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[88884|2026-12-10T14:41:35.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[89884|2026-12-10T14:41:36.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[90884|2026-12-10T14:41:37.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[91884|2026-12-10T14:41:38.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[92364|2026-12-10T14:41:39.017Z] GET_TX
+[92884|2026-12-10T14:41:39.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[93884|2026-12-10T14:41:40.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[94884|2026-12-10T14:41:41.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[95884|2026-12-10T14:41:42.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[96884|2026-12-10T14:41:43.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[97364|2026-12-10T14:41:44.017Z] GET_TX
+[97884|2026-12-10T14:41:44.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[98884|2026-12-10T14:41:45.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[99884|2026-12-10T14:41:46.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[100884|2026-12-10T14:41:47.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[101884|2026-12-10T14:41:48.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[102363|2026-12-10T14:41:49.017Z] GET_TX
+[102884|2026-12-10T14:41:49.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[103884|2026-12-10T14:41:50.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[104884|2026-12-10T14:41:51.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[105884|2026-12-10T14:41:52.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[106885|2026-12-10T14:41:53.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[107363|2026-12-10T14:41:54.017Z] GET_TX
+[107884|2026-12-10T14:41:54.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[108884|2026-12-10T14:41:55.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[109884|2026-12-10T14:41:56.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[110885|2026-12-10T14:41:57.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[111884|2026-12-10T14:41:58.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[112364|2026-12-10T14:41:59.017Z] GET_TX
+[112884|2026-12-10T14:41:59.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[113884|2026-12-10T14:42:00.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[114884|2026-12-10T14:42:01.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[115884|2026-12-10T14:42:02.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[116884|2026-12-10T14:42:03.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[117364|2026-12-10T14:42:04.017Z] GET_TX
+[117884|2026-12-10T14:42:04.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[118884|2026-12-10T14:42:05.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[119884|2026-12-10T14:42:06.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[120859|2026-12-10T14:42:07.512Z] HEALTH uptime_s=120 heap=178256 min_heap=172468 rssi=-62 wifi_drops=0 mqtt_drops=1 max_loop_ms=27
+[120884|2026-12-10T14:42:07.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[121003|2026-12-10T14:42:07.657Z] REPORT_TX seq=3 event=heartbeat origin=boot {"state":{"reported":{"gas_pct":4.4,"gas_mv":237,"warming_up":false,"window":"closed","servo_angle":0,"gas_alarm":false,"mode":"auto","gas_high_pct":15,"gas_low_pct":8,"buzzer":"off","event":"heartbeat","origin":"boot","seq":3,"device_ts":1796913727654}}}
+[121884|2026-12-10T14:42:08.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[122364|2026-12-10T14:42:09.017Z] GET_TX
+[122884|2026-12-10T14:42:09.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[123884|2026-12-10T14:42:10.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[124884|2026-12-10T14:42:11.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[125884|2026-12-10T14:42:12.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[126884|2026-12-10T14:42:13.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[127363|2026-12-10T14:42:14.017Z] GET_TX
+[127884|2026-12-10T14:42:14.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[128884|2026-12-10T14:42:15.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[129884|2026-12-10T14:42:16.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[130884|2026-12-10T14:42:17.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[131884|2026-12-10T14:42:18.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[132364|2026-12-10T14:42:19.017Z] GET_TX
+[132884|2026-12-10T14:42:19.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[133884|2026-12-10T14:42:20.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
+[134884|2026-12-10T14:42:21.538Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0

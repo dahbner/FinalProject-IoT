@@ -1,0 +1,66 @@
+Z01 [RF2/V1] PASS: first report event=boot origin=boot seq=1, missing keys=[]
+Z02 [F4] PASS: sensor warming up after boot: buzzer silent
+Z03 [F4] PASS: auto, clean air: report with buzzer=off
+Z01a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 22 ms
+Z01b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z01c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z01d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z01e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z01f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z02a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 21 ms
+Z02b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z02c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z02d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z02e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z02f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z03a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 21 ms
+Z03b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z03c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z03d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z03e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z03f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z04a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 22 ms
+Z04b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z04c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z04d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z04e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z04f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z05a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 22 ms
+Z05b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z05c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z05d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z05e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z05f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z06a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 21 ms
+Z06b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z06c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z06d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z06e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z06f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z07a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 22 ms
+Z07b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z07c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z07d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z07e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z07f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z08a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 21 ms
+Z08b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z08c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z08d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z08e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z08f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z09a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 22 ms
+Z09b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z09c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z09d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z09e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z09f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z10a [F4] PASS: auto + gas alarm: sounds: GAS_ALARM_ON -> BUZZER_ON 22 ms
+Z10b [F4] PASS: alarm on, voice sets manual: stops: MODE_APPLIED -> BUZZER_OFF 11 ms
+Z10c [F4] PASS: alarm on in manual, the Cloud (C1) sets auto: sounds again: MODE_APPLIED -> BUZZER_ON 0 ms
+Z10d [F4] PASS: gas back to normal: stops: GAS_ALARM_OFF -> BUZZER_OFF 22 ms
+Z10e [F4] PASS: manual + gas alarm: never sounds: GAS_ALARM_ON logged, BUZZER_ON lines=0 (0)
+Z10f [F4] PASS: manual, gas back to normal: still silent: GAS_ALARM_OFF logged, BUZZER_ON lines=0 (0)
+Z90 [F4] PASS: reported buzzer follows the alarm: on, then off
+
+RESULT 64/64 cases PASS

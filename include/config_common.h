@@ -42,7 +42,10 @@ constexpr uint32_t MQTT_RETRY_MAX_INTERVAL_MS = 30000;  // Longest wait between 
 // this many failed attempts in a row with the cached IP.
 constexpr uint8_t DNS_REFRESH_AFTER_FAILURES = 5;
 constexpr uint16_t MQTT_PORT = 8883;                // MQTT over TLS port
-constexpr uint16_t MQTT_BUFFER_SIZE = 2048;         // Largest MQTT packet [bytes]
+// The /get/accepted reply carries desired, reported, delta and the metadata of
+// every key; for board 1 it passed 2048 bytes and PubSubClient dropped it
+// without notice (no GET_RX, PF-A02).
+constexpr uint16_t MQTT_BUFFER_SIZE = 4096;         // Largest MQTT packet [bytes]
 constexpr uint16_t MQTT_KEEPALIVE_S = 60;           // MQTT keep-alive [s]
 // 10 s instead of 5 s: more margin for the CONNACK on a slow link. It did not
 // fix the drops at -75 dBm (Informe_P4, defect D-07); a stronger signal did.

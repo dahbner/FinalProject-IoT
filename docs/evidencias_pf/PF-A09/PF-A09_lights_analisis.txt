@@ -1,0 +1,80 @@
+
+== FILE PF-A09_lights_ESP32.log ==
+   board=lights lines=109 span=7.4 min boots=0 reset_reasons=- utc_clock=yes
+   error/warning lines: 11
+     line 71 t=272905 REPORT_TX_FAILED seq=9 event=heartbeat
+     line 74 t=276762 REPORT_TX_FAILED seq=10 event=presence_cleared
+     line 77 t=278863 REPORT_TX_FAILED seq=11 event=presence_detected
+     line 85 t=314613 REPORT_TX_FAILED seq=12 event=presence_cleared
+     line 88 t=315612 REPORT_TX_FAILED seq=13 event=presence_detected
+     line 95 t=356813 REPORT_TX_FAILED seq=14 event=presence_cleared
+     line 100 t=367513 REPORT_TX_FAILED seq=15 event=presence_detected
+     line 105 t=412406 REPORT_TX_FAILED seq=16 event=presence_cleared
+     line 108 t=417206 REPORT_TX_FAILED seq=17 event=presence_detected
+     line 112 t=441906 REPORT_TX_FAILED seq=18 event=presence_cleared
+     line 115 t=444956 REPORT_TX_FAILED seq=19 event=presence_detected
+
+== RNF1 stability (A11) ==
+RNF1 longest run without restart: 7.4 min (>= 30) -> FAIL
+RNF1 restarts inside the log: 0 (0) -> PASS
+   log started on a running board: drops counted from the first HEALTH line
+   HEALTH lines=6 heap first/last=240744/232804 rssi -49..-49 dBm
+RNF1 longest loop iteration: 2488 ms (<= 500) -> FAIL
+RNF1 WiFi + MQTT drops: 6 (0) -> FAIL
+RNF1 free heap loss: 7940 bytes (<= 4096) -> FAIL
+
+== RNF4 reporting, V1 complete reports, V2 seq ==
+   reports=8 failed=11 events={'boot': 1, 'heartbeat': 4, 'presence_detected': 2, 'presence_cleared': 1}
+   origins={'boot': 8}
+V1 reports missing an attribute: 0 (0) -> PASS
+V3 largest report: 389 bytes (< 1024) -> PASS
+   gap between published reports ms: n=4 min=1000 median=8270 mean=14715 p95=41322 max=41322
+RNF4 longest gap while connected: 41322 ms (<= 61500) -> PASS
+RNF4 shortest gap: 1000 ms (>= 995) -> PASS
+V2 segment from line 3: seq 1..19, published 8, failed 11, never attempted 0 (0) -> PASS
+     failed seq (lost, no buffer): [9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+   published: 65/h -> 1565/day -> 46962/month (input for B04)
+
+== RNF3 voice commands on the board (A02 lights / A03 window) ==
+   no DELTA_RX followed by an applied command
+
+== RNF2 PIR (A12) ==
+   PRESENCE_DETECTED=7 PRESENCE_CLEARED=6 (compare with the passes counted on video)
+RNF2 PIR_READY at 30048 ms (>= 29500); detections before: 0 (0) -> PASS
+   presence episodes ms: n=6 min=24700 median=43522 mean=62859 p95=163992 max=163992
+RNF2 episodes shorter than the 10000 ms hold: 0 (0) -> PASS
+
+== F5 presence LED (PF-A03) ==
+   PRESENCE_DETECTED -> PRESENCE_LED_ON ms: n=7 min=0 median=0 mean=0 p95=0 max=0
+F5 PRESENCE_LED_ON: max 0 ms (<= 100), 7/10 cycles, missing 0 (0) -> NOT ENOUGH DATA
+   PRESENCE_CLEARED -> PRESENCE_LED_OFF ms: n=6 min=0 median=0 mean=0 p95=1 max=1
+F5 PRESENCE_LED_OFF: max 1 ms (<= 100), 6/10 cycles, missing 0 (0) -> NOT ENOUGH DATA
+
+== RNF9 offline operation / RNF5 reconnection (A09) ==
+   WIFI_LOST line 14: offline 37.7 s; alarms=0 edge actions=0 lost seq=[]
+     WIFI_CONNECTED t=93263 -> MQTT_CONNECTED +2467 ms -> GET_RX +3416 ms
+RNF5 no pending command applied after reconnecting -> INFO
+   WIFI_LOST line 35: offline 35.5 s; alarms=0 edge actions=0 lost seq=[]
+     WIFI_CONNECTED t=151734 -> MQTT_CONNECTED +2104 ms -> GET_RX +2889 ms
+RNF5 no pending command applied after reconnecting -> INFO
+   WIFI_LOST line 50: offline 33.2 s; alarms=0 edge actions=0 lost seq=[]
+     WIFI_CONNECTED t=209903 -> MQTT_CONNECTED +2084 ms -> GET_RX +2998 ms
+RNF5 no pending command applied after reconnecting -> INFO
+   WIFI_LOST line 66: offline 183.4 s (log ends); alarms=0 edge actions=0 lost seq=[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+== RNF-PF2 WiFi portal (PF-A01) ==
+   portal openings by reason: {'network_unavailable': 1}
+   portal open -> MQTT_CONNECTED with the saved network, ms: n=0; portals closed by timeout: 0
+RNF-PF2 configuration time max 0.0 s (<= 120 s, 0/10 measured) -> FAIL
+RNF-PF2 wrong credentials that kept the portal open: 0/0 -> NOT ENOUGH DATA
+RNF-PF2 restarts that joined the saved network without the portal: 0 (>= 1) -> FAIL
+   portal reopened with the BOOT button: 0
+RNF-PF2 E1 with the portal open: 0/0 alarms moved the window, max 0 ms (<= 1000) -> NOT ENOUGH DATA
+RNF-PF2 watchdog resets: 0 (0) -> PASS
+
+== D-08 connection blocking (PF-A10) ==
+   failed MQTT attempts: 0 by stage -
+   blocked_ms per failed attempt: n=0
+   blocked_ms per successful connection: n=4 min=2072 median=2105 mean=2184 p95=2455 max=2455
+   HEALTH max_loop_ms: n=7 min=12 median=2105 mean=1343 p95=2488 max=2488
+D-08 no GAS_SAMPLE lines (board 2): only max_loop_ms applies -> INFO

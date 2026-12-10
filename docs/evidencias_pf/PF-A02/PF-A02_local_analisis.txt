@@ -1,0 +1,100 @@
+
+== FILE PF-A02_local_vent_ESP32.log ==
+   board=vent lines=558 span=1.3 min boots=1 reset_reasons=['power_on'] utc_clock=no
+   error/warning lines: 0
+
+== RNF1 stability (A11) ==
+RNF1 longest run without restart: 1.3 min (>= 30) -> FAIL
+RNF1 restarts inside the log: 0 (0) -> PASS
+   HEALTH lines=1 heap first/last=237544/237544 rssi 0..0 dBm
+RNF1 longest loop iteration: 104 ms (<= 500) -> PASS
+RNF1 WiFi + MQTT drops: 0 (0) -> PASS
+RNF1 free heap loss: 0 bytes (<= 4096) -> PASS
+
+== RNF4 reporting, V1 complete reports, V2 seq ==
+   reports=64 failed=0 events={'boot': 1, 'mode_changed': 11, 'thresholds_changed': 1, 'gas_alarm_on': 21, 'gas_alarm_off': 20, 'window_changed': 10}
+   origins={'boot': 1, 'voice': 12, 'edge': 51}
+V1 reports missing an attribute: 0 (0) -> PASS
+V3 largest report: 292 bytes (< 1024) -> PASS
+   gap between published reports ms: n=63 min=991 median=1001 mean=1013 p95=1002 max=1762
+RNF4 longest gap while connected: 1762 ms (<= 61500) -> PASS
+RNF4 shortest gap: 991 ms (>= 995) -> FAIL
+V2 segment from line 12: seq 1..64, published 64, failed 0, never attempted 0 (0) -> PASS
+   published: 3062/h -> 73485/day -> 2204550/month (input for B04)
+
+== RNF3 voice commands on the board (A02 lights / A03 window) ==
+   line 26 MODE_APPLIED mode=auto origin=voice: applied +17 ms, reported +68 ms
+   line 31 MODE_APPLIED mode=manual origin=voice: applied +1436 ms, reported +2036 ms
+   line 40 MODE_APPLIED mode=manual origin=voice: applied +271 ms, reported +871 ms
+   line 48 MODE_APPLIED mode=manual origin=voice: applied +7 ms, reported +607 ms
+   line 53 MODE_APPLIED mode=auto origin=cloud: applied +7 ms, reported +419 ms
+   line 59 MODE_APPLIED mode=manual origin=voice: applied +595 ms, reported +1237 ms
+   line 69 MODE_APPLIED mode=manual origin=voice: applied +7 ms, reported +649 ms
+   line 84 MODE_APPLIED mode=auto origin=voice: applied +1995 ms, reported +2122 ms
+   line 94 MODE_APPLIED mode=auto origin=voice: applied +7 ms, reported +134 ms
+   line 100 MODE_APPLIED mode=manual origin=voice: applied +380 ms, reported +967 ms
+   line 108 MODE_APPLIED mode=manual origin=voice: applied +7 ms, reported +594 ms
+   line 113 MODE_APPLIED mode=auto origin=cloud: applied +7 ms, reported +410 ms
+   line 119 MODE_APPLIED mode=manual origin=voice: applied +528 ms, reported +1225 ms
+   line 129 MODE_APPLIED mode=manual origin=voice: applied +7 ms, reported +704 ms
+   line 144 MODE_APPLIED mode=auto origin=voice: applied +1996 ms, reported +2125 ms
+   line 154 MODE_APPLIED mode=auto origin=voice: applied +7 ms, reported +136 ms
+   line 160 MODE_APPLIED mode=manual origin=voice: applied +381 ms, reported +967 ms
+   line 168 MODE_APPLIED mode=manual origin=voice: applied +7 ms, reported +593 ms
+   line 173 MODE_APPLIED mode=auto origin=cloud: applied +7 ms, reported +406 ms
+   line 179 MODE_APPLIED mode=manual origin=voice: applied +523 ms, reported +1223 ms
+   line 189 MODE_APPLIED mode=manual origin=voice: applied +7 ms, reported +707 ms
+   line 204 MODE_APPLIED mode=auto origin=voice: applied +1993 ms, reported +2140 ms
+   line 214 MODE_APPLIED mode=auto origin=voice: applied +7 ms, reported +154 ms
+   line 218 MODE_APPLIED mode=manual origin=voice: applied +434 ms, reported +1027 ms
+   line 228 MODE_APPLIED mode=manual origin=voice: applied +7 ms, reported +600 ms
+
+== E1 / E2 / RNF7 edge response (A05) ==
+   GAS_READY at t=13353 ms (13 s after boot)
+E2 alarms during warm-up: 0 (0) -> PASS
+E1 alarm changes outside the thresholds: 0/41 (0) -> PASS
+   GAS_ALARM_ON -> ACTUATOR_DONE open ms: n=11 min=413 median=413 mean=416 p95=421 max=430
+   GAS_ALARM_OFF -> ACTUATOR_DONE closed ms: n=10 min=413 median=413 mean=413 p95=413 max=413
+RNF7 edge response max 430 ms (<= 1000), alarms without window move: 0 -> PASS
+A05 smoke cycles in auto: 11 (>= 10) -> PASS
+
+== C1 / RNF8 cloud response seen from board 1 (A06) ==
+   line 81 seq=6: REPORT_TX -> DELTA_RX 2870 ms -> MODE_APPLIED 3602 ms
+   line 141 seq=12: REPORT_TX -> DELTA_RX 2868 ms -> MODE_APPLIED 3606 ms
+   line 201 seq=18: REPORT_TX -> DELTA_RX 2863 ms -> MODE_APPLIED 3599 ms
+   line 261 seq=24: REPORT_TX -> DELTA_RX 2873 ms -> MODE_APPLIED 3606 ms
+   line 321 seq=30: REPORT_TX -> DELTA_RX 2899 ms -> MODE_APPLIED 3562 ms
+   line 381 seq=36: REPORT_TX -> DELTA_RX 2852 ms -> MODE_APPLIED 3586 ms
+   line 441 seq=42: REPORT_TX -> DELTA_RX 2862 ms -> MODE_APPLIED 3522 ms
+   line 501 seq=48: REPORT_TX -> DELTA_RX 2863 ms -> MODE_APPLIED 3521 ms
+   line 561 seq=54: REPORT_TX -> DELTA_RX 2854 ms -> MODE_APPLIED 3515 ms
+   line 621 seq=60: REPORT_TX -> DELTA_RX 2806 ms -> MODE_APPLIED None ms (no change: fewer than the limit)
+   gas_alarm_on -> MODE_APPLIED origin=cloud ms: n=9 min=3515 median=3586 mean=3569 p95=3606 max=3606
+RNF8 cloud response max 3606 ms (<= 5000) -> PASS
+
+== F4 alarm buzzer (PF-A02) ==
+   alarm or C1 -> BUZZER_ON ms: n=21 min=0 median=21 mean=11 p95=22 max=22; missing: 0
+   alarm off or manual -> BUZZER_OFF ms: n=20 min=11 median=16 mean=16 p95=22 max=22; missing: 0
+F4 buzzer on: max 22 ms (<= 100), 21/10 cycles, missing 0 (0) -> PASS
+F4 buzzer off: max 22 ms (<= 100), 20/10 cycles, missing 0 (0) -> PASS
+F4 BUZZER_ON in manual mode: 0 (0) -> PASS
+
+== RNF9 offline operation / RNF5 reconnection (A09) ==
+   no WIFI_LOST or MQTT_LOST in this log
+
+== RNF-PF2 WiFi portal (PF-A01) ==
+   portal openings by reason: {'connect_failed': 1}
+   portal open -> MQTT_CONNECTED with the saved network, ms: n=0; portals closed by timeout: 0
+RNF-PF2 configuration time max 0.0 s (<= 120 s, 0/10 measured) -> FAIL
+RNF-PF2 wrong credentials that kept the portal open: 0/0 -> NOT ENOUGH DATA
+RNF-PF2 restarts that joined the saved network without the portal: 0 (>= 1) -> FAIL
+   portal reopened with the BOOT button: 0
+RNF-PF2 E1 with the portal open: 11/11 alarms moved the window, max 430 ms (<= 1000) -> PASS
+RNF-PF2 watchdog resets: 0 (0) -> PASS
+
+== D-08 connection blocking (PF-A10) ==
+   failed MQTT attempts: 0 by stage -
+   blocked_ms per failed attempt: n=0
+   HEALTH max_loop_ms: n=1 min=104 median=104 mean=104 p95=104 max=104
+   GAS_SAMPLE gaps ms: n=63 min=998 median=1000 mean=1000 p95=1000 max=1001; longest ends at line 303
+D-08 longest gap between GAS_SAMPLE 1001 ms (< 3000) with 0/10 failed attempts -> NOT ENOUGH DATA

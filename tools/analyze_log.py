@@ -281,8 +281,16 @@ def analyze_stability(events, report):
     if not health:
         report.result("RNF1", "HEALTH lines", False, enough=False)
         return
+    # A log started on a running board (no BOOT first): the first HEALTH line
+    # is the baseline, since its counters and its loop interval began before
+    # the log.
+    baseline = {}
+    if longest[0].name != "BOOT" and len(health) > 1:
+        baseline, health = health[0], health[1:]
+        report.info("log started on a running board: drops counted from the first HEALTH line")
     max_loop = max(h.get("max_loop_ms", 0) for h in health)
-    drops = health[-1].get("wifi_drops", 0) + health[-1].get("mqtt_drops", 0)
+    drops = sum(health[-1].get(k, 0) - baseline.get(k, 0)
+                for k in ("wifi_drops", "mqtt_drops"))
     heap_loss = health[0].get("heap", 0) - health[-1].get("heap", 0)
     rssi = [h["rssi"] for h in health if h.get("rssi")]
     report.info(f"HEALTH lines={len(health)} heap first/last={health[0].get('heap')}/"

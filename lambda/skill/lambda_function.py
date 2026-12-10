@@ -484,8 +484,9 @@ def product_not_linked_speech(product):
 def resolve_light(handler_input, names):
     """Shadow key of the light the user named, ZONE_ALL, or None.
 
-    The current names win, so a renamed light answers to its new name; the
-    default names and their synonyms still work for lights nobody took them from.
+    The current names win, so a renamed light answers to its new name. The
+    default names and their synonyms only work for a light that still has its
+    default name: after a rename the old name no longer reaches it.
     """
     spoken = slot_value(handler_input, "zone")
     if spoken is None:
@@ -501,9 +502,9 @@ def resolve_light(handler_input, names):
         return ZONE_ALL
     if zone in ZONES:
         key = ZONES[zone][0]
-        taken = any(normalized_name(n) == normalized_name(DEFAULT_LIGHT_NAMES[key])
-                    for k, n in names.items() if k != key)
-        return None if taken else key
+        default = DEFAULT_LIGHT_NAMES[key]
+        renamed = normalized_name(names.get(key, default)) != normalized_name(default)
+        return None if renamed else key
     return None
 
 

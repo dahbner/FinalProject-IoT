@@ -494,6 +494,20 @@ class RenameTests(SkillTestCase):
         self.assertEqual(self.desired_of(LIGHTS_1)["light_desk"], "on")
         self.assertNotIn("light_living", self.desired_of(LIGHTS_1))
 
+    def test_old_name_stops_working_after_a_rename(self):
+        names = dict(DEFAULT_NAMES, light_living="carlos")
+        for spoken in (("sala", "living"), ("living", "living")):
+            self.home(lights={"light_names": names})
+            speech, record = self.call(intent(USER_A, "TurnOnLight", zone=spoken))
+            self.assertIn("No reconocí esa luz", speech)
+            self.assertIn("carlos", speech)
+            self.assertEqual(self.iot_data.updates, [])
+
+    def test_default_name_still_works_when_not_renamed(self):
+        self.home(lights={"light_names": dict(DEFAULT_NAMES, light_living="carlos")})
+        self.call(intent(USER_A, "TurnOnLight", zone=("dormitorio", "bedroom")))
+        self.assertEqual(self.desired_of(LIGHTS_1)["light_bedroom"], "on")
+
     def test_duplicate_name_is_rejected(self):
         self.home()
         speech, record = self.rename(("sala", "living"), "Cocina")

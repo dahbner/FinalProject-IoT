@@ -68,7 +68,12 @@ RF1–RF14 son los de la P4 ([Informe_P4 §1.4](Informe_P4.md#14-requerimientos-
 | RF18 | Flujo DynamoDB → reportes documentado y con frecuencia declarada | Exportación de solo lectura a `reports/data/data.js`; la página se recarga cada 60 s; actualidad declarada ≤ 120 s (§3.6) |
 | RF19 | Observaciones de la revisión de la P4 | Una fila por observación con su acción y su evidencia (§6) |
 
-<!-- Completar (Andrés): requisitos de F1 y F2 del lado de la skill (renombrar por voz, vinculación por producto), con su criterio observable. -->
+Los dos pedidos del docente que cambian la skill:
+
+| ID | Requisito | Criterio observable |
+|---|---|---|
+| F1 | Renombrar las luces por voz | "Cambia el nombre de la luz de la sala" → Alexa pide el nombre → "el nuevo nombre es salón" → la placa confirma en `reported.light_names` y Alexa responde "la luz de sala ahora se llama salón". Desde ahí "prende el salón" enciende `light_living`. Un nombre inválido (largo, caracteres, "todas") o repetido se rechaza con su explicación y sin escribir el Shadow |
+| F2 | Productos separados | "Vincula mi casa con el código 739264" registra solo la casa; "vincula la iluminación" y "vincula la ventilación" agregan cada producto, y solo si su *Thing* existe. Un intent de un producto no vinculado responde "No tienes un dispositivo de … vinculado" sin tocar el Shadow. Se verifica en las cuatro combinaciones: nada, solo ventilación, solo iluminación y ambos |
 
 ### 1.4 Requerimientos no funcionales
 
@@ -97,7 +102,11 @@ Shadows → reglas de AWS IoT → Lambda de datos   → smartloft-data → expor
 Celular del usuario → AP de la placa (portal WiFi) → red de la casa
 ```
 
-<!-- Completar (Andrés): diagrama de arquitectura actualizado (imagen en docs/img/) con F2 y el rol de solo lectura de la exportación. -->
+**Figura 2.1.** Arquitectura del proyecto final. Rojo: voz; verde: almacenamiento; naranja: C1; azul: reportes, que solo leen.
+
+![Arquitectura del proyecto final](docs/img/arquitectura_pf.svg)
+
+Respecto a la P4 cambian tres cosas: la tabla `smartloft-user-thing` guarda la casa y cada producto por separado (F2), el Shadow de las luces lleva sus nombres (F1), y aparece el camino de los reportes, que lee DynamoDB con un rol que no puede escribir ni en la tabla ni en los Shadows.
 
 ### 2.2 Diagrama de circuito
 
@@ -200,7 +209,40 @@ Las claves de las luces son semánticas y fijas: renombrar "sala" a "salón" cam
 
 ### 2.6 Productos separados y skill de Alexa
 
-<!-- Completar (Andrés): F2 (vinculación de la casa y de cada producto, tabla smartloft-user-thing, mensajes por producto, las cuatro combinaciones) y F1 en la skill (intent de renombre, cómo reconoce Alexa un nombre libre, resolución de "prende el salón" contra light_names). -->
+**Vinculación por producto (F2).** Primero se registra la casa y después cada producto que el usuario tenga:
+
+| Frase | Intent | Qué hace la skill |
+|---|---|---|
+| "vincula mi casa con el código 739264" | `LinkThing` | Comprueba que exista al menos un *Thing* `smartloft-739264-*` (`DescribeThing`) y guarda el ítem `home`. Si el usuario ya tenía otra casa, desvincula los productos de esa casa |
+| "vincula la iluminación" / "vincula la ventilación" | `LinkProduct` | Exige la casa registrada; comprueba que exista `smartloft-<código>-lights` o `-vent` y guarda el ítem del producto. Si la casa no tiene ese producto, lo dice y no guarda nada |
+| "desvincula la iluminación" | `UnlinkProduct` | Borra solo ese producto |
+| "desvincula mi casa" | `UnlinkThing` | Borra la casa y todos sus productos |
+| "qué dispositivos tengo" | `ListDevices` | Lista los productos vinculados |
+
+La tabla queda con un ítem `home` (el código) y un ítem por producto vinculado, con su `thingName` ([aws/dynamodb-tables.md](aws/dynamodb-tables.md)). Cada intent sabe a qué producto pertenece: las luces, sus nombres y la presencia, a la iluminación; la ventana, el gas, el modo y los umbrales, a la ventilación. Antes de leer o escribir un Shadow, la skill revisa la vinculación:
+
+| Situación | Respuesta |
+|---|---|
+| Sin casa registrada | "Todavía no tienes una casa vinculada. Di: vincula mi casa con el código…" |
+| Casa registrada, producto no vinculado | "No tienes un dispositivo de iluminación vinculado, así que no puedo manejar las luces. Si lo tienes, di: vincula la iluminación." (y lo equivalente con la ventilación) |
+| Producto vinculado | El intent se atiende como en la P4 |
+
+Las pruebas unitarias recorren las cuatro combinaciones (nada vinculado, solo ventilación, solo iluminación y ambos), más el caso de la casa registrada sin productos, con nueve intents de los dos productos ([test_skill_lambda.py](lambda/tests/test_skill_lambda.py), clase `ProductCombinationTests`). C1 no cambia: solo actúa sobre la ventilación.
+
+**Renombrar luces (F1).** El nombre libre necesita el tipo `AMAZON.SearchQuery`, y Alexa no permite combinarlo con otro slot en la misma frase. Por eso el renombre tiene dos turnos:
+
+1. "Cambia el nombre de la luz de la sala" (`RenameLight`, slot `zone`): la skill resuelve la luz, la guarda en los atributos de la sesión y pregunta el nombre.
+2. "El nuevo nombre es salón" (`SetLightName`, slot `newName` de tipo `AMAZON.SearchQuery`): la skill valida el nombre con las mismas reglas de la placa (§3.4), revisa que no lo tenga otra luz y escribe solo ese nombre: `{"light_names": {"light_living": "salón"}, "cmd_origin": "voice"}`. Después espera, como con las luces, a que la placa lo confirme en `reported.light_names`.
+
+"Vuelve a los nombres de fábrica" (`ResetLightNames`) escribe los cinco nombres por defecto.
+
+**Cómo se reconoce "prende el salón".** El slot `zone` es de un tipo propio (`ZoneType`) con los nombres por defecto y sus sinónimos. Alexa también entrega en ese slot palabras que no están en la lista, así que "salón" llega como valor dicho. La skill lee los nombres vigentes del Shadow y resuelve en este orden:
+
+1. "todas", "todas las luces" o "toda la casa": las cinco luces.
+2. Un nombre vigente de `reported.light_names`, comparado sin mayúsculas ni tildes, igual que en la placa.
+3. Un nombre por defecto o sinónimo (por ejemplo "dormitorio"), siempre que otra luz no lo haya tomado como nombre propio.
+
+Si no encuentra la luz, responde con los nombres vigentes: "No reconocí esa luz. Tus luces se llaman cocina, habitación, salón, baño y escritorio, o puedes decir todas." Las respuestas sobre el estado de las luces también usan los nombres vigentes. Las frases de esta sección se prueban en el simulador en PF-A04.
 
 ### 2.7 Diseño de reportes
 
@@ -304,13 +346,31 @@ smartloft-data ──(Query de solo lectura)──> tools/export_dynamo.py ─�
 - **Página.** [dashboard.html](reports/dashboard.html), [dashboard.js](reports/dashboard.js) y [dashboard.css](reports/dashboard.css): HTML, CSS y SVG sin librerías externas ni claves; el diseño es el de los mockups de la P4. Detecta las luces por el nombre del atributo (`light*`), así que funciona con los datos viejos (`lightDining`) y los nuevos (`lightDesk`).
 - **Frecuencia (RF18).** La página se recarga cada 60 s y vuelve a cargar `data.js` con un parámetro distinto en cada recarga, para no leer una copia vieja de la caché. Si la exportación tiene más de 2 minutos, el aviso de arriba se pone en rojo.
 
-<!-- Completar (Andrés): export_dynamo.py (consulta por thingName y rango de fechas, modo --watch 60, perfil y política de solo lectura en aws/), y la captura del AccessDenied de un PutItem con ese perfil. -->
+**Exportación ([tools/export_dynamo.py](tools/export_dynamo.py)).**
+
+- **Solo lectura.** Hace una `Query` por *Thing* (`thingName = :t AND #ts BETWEEN :from AND :to`, con `#ts` porque `timestamp` es palabra reservada) y sigue las páginas con `LastEvaluatedKey`. No hace `Scan` ni escribe. Las pruebas usan una tabla falsa que falla ante cualquier llamada que no sea `Query` ([test_export_dynamo.py](lambda/tests/test_export_dynamo.py)).
+- **Filtros.** Por defecto exporta los dos productos de la casa 739264 en los últimos 7 días; `--from` y `--to` toman días locales de Bolivia (UTC-4) y `--thing` elige *Things* sueltos.
+- **Tipos.** Convierte los `Decimal` de DynamoDB a enteros o decimales de JSON y deja `lightNames` como objeto, así el dashboard recibe los ítems tal como los guarda la Lambda de datos.
+- **Frecuencia.** `--watch 60` vuelve a exportar cada 60 s, el mismo periodo con que se recarga la página; el peor caso es de unos 120 s desde que el ítem se guarda (RNF-PF3). `data.js` se escribe en un archivo temporal y después se reemplaza, para que la recarga nunca lea un archivo a medias.
+- **CSV.** `--csv` guarda los mismos ítems en el formato que leen [analyze_log.py](tools/analyze_log.py) `--dynamo` (PF-A07) y [csv_to_data_js.py](tools/csv_to_data_js.py).
+
+**Permisos.** La exportación corre con la política [aws/report-reader-policy.json](aws/report-reader-policy.json): solo `dynamodb:Query` sobre `smartloft-data`, y una denegación explícita de `PutItem`, `UpdateItem`, `DeleteItem`, `BatchWriteItem`, `UpdateThingShadow` y `DeleteThingShadow`. La página no tiene claves ni llega a AWS: solo lee el `data.js` local.
+
+<!-- Completar (Andrés, fase AWS): con qué credenciales se corrió la exportación y captura del AccessDenied de un PutItem con ese perfil. -->
 
 <!-- Completar con PF-A07/PF-A08: captura del dashboard con los datos del periodo de estabilidad y la actualidad medida. -->
 
 ### 3.7 Nube y skill
 
-<!-- Completar (Andrés): cambios en las Lambdas (light_desk, light_names, buzzer, vinculación por producto), modelo de interacción, políticas mínimas aplicadas (O2) y exportación de lo desplegado en aws/ y alexa/. -->
+| Componente | Cambio | Archivo |
+|---|---|---|
+| Lambda de datos | Exige y guarda `light_desk` (`lightDesk`), `light_names` (`lightNames`, mapa con las mismas claves del Shadow) y `buzzer`; acepta el evento `light_names_changed`. Valida los nombres con las mismas reglas de la placa. Un reporte de la P4 con `light_dining` se descarta con el motivo `missing_light_desk` | [lambda/data](lambda/data/lambda_function.py) |
+| Lambda de la skill | Vinculación por producto (F2), renombre en dos turnos y resolución contra los nombres vigentes (F1), zona `desk` (escritorio) en lugar de `dining` (comedor) | [lambda/skill](lambda/skill/lambda_function.py) |
+| Lambda de control | Sin cambios: C1 sigue contando `gas_alarm_on` en `event-index` | [lambda/control](lambda/control/lambda_function.py) |
+| Modelo de interacción | 25 intents. Nuevos: `LinkProduct`, `UnlinkProduct`, `ListDevices`, `RenameLight`, `SetLightName` y `ResetLightNames`. `ZoneType` sin "comedor" y con "escritorio"; tipo nuevo `ProductType` (iluminación, ventilación) | [alexa/interaction-model.es-US.json](alexa/interaction-model.es-US.json) |
+| Pruebas unitarias | 133 pruebas: datos (48), control (13), skill (61, con las cuatro combinaciones de F2 y diez casos de renombre) y exportación (11) | [lambda/tests](lambda/tests/) |
+
+<!-- Completar (Andrés, fase AWS): políticas mínimas aplicadas en cada rol y en IoT (O2), con captura de IAM, y confirmación de que lo desplegado coincide con aws/ y alexa/. -->
 
 ### 3.8 Credenciales y secretos
 

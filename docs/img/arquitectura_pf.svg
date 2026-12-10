@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 700" width="1180" height="700" font-family="Arial, Helvetica, sans-serif">
+  <title>Arquitectura del proyecto final SmartLoft: skill de Alexa con vinculación por producto, dos Things con su Shadow, reglas de AWS IoT, tres Lambdas, dos tablas de DynamoDB, exportación de solo lectura y dashboard, y portal WiFi de cada placa</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ef6c00"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1565c0"/></marker>
+  </defs>
+  <rect width="1180" height="700" fill="#fff"/>
+  <text x="24" y="34" font-size="20" font-weight="bold" fill="#111">SmartLoft · arquitectura del proyecto final</text>
+
+  <!-- frames -->
+  <rect x="300" y="60" width="380" height="430" rx="12" fill="#f3f7fd" stroke="#8fb3e3" stroke-dasharray="6 5"/>
+  <text x="490" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#1565c0">AWS IoT Core (us-east-2)</text>
+  <rect x="700" y="60" width="210" height="430" rx="12" fill="#fbf7ee" stroke="#d8c79c" stroke-dasharray="6 5"/>
+  <text x="805" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a6d1f">AWS Lambda</text>
+  <rect x="930" y="60" width="225" height="430" rx="12" fill="#f1f9f3" stroke="#9fd1af" stroke-dasharray="6 5"/>
+  <text x="1042" y="84" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e7a42">DynamoDB</text>
+
+  <!-- boxes -->
+  <g font-size="13" fill="#111">
+    <rect x="24" y="110" width="200" height="100" rx="10" fill="#fff8ef" stroke="#333" stroke-width="1.6"/>
+    <text x="124" y="136" text-anchor="middle" font-weight="bold">Placa 1 · ventilación</text>
+    <text x="124" y="156" text-anchor="middle" font-size="12" fill="#555">MQ-2, servo, buzzer</text>
+    <text x="124" y="174" text-anchor="middle" font-size="12" fill="#555">E1–E3 y buzzer en el Edge</text>
+    <text x="124" y="192" text-anchor="middle" font-size="12" fill="#555">smartloft-739264-vent</text>
+
+    <rect x="24" y="300" width="200" height="100" rx="10" fill="#fff8ef" stroke="#333" stroke-width="1.6"/>
+    <text x="124" y="326" text-anchor="middle" font-weight="bold">Placa 2 · iluminación</text>
+    <text x="124" y="346" text-anchor="middle" font-size="12" fill="#555">5 luces con nombre, PIR,</text>
+    <text x="124" y="364" text-anchor="middle" font-size="12" fill="#555">LED de presencia (Edge)</text>
+    <text x="124" y="382" text-anchor="middle" font-size="12" fill="#555">smartloft-739264-lights</text>
+
+    <rect x="330" y="110" width="160" height="80" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="410" y="140" text-anchor="middle" font-weight="bold">Shadow -vent</text>
+    <text x="410" y="160" text-anchor="middle" font-size="12" fill="#555">mode, umbrales,</text>
+    <text x="410" y="176" text-anchor="middle" font-size="12" fill="#555">window, buzzer…</text>
+
+    <rect x="330" y="310" width="160" height="80" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="410" y="340" text-anchor="middle" font-weight="bold">Shadow -lights</text>
+    <text x="410" y="360" text-anchor="middle" font-size="12" fill="#555">light_*, light_names,</text>
+    <text x="410" y="376" text-anchor="middle" font-size="12" fill="#555">presence</text>
+
+    <rect x="515" y="110" width="150" height="62" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="590" y="136" text-anchor="middle" font-weight="bold">Regla de control</text>
+    <text x="590" y="156" text-anchor="middle" font-size="12" fill="#555">event = gas_alarm_on</text>
+
+    <rect x="515" y="250" width="150" height="62" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="590" y="276" text-anchor="middle" font-weight="bold">Regla de datos</text>
+    <text x="590" y="296" text-anchor="middle" font-size="12" fill="#555">trae reported</text>
+
+    <rect x="720" y="110" width="170" height="62" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="805" y="136" text-anchor="middle" font-weight="bold">control_lambda</text>
+    <text x="805" y="156" text-anchor="middle" font-size="12" fill="#555">C1: 3 alarmas / 24 h</text>
+
+    <rect x="720" y="250" width="170" height="62" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="805" y="276" text-anchor="middle" font-weight="bold">data_lambda</text>
+    <text x="805" y="296" text-anchor="middle" font-size="12" fill="#555">valida y guarda</text>
+
+    <rect x="720" y="390" width="170" height="80" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="805" y="416" text-anchor="middle" font-weight="bold">skill_lambda</text>
+    <text x="805" y="436" text-anchor="middle" font-size="12" fill="#555">casa y productos (F2),</text>
+    <text x="805" y="452" text-anchor="middle" font-size="12" fill="#555">nombres de luces (F1)</text>
+
+    <rect x="950" y="110" width="185" height="80" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="1042" y="136" text-anchor="middle" font-weight="bold">smartloft-data</text>
+    <text x="1042" y="156" text-anchor="middle" font-size="12" fill="#555">lecturas y eventos</text>
+    <text x="1042" y="174" text-anchor="middle" font-size="12" fill="#555">+ índice event-index</text>
+
+    <rect x="950" y="390" width="185" height="80" rx="10" fill="#fff" stroke="#333" stroke-width="1.6"/>
+    <text x="1042" y="416" text-anchor="middle" font-weight="bold">smartloft-user-thing</text>
+    <text x="1042" y="436" text-anchor="middle" font-size="12" fill="#555">home + un ítem por</text>
+    <text x="1042" y="452" text-anchor="middle" font-size="12" fill="#555">producto vinculado</text>
+
+    <rect x="720" y="560" width="170" height="80" rx="10" fill="#eef6fd" stroke="#333" stroke-width="1.6"/>
+    <text x="805" y="590" text-anchor="middle" font-weight="bold">Alexa</text>
+    <text x="805" y="610" text-anchor="middle" font-size="12" fill="#555">simulador (Test)</text>
+
+    <rect x="950" y="560" width="185" height="80" rx="10" fill="#f7f7f5" stroke="#333" stroke-width="1.6"/>
+    <text x="1042" y="584" text-anchor="middle" font-weight="bold">export_dynamo.py</text>
+    <text x="1042" y="602" text-anchor="middle" font-size="12" fill="#555">rol de solo lectura</text>
+    <text x="1042" y="620" text-anchor="middle" font-size="12" fill="#555">(solo Query)</text>
+
+    <rect x="520" y="588" width="170" height="80" rx="10" fill="#f7f7f5" stroke="#333" stroke-width="1.6"/>
+    <text x="605" y="614" text-anchor="middle" font-weight="bold">dashboard.html</text>
+    <text x="605" y="632" text-anchor="middle" font-size="12" fill="#555">lee data.js; filtros</text>
+    <text x="605" y="648" text-anchor="middle" font-size="12" fill="#555">por Thing y fechas</text>
+
+    <rect x="24" y="560" width="200" height="80" rx="10" fill="#eef6fd" stroke="#333" stroke-width="1.6"/>
+    <text x="124" y="590" text-anchor="middle" font-weight="bold">Usuario</text>
+    <text x="124" y="610" text-anchor="middle" font-size="12" fill="#555">voz / texto y celular</text>
+
+    <rect x="24" y="450" width="200" height="56" rx="10" fill="#fff" stroke="#333" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <text x="124" y="474" text-anchor="middle" font-weight="bold">Portal WiFi (AP)</text>
+    <text x="124" y="492" text-anchor="middle" font-size="12" fill="#555">WiFiManager, en cada placa</text>
+  </g>
+
+  <!-- MQTT board <-> shadow (green: reported up, red dashed: delta down) -->
+  <path d="M224 145 H326" stroke="#2e7d32" stroke-width="2.4" fill="none" marker-end="url(#g)"/>
+  <path d="M330 175 H228" stroke="#c62828" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#r)"/>
+  <path d="M224 335 H326" stroke="#2e7d32" stroke-width="2.4" fill="none" marker-end="url(#g)"/>
+  <path d="M330 375 H228" stroke="#c62828" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#r)"/>
+  <text x="275" y="137" text-anchor="middle" font-size="11" fill="#2e7d32">reported</text>
+  <text x="275" y="192" text-anchor="middle" font-size="11" fill="#c62828">delta</text>
+  <text x="275" y="327" text-anchor="middle" font-size="11" fill="#2e7d32">MQTT/TLS</text>
+
+  <!-- shadows -> rules (update/accepted) -->
+  <path d="M490 130 H511" stroke="#ef6c00" stroke-width="2.4" fill="none" marker-end="url(#o)"/>
+  <path d="M490 165 H502 V275 H511" stroke="#2e7d32" stroke-width="2.4" fill="none" marker-end="url(#g)"/>
+  <path d="M490 340 H502 V292 H511" stroke="#2e7d32" stroke-width="2.4" fill="none" marker-end="url(#g)"/>
+  <text x="408" y="226" text-anchor="middle" font-size="11" fill="#555">update/accepted</text>
+  <!-- rules -> lambdas -->
+  <path d="M665 141 H716" stroke="#ef6c00" stroke-width="2.4" fill="none" marker-end="url(#o)"/>
+  <path d="M665 281 H716" stroke="#2e7d32" stroke-width="2.4" fill="none" marker-end="url(#g)"/>
+  <!-- lambdas -> data -->
+  <path d="M890 281 H920 V160 H946" stroke="#2e7d32" stroke-width="2.4" fill="none" marker-end="url(#g)"/>
+  <text x="904" y="226" text-anchor="middle" font-size="11" fill="#2e7d32" transform="rotate(-90 904 226)">PutItem</text>
+  <path d="M890 128 H946" stroke="#ef6c00" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#o)"/>
+  <text x="918" y="121" text-anchor="middle" font-size="11" fill="#ef6c00">Query</text>
+  <!-- control -> shadow vent (desired mode auto) -->
+  <path d="M720 160 H700 V205 H420 V194" stroke="#ef6c00" stroke-width="2.4" fill="none" marker-end="url(#o)"/>
+  <text x="560" y="220" text-anchor="middle" font-size="11" fill="#ef6c00">desired.mode = auto</text>
+
+  <!-- voice -->
+  <path d="M805 560 V474" stroke="#c62828" stroke-width="2.4" fill="none" marker-end="url(#r)"/>
+  <text x="812" y="525" font-size="11" fill="#c62828">intent + userId</text>
+  <path d="M890 430 H946" stroke="#c62828" stroke-width="2.4" fill="none" marker-end="url(#r)"/>
+  <path d="M720 440 H460 V394" stroke="#c62828" stroke-width="2.4" fill="none" marker-end="url(#r)"/>
+  <path d="M720 420 H700 V230 H460 V194" stroke="#c62828" stroke-width="2.4" fill="none" marker-end="url(#r)"/>
+  <text x="590" y="432" text-anchor="middle" font-size="11" fill="#c62828">Get / UpdateThingShadow</text>
+  <path d="M224 580 H716" stroke="#c62828" stroke-width="2.4" fill="none" marker-end="url(#r)"/>
+
+  <!-- reports -->
+  <path d="M1135 165 H1150 V600 H1139" stroke="#1565c0" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#b)"/>
+  <text x="1145" y="520" font-size="11" fill="#1565c0" text-anchor="end">Query</text>
+  <path d="M950 625 H920 V656 H694" stroke="#1565c0" stroke-width="2.4" fill="none" marker-end="url(#b)"/>
+  <text x="820" y="682" text-anchor="middle" font-size="11" fill="#1565c0">reports/data/data.js (cada 60 s con --watch)</text>
+  <path d="M520 632 H228" stroke="#1565c0" stroke-width="2.4" stroke-dasharray="7 5" fill="none" marker-end="url(#b)"/>
+  <text x="372" y="652" text-anchor="middle" font-size="11" fill="#1565c0">consulta los reportes</text>
+
+  <!-- portal -->
+  <path d="M100 560 V510" stroke="#555" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+  <path d="M100 450 V404" stroke="#555" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+  <text x="108" y="430" font-size="11" fill="#555">credenciales WiFi</text>
+
+  <!-- legend -->
+  <g font-size="12" fill="#111">
+    <line x1="300" y1="520" x2="330" y2="520" stroke="#c62828" stroke-width="3"/><text x="336" y="524">Voz (Alexa)</text>
+    <line x1="430" y1="520" x2="460" y2="520" stroke="#2e7d32" stroke-width="3"/><text x="466" y="524">Datos</text>
+    <line x1="520" y1="520" x2="550" y2="520" stroke="#ef6c00" stroke-width="3"/><text x="556" y="524">Control (C1)</text>
+    <line x1="300" y1="542" x2="330" y2="542" stroke="#1565c0" stroke-width="3"/><text x="336" y="546">Reportes (solo lectura)</text>
+    <text x="300" y="562" font-size="11" fill="#555">Punteado: lo que baja a la placa o lee sin escribir</text>
+  </g>
+</svg>

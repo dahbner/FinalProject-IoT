@@ -12,7 +12,7 @@ SmartObjectApp::SmartObjectApp(const Settings& settings,
                                size_t componentCount)
     : components_(components),
       componentCount_(componentCount),
-      wifi_(settings.wifiSsid, settings.wifiPassword),
+      wifi_(settings.portalPassword, settings.shadow.thingSuffix),
       statusLed_(settings.statusLedPin),
 #ifdef LOCAL_TEST_MODE
       shadow_(),

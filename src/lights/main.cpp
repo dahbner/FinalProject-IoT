@@ -32,8 +32,7 @@ DeviceComponent* const components[] = {&kitchen, &living,  &dining,
 constexpr size_t COMPONENT_COUNT = sizeof(components) / sizeof(components[0]);
 
 const SmartObjectApp::Settings settings = {
-    secrets::WIFI_SSID,
-    secrets::WIFI_PASSWORD,
+    secrets::PORTAL_PASSWORD,
     {secrets::AWS_IOT_ENDPOINT, secrets::ROOT_CA, secrets::DEVICE_CERTIFICATE,
      secrets::DEVICE_PRIVATE_KEY, config::board::THING_SUFFIX},
     config::pins::STATUS_LED,

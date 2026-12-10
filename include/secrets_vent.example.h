@@ -11,8 +11,9 @@
 
 namespace secrets {
 
-constexpr char WIFI_SSID[] = "YOUR_WIFI_SSID";
-constexpr char WIFI_PASSWORD[] = "YOUR_WIFI_PASSWORD";
+// The WiFi network is not compiled in: it is chosen in the captive portal.
+// WPA2 password of the portal access point (8 to 63 characters).
+constexpr char PORTAL_PASSWORD[] = "YOUR_PORTAL_PASSWORD";
 
 // AWS IoT -> Connect -> Domain configurations -> iot:Data-ATS domain name.
 constexpr char AWS_IOT_ENDPOINT[] = "xxxxxxxx-ats.iot.us-east-2.amazonaws.com";

@@ -30,7 +30,7 @@ constexpr uint16_t MAX_DETAILS_LENGTH = 1280;  // Longest formatted detail [char
 
 /** WiFi, TLS and MQTT connection settings. */
 namespace network {
-constexpr uint32_t WIFI_RETRY_INTERVAL_MS = 10000;  // Between WiFi attempts [ms]
+constexpr uint32_t WIFI_RETRY_INTERVAL_MS = 10000;  // Between attempts to the saved network [ms]
 constexpr uint32_t MQTT_RETRY_INTERVAL_MS = 5000;   // Between MQTT attempts [ms]
 constexpr uint16_t MQTT_PORT = 8883;                // MQTT over TLS port
 constexpr uint16_t MQTT_BUFFER_SIZE = 2048;         // Largest MQTT packet [bytes]
@@ -44,6 +44,20 @@ constexpr uint8_t MQTT_SUBSCRIBE_QOS = 1;           // QoS of Shadow subscriptio
 constexpr uint32_t GET_AFTER_SUBSCRIBE_MS = 500;    // Wait for subscriptions before /get [ms]
 constexpr uint32_t GET_RESPONSE_TIMEOUT_MS = 5000;  // Repeat /get after this silence [ms]
 }  // namespace network
+
+/**
+ * Captive portal (WiFiManager) to choose the WiFi network (RF16). The access
+ * point is named like the Thing (smartloft-<code>-vent / -lights); its
+ * password is PORTAL_PASSWORD in secrets_<board>.h.
+ */
+namespace portal {
+constexpr uint8_t BUTTON_PIN = 0;          // BOOT button of both boards (pressed = LOW)
+constexpr uint32_t BUTTON_HOLD_MS = 3000;  // Hold time that reopens the portal [ms]
+constexpr uint32_t TIMEOUT_S = 180;        // Portal closes after this time without saving [s]
+constexpr uint32_t CONNECT_TIMEOUT_S = 10; // Limit of each WiFiManager connection attempt [s]
+// Without the saved network for this long, the portal opens again.
+constexpr uint32_t REOPEN_AFTER_DISCONNECT_MS = 120000;  // [ms]
+}  // namespace portal
 
 /** UTC clock used for device_ts and to correlate logs with CloudWatch. */
 namespace clock_sync {

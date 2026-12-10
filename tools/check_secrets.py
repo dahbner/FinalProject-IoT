@@ -1,7 +1,7 @@
 """Checks that no secret is published in the repository (test B03).
 
 Looks for private keys, certificates, AWS access keys, AWS account numbers
-inside ARNs, real IoT endpoints and WiFi passwords, both in the files that
+inside ARNs, real IoT endpoints and WiFi or portal passwords, both in the files that
 git tracks now and in every commit of the history. It also checks that the
 secret files are ignored by git.
 
@@ -22,6 +22,9 @@ PATTERNS = {
     "IoT endpoint": re.compile(r"\b(?!x{8})[a-z0-9]{14}-ats\.iot\.[a-z0-9-]+\.amazonaws\.com"),
     "WiFi password": re.compile(
         r'WIFI_PASSWORD\[\]\s*=\s*"(?!YOUR_WIFI_PASSWORD")[^"]+"'
+    ),
+    "portal password": re.compile(
+        r'PORTAL_PASSWORD\[\]\s*=\s*"(?!YOUR_PORTAL_PASSWORD")[^"]+"'
     ),
 }
 BOARDS = ("vent", "lights")
@@ -104,7 +107,7 @@ def main():
     # Positive control: the real (ignored) secrets file must be detected,
     # which shows that a PASS above is not a blind scanner. Only the kinds
     # of secret are printed, never their values.
-    expected = {"private key", "certificate", "IoT endpoint", "WiFi password"}
+    expected = {"private key", "certificate", "IoT endpoint", "portal password"}
     for board in BOARDS:
         real = Path(f"include/secrets_{board}.h")
         if not real.exists():

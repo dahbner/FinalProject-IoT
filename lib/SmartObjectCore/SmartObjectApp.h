@@ -22,7 +22,7 @@
 #endif
 
 /**
- * @brief Owns WiFi, NTP, health log, status LED, the Shadow link and the
+ * @brief Owns WiFi (with its captive portal), NTP, health log, status LED, the Shadow link and the
  * reporter, and drives a board's components through them.
  *
  * Each firmware only declares its components and its connection settings;
@@ -34,8 +34,7 @@ class SmartObjectApp {
  public:
   /** Everything that differs between the two boards' connections. */
   struct Settings {
-    const char* wifiSsid;
-    const char* wifiPassword;
+    const char* portalPassword;  ///< WPA2 password of the portal access point
     ShadowClientSettings shadow;
     int statusLedPin;  ///< GPIO of the connection LED, or status_led::NO_LED
   };

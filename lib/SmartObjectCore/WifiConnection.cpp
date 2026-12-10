@@ -7,6 +7,22 @@
 #include "EventLog.h"
 #include "config_common.h"
 
+namespace {
+
+/**
+ * True while the station is associated and has an IP. WiFi.status() is not
+ * enough: when the access point leaves with reason AUTH_EXPIRE (an iPhone
+ * hotspot turned off) the Arduino core keeps WL_CONNECTED, but it always
+ * clears these event bits on a disconnect.
+ */
+bool stationLinked() {
+  const int linkBits = STA_CONNECTED_BIT | STA_HAS_IP_BIT;
+  return WiFi.status() == WL_CONNECTED &&
+         (WiFiGenericClass::getStatusBits() & linkBits) == linkBits;
+}
+
+}  // namespace
+
 WifiConnection::WifiConnection(const char* portalPassword,
                                const char* thingSuffix)
     : portalPassword_(portalPassword),
@@ -58,13 +74,13 @@ void WifiConnection::update(uint32_t nowMs) {
     portal_.process();  // Tries a sent network synchronously, within this call.
     if (credentialsSubmitted_) {
       credentialsSubmitted_ = false;
-      if (WiFi.status() != WL_CONNECTED) {
+      if (!stationLinked()) {
         // Wrong password or network out of reach: the portal stays open.
         EventLog::record("WIFI_CREDENTIALS_FAILED");
       }
     }
   }
-  trackPortal();
+  trackPortal(nowMs);
   trackLink(nowMs);
   updateButton(nowMs);
   if (!connected_ && !portalActive_) {
@@ -95,25 +111,32 @@ void WifiConnection::openPortal(const char* reason, uint32_t nowMs) {
                     reason);
 }
 
-void WifiConnection::trackPortal() {
+void WifiConnection::trackPortal(uint32_t nowMs) {
   if (!portalActive_) {
     return;
   }
   // The saved network came back while the portal was open: the portal is no
-  // longer needed (it was not opened to change networks).
-  if (WiFi.status() == WL_CONNECTED && !buttonHandled_) {
+  // longer needed (it was not opened to change networks). After a network
+  // sent from the portal connects, WiFiManager has already shut the portal
+  // down; stopping it again dereferences its freed web server.
+  if (stationLinked() && !buttonHandled_ &&
+      portal_.getConfigPortalActive()) {
     portal_.stopConfigPortal();
   }
   if (!portal_.getConfigPortalActive()) {
+    const char* reason = stationLinked() ? "connected" : "timeout";
     portalActive_ = false;
     buttonHandled_ = false;
-    EventLog::recordf("WIFI_PORTAL_CLOSED", "reason=%s",
-                      WiFi.status() == WL_CONNECTED ? "connected" : "timeout");
+    // Without a link, the saved network gets a full retry period again,
+    // starting with an attempt right now, before the portal reopens.
+    disconnectedSinceMs_ = nowMs;
+    lastAttemptMs_ = nowMs - config::network::WIFI_RETRY_INTERVAL_MS;
+    EventLog::recordf("WIFI_PORTAL_CLOSED", "reason=%s", reason);
   }
 }
 
 void WifiConnection::trackLink(uint32_t nowMs) {
-  const bool linkUp = WiFi.status() == WL_CONNECTED;
+  const bool linkUp = stationLinked();
   if (linkUp == connected_) {
     return;
   }

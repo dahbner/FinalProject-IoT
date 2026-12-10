@@ -24,6 +24,11 @@
  * blocking steps are the connection attempts of WiFiManager itself: at boot
  * and when the user saves a network, each limited to
  * config::portal::CONNECT_TIMEOUT_S.
+ *
+ * While the portal is open, WiFiManager keeps the station off, so the saved
+ * network is not retried until the portal closes (config::portal::TIMEOUT_S
+ * without use). When it closes without a link, the saved network gets a new
+ * retry period (REOPEN_AFTER_DISCONNECT_MS) before the portal opens again.
  */
 class WifiConnection {
  public:
@@ -55,7 +60,7 @@ class WifiConnection {
 
  private:
   void openPortal(const char* reason, uint32_t nowMs);
-  void trackPortal();
+  void trackPortal(uint32_t nowMs);
   void trackLink(uint32_t nowMs);
   void retrySavedNetwork(uint32_t nowMs);
   void updateButton(uint32_t nowMs);

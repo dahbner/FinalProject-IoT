@@ -5,41 +5,41 @@
 [521854][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
 [521865|2026-11-24T17:51:46.067Z] MQTT_LOST state=-3 count=1
 [521865|2026-11-24T17:51:46.067Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[528117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[528117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [528127|2026-11-24T17:51:52.329Z] MQTT_CONNECT_FAILED state=-2
 [533127|2026-11-24T17:51:57.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[540117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[540117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [540127|2026-11-24T17:52:04.329Z] MQTT_CONNECT_FAILED state=-2
 [540138|2026-11-24T17:52:04.340Z] HEALTH uptime_s=540 heap=242940 min_heap=184260 rssi=0 wifi_drops=0 mqtt_drops=1 max_loop_ms=7000
 [545127|2026-11-24T17:52:09.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[552117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[552117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [552127|2026-11-24T17:52:16.329Z] MQTT_CONNECT_FAILED state=-2
 [552129|2026-11-24T17:52:16.330Z] REPORT_TX_FAILED seq=11 event=heartbeat
 [557127|2026-11-24T17:52:21.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[564117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[564117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [564127|2026-11-24T17:52:28.329Z] MQTT_CONNECT_FAILED state=-2
 [569127|2026-11-24T17:52:33.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[576117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[576117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [576127|2026-11-24T17:52:40.329Z] MQTT_CONNECT_FAILED state=-2
 [581127|2026-11-24T17:52:45.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[588117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[588117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [588127|2026-11-24T17:52:52.329Z] MQTT_CONNECT_FAILED state=-2
 [593127|2026-11-24T17:52:57.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[600117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[600117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [600127|2026-11-24T17:53:04.329Z] MQTT_CONNECT_FAILED state=-2
 [600138|2026-11-24T17:53:04.340Z] HEALTH uptime_s=600 heap=242940 min_heap=184260 rssi=0 wifi_drops=0 mqtt_drops=1 max_loop_ms=7000
 [605127|2026-11-24T17:53:09.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[612117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[612117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [612127|2026-11-24T17:53:16.329Z] MQTT_CONNECT_FAILED state=-2
 [612129|2026-11-24T17:53:16.330Z] REPORT_TX_FAILED seq=12 event=heartbeat
 [617127|2026-11-24T17:53:21.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[624117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[624117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [624127|2026-11-24T17:53:28.329Z] MQTT_CONNECT_FAILED state=-2
 [629127|2026-11-24T17:53:33.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[636117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[636117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [636127|2026-11-24T17:53:40.329Z] MQTT_CONNECT_FAILED state=-2
 [641127|2026-11-24T17:53:45.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[648117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[648117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [648127|2026-11-24T17:53:52.329Z] MQTT_CONNECT_FAILED state=-2
 [648128|2026-11-24T17:53:52.329Z] WIFI_LOST count=1
 [648128|2026-11-24T17:53:52.329Z] WIFI_CONNECTING ssid=iPhone de Dabner
@@ -69,34 +69,34 @@
 [745771][E][WiFiClientSecure.cpp:144] connect(): start_ssl_client: -1
 [745778|2026-11-24T17:55:29.979Z] MQTT_CONNECT_FAILED state=-2
 [750778|2026-11-24T17:55:34.979Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[757117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[757117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [757127|2026-11-24T17:55:41.329Z] MQTT_CONNECT_FAILED state=-2
 [762127|2026-11-24T17:55:46.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[769117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[769117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [769127|2026-11-24T17:55:53.329Z] MQTT_CONNECT_FAILED state=-2
 [774127|2026-11-24T17:55:58.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[781117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[781117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [781127|2026-11-24T17:56:05.328Z] MQTT_CONNECT_FAILED state=-2
 [781128|2026-11-24T17:56:05.330Z] HEALTH uptime_s=781 heap=242932 min_heap=181416 rssi=0 wifi_drops=1 mqtt_drops=2 max_loop_ms=7000
 [786127|2026-11-24T17:56:10.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[793117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[793117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [793127|2026-11-24T17:56:17.329Z] MQTT_CONNECT_FAILED state=-2
 [793129|2026-11-24T17:56:17.330Z] REPORT_TX_FAILED seq=15 event=heartbeat
 [798127|2026-11-24T17:56:22.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[805117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[805117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [805127|2026-11-24T17:56:29.329Z] MQTT_CONNECT_FAILED state=-2
 [810127|2026-11-24T17:56:34.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[817117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[817117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [817127|2026-11-24T17:56:41.328Z] MQTT_CONNECT_FAILED state=-2
 [822127|2026-11-24T17:56:46.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[829117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[829117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [829127|2026-11-24T17:56:53.328Z] MQTT_CONNECT_FAILED state=-2
 [834127|2026-11-24T17:56:58.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[841117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[841117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [841127|2026-11-24T17:57:05.328Z] MQTT_CONNECT_FAILED state=-2
 [841128|2026-11-24T17:57:05.329Z] HEALTH uptime_s=841 heap=242932 min_heap=181416 rssi=0 wifi_drops=1 mqtt_drops=2 max_loop_ms=7000
 [846127|2026-11-24T17:57:10.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[853117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[853117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [853127|2026-11-24T17:57:17.329Z] MQTT_CONNECT_FAILED state=-2
 [853129|2026-11-24T17:57:17.330Z] REPORT_TX_FAILED seq=16 event=heartbeat
 [855692|2026-11-24T17:57:19.894Z] WIFI_LOST count=2
@@ -129,41 +129,41 @@
 [1153625][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
 [1153636|2026-11-24T18:02:17.838Z] MQTT_LOST state=-3 count=3
 [1153637|2026-11-24T18:02:17.838Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1160117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1160117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1160127|2026-11-24T18:02:24.329Z] MQTT_CONNECT_FAILED state=-2
 [1165127|2026-11-24T18:02:29.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1172117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1172117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1172127|2026-11-24T18:02:36.329Z] MQTT_CONNECT_FAILED state=-2
 [1177127|2026-11-24T18:02:41.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1184117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1184117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1184127|2026-11-24T18:02:48.329Z] MQTT_CONNECT_FAILED state=-2
 [1184129|2026-11-24T18:02:48.330Z] REPORT_TX_FAILED seq=23 event=heartbeat
 [1189127|2026-11-24T18:02:53.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1196117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1196117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1196127|2026-11-24T18:03:00.329Z] MQTT_CONNECT_FAILED state=-2
 [1201127|2026-11-24T18:03:05.329Z] HEALTH uptime_s=1201 heap=242932 min_heap=181416 rssi=0 wifi_drops=2 mqtt_drops=3 max_loop_ms=7000
 [1201138|2026-11-24T18:03:05.339Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1208117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1208117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1208127|2026-11-24T18:03:12.329Z] MQTT_CONNECT_FAILED state=-2
 [1213127|2026-11-24T18:03:17.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1220117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1220117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1220127|2026-11-24T18:03:24.329Z] MQTT_CONNECT_FAILED state=-2
 [1225127|2026-11-24T18:03:29.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1232117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1232117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1232127|2026-11-24T18:03:36.329Z] MQTT_CONNECT_FAILED state=-2
 [1237127|2026-11-24T18:03:41.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1244117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1244117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1244127|2026-11-24T18:03:48.329Z] MQTT_CONNECT_FAILED state=-2
 [1244129|2026-11-24T18:03:48.330Z] REPORT_TX_FAILED seq=24 event=heartbeat
 [1249127|2026-11-24T18:03:53.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1256117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1256117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1256127|2026-11-24T18:04:00.329Z] MQTT_CONNECT_FAILED state=-2
 [1261127|2026-11-24T18:04:05.329Z] HEALTH uptime_s=1261 heap=242932 min_heap=181416 rssi=0 wifi_drops=2 mqtt_drops=3 max_loop_ms=7000
 [1261138|2026-11-24T18:04:05.339Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1268117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1268117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1268127|2026-11-24T18:04:12.329Z] MQTT_CONNECT_FAILED state=-2
 [1273127|2026-11-24T18:04:17.328Z] MQTT_CONNECTING client_id=smartloft-739264-lights
-[1280117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1280117][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1280127|2026-11-24T18:04:24.329Z] MQTT_CONNECT_FAILED state=-2
 [1280128|2026-11-24T18:04:24.329Z] WIFI_LOST count=3
 [1280128|2026-11-24T18:04:24.330Z] WIFI_CONNECTING ssid=iPhone de Dabner

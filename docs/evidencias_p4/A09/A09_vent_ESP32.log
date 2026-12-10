@@ -51,7 +51,7 @@
 [483916][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
 [483927|2026-11-24T17:51:46.013Z] MQTT_LOST state=-3 count=1
 [483927|2026-11-24T17:51:46.014Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[490938][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[490938][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [490948|2026-11-24T17:51:53.035Z] MQTT_CONNECT_FAILED state=-2
 [490950|2026-11-24T17:51:53.037Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=19 warming_up=0 simulated=0
 [491948|2026-11-24T17:51:54.035Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -59,7 +59,7 @@
 [493948|2026-11-24T17:51:56.035Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [494948|2026-11-24T17:51:57.035Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [495948|2026-11-24T17:51:58.034Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-����������������������������������������������������������������] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+����������������������������������������������������������������] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [502958|2026-11-24T17:52:05.044Z] MQTT_CONNECT_FAILED state=-2
 [502960|2026-11-24T17:52:05.046Z] GAS_SAMPLE pin_mv=268 ao_mv=447 gas_pct=8.4 min_mv=237 max_mv=4443 n=20 warming_up=0 simulated=0
 [502972|2026-11-24T17:52:05.058Z] REPORT_TX_FAILED seq=11 event=gas_changed
@@ -82,7 +82,7 @@
 [506973|2026-11-24T17:52:09.059Z] GAS_SAMPLE pin_mv=152 ao_mv=253 gas_pct=4.7 min_mv=237 max_mv=278 n=20 warming_up=0 simulated=0
 [506974|2026-11-24T17:52:09.061Z] REPORT_TX_FAILED seq=16 event=window_changed
 [507958|2026-11-24T17:52:10.044Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[514959][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[514959][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [514969|2026-11-24T17:52:17.056Z] MQTT_CONNECT_FAILED state=-2
 [514971|2026-11-24T17:52:17.057Z] GAS_SAMPLE pin_mv=254 ao_mv=423 gas_pct=7.9 min_mv=237 max_mv=3992 n=20 warming_up=0 simulated=0
 [515969|2026-11-24T17:52:18.056Z] GAS_SAMPLE pin_mv=1778 ao_mv=2963 gas_pct=55.5 min_mv=2217 max_mv=4238 n=20 warming_up=0 simulated=0
@@ -98,7 +98,7 @@
 [518970|2026-11-24T17:52:21.056Z] GAS_SAMPLE pin_mv=691 ao_mv=1152 gas_pct=21.6 min_mv=927 max_mv=1497 n=20 warming_up=0 simulated=0
 [518982|2026-11-24T17:52:21.068Z] REPORT_TX_FAILED seq=20 event=gas_changed
 [519969|2026-11-24T17:52:22.055Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[526970][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[526970][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [526980|2026-11-24T17:52:29.067Z] MQTT_CONNECT_FAILED state=-2
 [526982|2026-11-24T17:52:29.068Z] GAS_SAMPLE pin_mv=461 ao_mv=768 gas_pct=14.4 min_mv=237 max_mv=912 n=20 warming_up=0 simulated=0
 [526994|2026-11-24T17:52:29.080Z] REPORT_TX_FAILED seq=21 event=gas_changed
@@ -120,7 +120,7 @@
 [530995|2026-11-24T17:52:33.081Z] GAS_SAMPLE pin_mv=2675 ao_mv=4458 gas_pct=83.5 min_mv=4140 max_mv=4523 n=20 warming_up=0 simulated=0
 [531007|2026-11-24T17:52:33.093Z] REPORT_TX_FAILED seq=25 event=window_changed
 [531980|2026-11-24T17:52:34.066Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[538981][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[538981][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [538991|2026-11-24T17:52:41.078Z] MQTT_CONNECT_FAILED state=-2
 [538993|2026-11-24T17:52:41.079Z] GAS_SAMPLE pin_mv=2233 ao_mv=3722 gas_pct=69.7 min_mv=237 max_mv=4515 n=20 warming_up=0 simulated=0
 [539005|2026-11-24T17:52:41.092Z] REPORT_TX_FAILED seq=26 event=gas_changed
@@ -136,7 +136,7 @@
 [541992|2026-11-24T17:52:44.078Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [542991|2026-11-24T17:52:45.078Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [543991|2026-11-24T17:52:46.077Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[550992][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[550992][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [551002|2026-11-24T17:52:53.089Z] MQTT_CONNECT_FAILED state=-2
 [551004|2026-11-24T17:52:53.090Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=252 n=20 warming_up=0 simulated=0
 [551016|2026-11-24T17:52:53.102Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
@@ -145,7 +145,7 @@
 [554014|2026-11-24T17:52:56.101Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [555014|2026-11-24T17:52:57.101Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [556002|2026-11-24T17:52:58.088Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[563002][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[563002][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [563012|2026-11-24T17:53:05.098Z] MQTT_CONNECT_FAILED state=-2
 [563014|2026-11-24T17:53:05.100Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [564012|2026-11-24T17:53:06.099Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -153,7 +153,7 @@
 [566012|2026-11-24T17:53:08.099Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 ����������������������������������������������������������������] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [568012|2026-11-24T17:53:10.098Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[575012][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[575012][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [575022|2026-11-24T17:53:17.108Z] MQTT_CONNECT_FAILED state=-2
 [575024|2026-11-24T17:53:17.110Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [575036|2026-11-24T17:53:17.122Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
@@ -162,7 +162,7 @@
 [578034|2026-11-24T17:53:20.121Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [579034|2026-11-24T17:53:21.121Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [580022|2026-11-24T17:53:22.108Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[587022][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[587022][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [587032|2026-11-24T17:53:29.118Z] MQTT_CONNECT_FAILED state=-2
 [587034|2026-11-24T17:53:29.120Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [588032|2026-11-24T17:53:30.119Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -170,7 +170,7 @@
 [590032|2026-11-24T17:53:32.119Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [591032|2026-11-24T17:53:33.119Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [592032|2026-11-24T17:53:34.118Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[599032][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[599032][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [599042|2026-11-24T17:53:41.128Z] MQTT_CONNECT_FAILED state=-2
 [599044|2026-11-24T17:53:41.130Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [599056|2026-11-24T17:53:41.142Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
@@ -296,7 +296,7 @@
 [711765|2026-11-24T17:55:33.852Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [712765|2026-11-24T17:55:34.852Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [712794|2026-11-24T17:55:34.880Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[719794][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[719794][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [719804|2026-11-24T17:55:41.891Z] MQTT_CONNECT_FAILED state=-2
 [719806|2026-11-24T17:55:41.892Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
 [720147|2026-11-24T17:55:42.234Z] HEALTH uptime_s=720 heap=241328 min_heap=180768 rssi=0 wifi_drops=1 mqtt_drops=2 max_loop_ms=10012
@@ -305,7 +305,7 @@
 [722804|2026-11-24T17:55:44.891Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [723804|2026-11-24T17:55:45.891Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [724804|2026-11-24T17:55:46.890Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[731804][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[731804][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [731814|2026-11-24T17:55:53.900Z] MQTT_CONNECT_FAILED state=-2
 [731815|2026-11-24T17:55:53.901Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [731827|2026-11-24T17:55:53.913Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
@@ -314,7 +314,7 @@
 [734825|2026-11-24T17:55:56.912Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [735825|2026-11-24T17:55:57.912Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [736814|2026-11-24T17:55:58.900Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[743814][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[743814][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [743824|2026-11-24T17:56:05.910Z] MQTT_CONNECT_FAILED state=-2
 [743826|2026-11-24T17:56:05.912Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [744824|2026-11-24T17:56:06.911Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -322,7 +322,7 @@
 [746824|2026-11-24T17:56:08.911Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [747824|2026-11-24T17:56:09.911Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [748824|2026-11-24T17:56:10.910Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[755824][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[755824][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [755834|2026-11-24T17:56:17.920Z] MQTT_CONNECT_FAILED state=-2
 [755836|2026-11-24T17:56:17.922Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [755848|2026-11-24T17:56:17.934Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
@@ -331,7 +331,7 @@
 [758846|2026-11-24T17:56:20.933Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [759846|2026-11-24T17:56:21.933Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [760834|2026-11-24T17:56:22.920Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[767834][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[767834][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [767844|2026-11-24T17:56:29.930Z] MQTT_CONNECT_FAILED state=-2
 [767846|2026-11-24T17:56:29.932Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [767858|2026-11-24T17:56:29.944Z] REPORT_TX_FAILED seq=32 event=heartbeat
@@ -340,7 +340,7 @@
 [770844|2026-11-24T17:56:32.931Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [771844|2026-11-24T17:56:33.931Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [772844|2026-11-24T17:56:34.930Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[779844][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[779844][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [779854|2026-11-24T17:56:41.941Z] MQTT_CONNECT_FAILED state=-2
 [779856|2026-11-24T17:56:41.942Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [779868|2026-11-24T17:56:41.954Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
@@ -350,7 +350,7 @@
 [782866|2026-11-24T17:56:44.953Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [783866|2026-11-24T17:56:45.953Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [784854|2026-11-24T17:56:46.940Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[791854][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[791854][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [791864|2026-11-24T17:56:53.950Z] MQTT_CONNECT_FAILED state=-2
 [791866|2026-11-24T17:56:53.952Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [792864|2026-11-24T17:56:54.951Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -358,7 +358,7 @@
 [794864|2026-11-24T17:56:56.951Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [795864|2026-11-24T17:56:57.951Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [796864|2026-11-24T17:56:58.950Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[803864][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[803864][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [803874|2026-11-24T17:57:05.960Z] MQTT_CONNECT_FAILED state=-2
 [803876|2026-11-24T17:57:05.962Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [803888|2026-11-24T17:57:05.974Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=1 warming_up=0 simulated=0
@@ -367,7 +367,7 @@
 [806886|2026-11-24T17:57:08.973Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [807886|2026-11-24T17:57:09.973Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [808874|2026-11-24T17:57:10.960Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[815874][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[815874][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [815884|2026-11-24T17:57:17.970Z] MQTT_CONNECT_FAILED state=-2
 [815886|2026-11-24T17:57:17.972Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [816884|2026-11-24T17:57:18.971Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -698,7 +698,7 @@
 [1115688][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
 [1115700|2026-11-24T18:02:17.786Z] MQTT_LOST state=-3 count=3
 [1115700|2026-11-24T18:02:17.786Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1122711][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1122711][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1122721|2026-11-24T18:02:24.808Z] MQTT_CONNECT_FAILED state=-2
 [1122723|2026-11-24T18:02:24.810Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=13 warming_up=0 simulated=0
 [1123722|2026-11-24T18:02:25.809Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -706,7 +706,7 @@
 [1125722|2026-11-24T18:02:27.809Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1126722|2026-11-24T18:02:28.809Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1127721|2026-11-24T18:02:29.807Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1134721][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1134721][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1134731|2026-11-24T18:02:36.818Z] MQTT_CONNECT_FAILED state=-2
 [1134733|2026-11-24T18:02:36.819Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1135732|2026-11-24T18:02:37.819Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -714,7 +714,7 @@
 [1137732|2026-11-24T18:02:39.819Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1138732|2026-11-24T18:02:40.819Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1139731|2026-11-24T18:02:41.817Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1146731][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1146731][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1146741|2026-11-24T18:02:48.828Z] MQTT_CONNECT_FAILED state=-2
 [1146742|2026-11-24T18:02:48.829Z] HEALTH uptime_s=1146 heap=241328 min_heap=180768 rssi=0 wifi_drops=2 mqtt_drops=3 max_loop_ms=7034
 [1146754|2026-11-24T18:02:48.841Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -724,7 +724,7 @@
 [1149742|2026-11-24T18:02:51.829Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1150742|2026-11-24T18:02:52.829Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1151741|2026-11-24T18:02:53.827Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1158742][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1158742][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1158752|2026-11-24T18:03:00.839Z] MQTT_CONNECT_FAILED state=-2
 [1158754|2026-11-24T18:03:00.841Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1159753|2026-11-24T18:03:01.840Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -732,7 +732,7 @@
 [1161753|2026-11-24T18:03:03.840Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1162753|2026-11-24T18:03:04.840Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1163752|2026-11-24T18:03:05.838Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1170752][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1170752][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1170762|2026-11-24T18:03:12.849Z] MQTT_CONNECT_FAILED state=-2
 [1170764|2026-11-24T18:03:12.850Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1171763|2026-11-24T18:03:13.850Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -740,7 +740,7 @@
 [1173763|2026-11-24T18:03:15.850Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1174763|2026-11-24T18:03:16.850Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1175762|2026-11-24T18:03:17.848Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1182762][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1182762][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1182772|2026-11-24T18:03:24.859Z] MQTT_CONNECT_FAILED state=-2
 [1182774|2026-11-24T18:03:24.860Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1183773|2026-11-24T18:03:25.860Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -748,7 +748,7 @@
 [1185773|2026-11-24T18:03:27.860Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1186773|2026-11-24T18:03:28.860Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1187772|2026-11-24T18:03:29.858Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1194772][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1194772][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1194782|2026-11-24T18:03:36.869Z] MQTT_CONNECT_FAILED state=-2
 [1194784|2026-11-24T18:03:36.870Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1195783|2026-11-24T18:03:37.870Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -756,7 +756,7 @@
 [1197783|2026-11-24T18:03:39.870Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1198783|2026-11-24T18:03:40.870Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1199782|2026-11-24T18:03:41.868Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1206782][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1206782][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1206792|2026-11-24T18:03:48.879Z] MQTT_CONNECT_FAILED state=-2
 [1206793|2026-11-24T18:03:48.880Z] HEALTH uptime_s=1206 heap=241328 min_heap=180768 rssi=0 wifi_drops=2 mqtt_drops=3 max_loop_ms=7012
 [1206805|2026-11-24T18:03:48.892Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -766,7 +766,7 @@
 [1209793|2026-11-24T18:03:51.880Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1210793|2026-11-24T18:03:52.880Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1211792|2026-11-24T18:03:53.878Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1218793][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1218793][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1218803|2026-11-24T18:04:00.890Z] MQTT_CONNECT_FAILED state=-2
 [1218805|2026-11-24T18:04:00.892Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1219804|2026-11-24T18:04:01.891Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
@@ -774,7 +774,7 @@
 [1221804|2026-11-24T18:04:03.891Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1222804|2026-11-24T18:04:04.891Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1223803|2026-11-24T18:04:05.889Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[1230803][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[1230803][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [1230813|2026-11-24T18:04:12.900Z] MQTT_CONNECT_FAILED state=-2
 [1230815|2026-11-24T18:04:12.901Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0
 [1231814|2026-11-24T18:04:13.901Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0

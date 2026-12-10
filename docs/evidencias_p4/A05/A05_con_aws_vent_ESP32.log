@@ -1394,7 +1394,7 @@
 [4542754][E][ssl_client.cpp:37] _handle_error(): [data_to_read():361]: (-76) UNKNOWN ERROR CODE (004C)
 [4542766|2026-11-24T18:59:24.852Z] MQTT_LOST state=-3 count=4
 [4542766|2026-11-24T18:59:24.853Z] MQTT_CONNECTING client_id=smartloft-739264-vent
-[4549777][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for a1qshazpyyrzzm-ats.iot.us-east-2.amazonaws.com
+[4549777][E][WiFiGeneric.cpp:1583] hostByName(): DNS Failed for xxxxxxxx-ats.iot.us-east-2.amazonaws.com
 [4549787|2026-11-24T18:59:31.874Z] MQTT_CONNECT_FAILED state=-2
 [4549789|2026-11-24T18:59:31.876Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=12 warming_up=0 simulated=0
 [4550788|2026-11-24T18:59:32.875Z] GAS_SAMPLE pin_mv=142 ao_mv=237 gas_pct=4.4 min_mv=237 max_mv=237 n=20 warming_up=0 simulated=0

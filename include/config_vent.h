@@ -152,8 +152,8 @@ namespace window {
 constexpr int PWM_FREQUENCY_HZ = 50;      // Standard servo frequency [Hz]
 constexpr int PULSE_MIN_US = 500;         // Pulse width at 0 deg [us]
 constexpr int PULSE_MAX_US = 2400;        // Pulse width at 180 deg [us]
-constexpr int CLOSED_ANGLE_DEG = 0;       // Window closed; calibrate on the model [deg]
-constexpr int OPEN_ANGLE_DEG = 90;        // Window open; calibrate on the model [deg]
+constexpr int CLOSED_ANGLE_DEG = 0;       // Window closed, measured on the model [deg]
+constexpr int OPEN_ANGLE_DEG = 75;        // Window open, measured on the model [deg]
 constexpr uint32_t SETTLE_TIME_MS = 400;  // Time allowed to finish a move [ms]
 }  // namespace window
 

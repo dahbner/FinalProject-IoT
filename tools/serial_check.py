@@ -47,7 +47,7 @@ HEARTBEAT_TOLERANCE_MS = 1_500
 HEARTBEAT_WAIT_S = 180         # Event reports restart the heartbeat period
 MAX_LINE_LENGTH = 512          # config::local_test::MAX_LINE_LENGTH
 PAYLOAD_BUFFER_SIZE = 1024     # config::report::PAYLOAD_BUFFER_SIZE
-OPEN_ANGLE = 90                # config::window::OPEN_ANGLE_DEG
+OPEN_ANGLE = 75                # config::window::OPEN_ANGLE_DEG
 CLOSED_ANGLE = 0               # config::window::CLOSED_ANGLE_DEG
 GAS_WINDOW_MS = 1000           # config::gas::AVERAGE_WINDOW_MS
 

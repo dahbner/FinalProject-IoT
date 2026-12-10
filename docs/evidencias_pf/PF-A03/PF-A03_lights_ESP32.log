@@ -1,0 +1,102 @@
+# 2026-12-10T12:42:31.673 logger start on COM3
+# 2026-12-10T12:42:31.733 port open
+[866|-] WIFI_CONNECTED ssid=iPhone de Dabner ip=172.20.10.3
+[868|-] TIME_SYNC_START server=pool.ntp.org
+[868|-] MQTT_DNS host=endpoint
+[911|-] MQTT_DNS_OK dns_ms=42
+[911|-] MQTT_CONNECTING client_id=smartloft-739264-lights
+[3139|2026-12-10T16:42:32.719Z] MQTT_TIMING tls_ms=1950 mqtt_ms=276 blocked_ms=2226
+[3139|2026-12-10T16:42:32.720Z] MQTT_CONNECTED
+[3150|2026-12-10T16:42:32.731Z] TIME_SYNCED
+[3641|2026-12-10T16:42:33.221Z] GET_TX
+[4065|2026-12-10T16:42:33.645Z] GET_RX version=1232
+[4073|2026-12-10T16:42:33.654Z] REPORT_TX seq=1 event=boot origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"boot","origin":"boot","seq":1,"device_ts":1796920953649},"desired":{"cmd_origin":null}}}
+[5074|2026-12-10T16:42:34.654Z] REPORT_TX seq=2 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"heartbeat","origin":"boot","seq":2,"device_ts":1796920954649}}}
+[30048|2026-12-10T16:42:59.629Z] PIR_READY
+[60866|2026-12-10T16:43:30.447Z] HEALTH uptime_s=60 heap=195040 min_heap=180440 rssi=-52 wifi_drops=0 mqtt_drops=0 max_loop_ms=2238
+[65073|2026-12-10T16:43:34.654Z] REPORT_TX seq=3 event=heartbeat origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"heartbeat","origin":"boot","seq":3,"device_ts":1796921014649}}}
+[69205|2026-12-10T16:43:38.786Z] PRESENCE_DETECTED
+[69205|2026-12-10T16:43:38.786Z] PRESENCE_LED_ON
+[69211|2026-12-10T16:43:38.792Z] REPORT_TX seq=4 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":4,"device_ts":1796921018786}}}
+[86305|2026-12-10T16:43:55.886Z] PRESENCE_CLEARED
+[86305|2026-12-10T16:43:55.886Z] PRESENCE_LED_OFF
+[86311|2026-12-10T16:43:55.892Z] REPORT_TX seq=5 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":5,"device_ts":1796921035887}}}
+[93555|2026-12-10T16:44:03.136Z] PRESENCE_DETECTED
+[93555|2026-12-10T16:44:03.136Z] PRESENCE_LED_ON
+[93561|2026-12-10T16:44:03.142Z] REPORT_TX seq=6 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":6,"device_ts":1796921043137}}}
+[116755|2026-12-10T16:44:26.336Z] PRESENCE_CLEARED
+[116755|2026-12-10T16:44:26.336Z] PRESENCE_LED_OFF
+[116762|2026-12-10T16:44:26.342Z] REPORT_TX seq=7 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":7,"device_ts":1796921066337}}}
+[120866|2026-12-10T16:44:30.447Z] HEALTH uptime_s=120 heap=195072 min_heap=180440 rssi=-56 wifi_drops=0 mqtt_drops=0 max_loop_ms=48
+[121305|2026-12-10T16:44:30.886Z] PRESENCE_DETECTED
+[121305|2026-12-10T16:44:30.886Z] PRESENCE_LED_ON
+[121311|2026-12-10T16:44:30.892Z] REPORT_TX seq=8 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":8,"device_ts":1796921070886}}}
+[136655|2026-12-10T16:44:46.236Z] PRESENCE_CLEARED
+[136656|2026-12-10T16:44:46.237Z] PRESENCE_LED_OFF
+[136662|2026-12-10T16:44:46.242Z] REPORT_TX seq=9 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":9,"device_ts":1796921086237}}}
+[142655|2026-12-10T16:44:52.236Z] PRESENCE_DETECTED
+[142655|2026-12-10T16:44:52.236Z] PRESENCE_LED_ON
+[142662|2026-12-10T16:44:52.242Z] REPORT_TX seq=10 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":10,"device_ts":1796921092237}}}
+[155455|2026-12-10T16:45:05.036Z] PRESENCE_CLEARED
+[155456|2026-12-10T16:45:05.036Z] PRESENCE_LED_OFF
+[155462|2026-12-10T16:45:05.042Z] REPORT_TX seq=11 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":11,"device_ts":1796921105037}}}
+[158855|2026-12-10T16:45:08.436Z] PRESENCE_DETECTED
+[158855|2026-12-10T16:45:08.436Z] PRESENCE_LED_ON
+[158861|2026-12-10T16:45:08.442Z] REPORT_TX seq=12 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":12,"device_ts":1796921108437}}}
+[171655|2026-12-10T16:45:21.236Z] PRESENCE_CLEARED
+[171656|2026-12-10T16:45:21.236Z] PRESENCE_LED_OFF
+[171662|2026-12-10T16:45:21.242Z] REPORT_TX seq=13 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":13,"device_ts":1796921121237}}}
+[174955|2026-12-10T16:45:24.536Z] PRESENCE_DETECTED
+[174955|2026-12-10T16:45:24.536Z] PRESENCE_LED_ON
+[174961|2026-12-10T16:45:24.542Z] REPORT_TX seq=14 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":14,"device_ts":1796921124537}}}
+[180867|2026-12-10T16:45:30.447Z] HEALTH uptime_s=180 heap=195072 min_heap=180440 rssi=-71 wifi_drops=0 mqtt_drops=0 max_loop_ms=48
+[187755|2026-12-10T16:45:37.336Z] PRESENCE_CLEARED
+[187756|2026-12-10T16:45:37.336Z] PRESENCE_LED_OFF
+[187762|2026-12-10T16:45:37.342Z] REPORT_TX seq=15 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":15,"device_ts":1796921137337}}}
+[194205|2026-12-10T16:45:43.786Z] PRESENCE_DETECTED
+[194205|2026-12-10T16:45:43.786Z] PRESENCE_LED_ON
+[194211|2026-12-10T16:45:43.792Z] REPORT_TX seq=16 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":16,"device_ts":1796921143787}}}
+[207055|2026-12-10T16:45:56.636Z] PRESENCE_CLEARED
+[207056|2026-12-10T16:45:56.636Z] PRESENCE_LED_OFF
+[207062|2026-12-10T16:45:56.642Z] REPORT_TX seq=17 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":17,"device_ts":1796921156637}}}
+[209055|2026-12-10T16:45:58.636Z] PRESENCE_DETECTED
+[209055|2026-12-10T16:45:58.636Z] PRESENCE_LED_ON
+[209061|2026-12-10T16:45:58.642Z] REPORT_TX seq=18 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":18,"device_ts":1796921158637}}}
+[221855|2026-12-10T16:46:11.436Z] PRESENCE_CLEARED
+[221856|2026-12-10T16:46:11.436Z] PRESENCE_LED_OFF
+[221862|2026-12-10T16:46:11.442Z] REPORT_TX seq=19 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":19,"device_ts":1796921171437}}}
+[229555|2026-12-10T16:46:19.136Z] PRESENCE_DETECTED
+[229555|2026-12-10T16:46:19.136Z] PRESENCE_LED_ON
+[229561|2026-12-10T16:46:19.142Z] REPORT_TX seq=20 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":20,"device_ts":1796921179137}}}
+[240867|2026-12-10T16:46:30.447Z] HEALTH uptime_s=240 heap=195072 min_heap=180440 rssi=-68 wifi_drops=0 mqtt_drops=0 max_loop_ms=48
+[242355|2026-12-10T16:46:31.936Z] PRESENCE_CLEARED
+[242355|2026-12-10T16:46:31.936Z] PRESENCE_LED_OFF
+[242361|2026-12-10T16:46:31.942Z] REPORT_TX seq=21 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":21,"device_ts":1796921191937}}}
+[244505|2026-12-10T16:46:34.086Z] PRESENCE_DETECTED
+[244505|2026-12-10T16:46:34.086Z] PRESENCE_LED_ON
+[244512|2026-12-10T16:46:34.092Z] REPORT_TX seq=22 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":22,"device_ts":1796921194087}}}
+[257305|2026-12-10T16:46:46.886Z] PRESENCE_CLEARED
+[257306|2026-12-10T16:46:46.887Z] PRESENCE_LED_OFF
+[257312|2026-12-10T16:46:46.893Z] REPORT_TX seq=23 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":23,"device_ts":1796921206887}}}
+[258855|2026-12-10T16:46:48.436Z] PRESENCE_DETECTED
+[258855|2026-12-10T16:46:48.436Z] PRESENCE_LED_ON
+[258861|2026-12-10T16:46:48.442Z] REPORT_TX seq=24 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":24,"device_ts":1796921208437}}}
+[271655|2026-12-10T16:47:01.236Z] PRESENCE_CLEARED
+[271656|2026-12-10T16:47:01.236Z] PRESENCE_LED_OFF
+[271662|2026-12-10T16:47:01.243Z] REPORT_TX seq=25 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":25,"device_ts":1796921221237}}}
+[273255|2026-12-10T16:47:02.836Z] PRESENCE_DETECTED
+[273255|2026-12-10T16:47:02.836Z] PRESENCE_LED_ON
+[273261|2026-12-10T16:47:02.842Z] REPORT_TX seq=26 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":26,"device_ts":1796921222837}}}
+[286055|2026-12-10T16:47:15.636Z] PRESENCE_CLEARED
+[286055|2026-12-10T16:47:15.636Z] PRESENCE_LED_OFF
+[286062|2026-12-10T16:47:15.642Z] REPORT_TX seq=27 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":27,"device_ts":1796921235637}}}
+[287905|2026-12-10T16:47:17.486Z] PRESENCE_DETECTED
+[287905|2026-12-10T16:47:17.486Z] PRESENCE_LED_ON
+[287912|2026-12-10T16:47:17.492Z] REPORT_TX seq=28 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":28,"device_ts":1796921237487}}}
+[300705|2026-12-10T16:47:30.286Z] PRESENCE_CLEARED
+[300705|2026-12-10T16:47:30.286Z] PRESENCE_LED_OFF
+[300712|2026-12-10T16:47:30.292Z] REPORT_TX seq=29 event=presence_cleared origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":false,"event":"presence_cleared","origin":"boot","seq":29,"device_ts":1796921250287}}}
+[300866|2026-12-10T16:47:30.447Z] HEALTH uptime_s=300 heap=193524 min_heap=180440 rssi=-66 wifi_drops=0 mqtt_drops=0 max_loop_ms=48
+[302455|2026-12-10T16:47:32.036Z] PRESENCE_DETECTED
+[302456|2026-12-10T16:47:32.036Z] PRESENCE_LED_ON
+[302462|2026-12-10T16:47:32.042Z] REPORT_TX seq=30 event=presence_detected origin=boot {"state":{"reported":{"light_kitchen":"off","light_bedroom":"off","light_living":"off","light_bathroom":"off","light_desk":"off","light_names":{"light_kitchen":"cocina","light_bedroom":"habitación","light_living":"sala","light_bathroom":"baño","light_desk":"escritorio"},"presence":true,"event":"presence_detected","origin":"boot","seq":30,"device_ts":1796921252037}}}

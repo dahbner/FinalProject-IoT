@@ -8,7 +8,7 @@
 
 #include "config_vent.h"
 
-/** Ventilation mode (technical guide section 5.5). */
+/** Ventilation mode. */
 enum class VentMode {
   kAuto,    ///< The board opens and closes the window by gas (rule E1)
   kManual,  ///< The window moves only by voice

@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-# Declared values (technical guide sections 5.8 and 9; Informe_P4 section 1.5).
+# Declared values (Informe_P4 section 1.5).
 MIN_STABLE_RUN_MS = 30 * 60_000   # A11: >= 30 min without restart
 MAX_LOOP_MS = 500                 # RNF1: longest loop() while connected
 MAX_HEAP_LOSS_BYTES = 4096        # RNF1: free heap, first vs. last HEALTH

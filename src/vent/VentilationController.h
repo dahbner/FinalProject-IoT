@@ -15,7 +15,7 @@
 /**
  * @brief Owns mode, thresholds and gas_alarm, and decides who moves the window.
  *
- * Edge rules (technical guide section 5.5):
+ * Edge rules:
  * - E1: in "auto", gas_alarm turns on at gas_pct >= gas_high_pct and off at
  *   gas_pct <= gas_low_pct (hysteresis); the window follows the alarm, with
  *   origin "edge". It works without Internet.

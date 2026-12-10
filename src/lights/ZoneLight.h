@@ -14,7 +14,7 @@
  * Lights are changed only by voice, so there is no conflict with automatic
  * logic: the light_<zone> value stays in desired (it is the user's setting,
  * restored after a restart through /get) and only desired.cmd_origin is
- * cleared once the command is applied (technical guide section 5.4).
+ * cleared once the command is applied.
  */
 class ZoneLight : public DeviceComponent {
  public:

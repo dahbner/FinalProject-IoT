@@ -18,7 +18,7 @@ namespace board {
 constexpr char THING_SUFFIX[] = "-lights";  // Thing: smartloft-<LINK_CODE>-lights
 }  // namespace board
 
-/** ESP32 GPIO numbers (technical guide section 7.1). */
+/** ESP32 GPIO numbers. */
 namespace pins {
 constexpr uint8_t LIGHT_KITCHEN = 22;   // Cable "L-COC"
 constexpr uint8_t LIGHT_LIVING = 21;    // Cable "L-SAL"
@@ -29,7 +29,7 @@ constexpr uint8_t PIR_OUTPUT = 26;      // AM312 digital output (3.3 V, active H
 constexpr int STATUS_LED = 32;          // Connection LED (side A, pos. 7), not an actuator
 }  // namespace pins
 
-/** Shadow document contract of the -lights Thing (technical guide section 5.4). */
+/** Shadow document contract of the -lights Thing. */
 namespace shadow_doc {
 constexpr char KEY_PRESENCE[] = "presence";  // reported: boolean
 // One flat attribute per zone, desired and reported, value LIGHT_ON/LIGHT_OFF.

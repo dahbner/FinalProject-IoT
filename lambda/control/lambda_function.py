@@ -4,7 +4,7 @@ Trigger: the IoT rule smartloft_control_rule, only for reports whose event is
 gas_alarm_on. The rule sends:
     {"thingName": ..., "timestamp": <ms, AWS clock>, "reported": {...}}
 
-C1 (technical guide 5.5 and 5.10): when a gas alarm starts while the
+C1: when a gas alarm starts while the
 ventilation is in manual mode, count the gas_alarm_on events of the last
 GAS_EVENTS_WINDOW_H hours. If there are GAS_EVENTS_LIMIT or more, write
 desired.mode = auto with cmd_origin = cloud. The board applies it, and its
@@ -15,7 +15,7 @@ message, so the current alarm may or may not be stored yet. Stored alarms are
 counted by their (seq, deviceTs) pair, the current one is excluded and then
 added once.
 
-C1 fires again on purpose (guide V5): if the user goes back to manual and
+C1 fires again on purpose: if the user goes back to manual and
 another alarm arrives within the window, the count is still over the limit.
 
 Every invocation ends with one JSON log line CONTROL_DECISION (evidence).
@@ -56,7 +56,7 @@ class AlarmCounter:
         pairs = set()
         query = {
             "IndexName": EVENT_INDEX,
-            # "timestamp" is a DynamoDB reserved word (guide V4): use #ts.
+            # "timestamp" is a DynamoDB reserved word: use #ts.
             "KeyConditionExpression": "eventKey = :key AND #ts BETWEEN :from AND :to",
             "ExpressionAttributeNames": {"#ts": "timestamp"},
             "ExpressionAttributeValues": {

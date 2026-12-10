@@ -151,7 +151,7 @@ class ControlLambdaTest(unittest.TestCase):
         self.assertEqual(len(self.table.queries), 3)
 
     def test_rf13_c1_fires_again_after_user_returns_to_manual(self):
-        # Guide V5: designed behaviour, documented in the report.
+        # Designed behaviour, documented in the report.
         stored = [stored_alarm(10, 6), stored_alarm(40, 4), stored_alarm(70, 2)]
         result = self.run_c1(stored, alarm_payload(seq=120))
         self.assertEqual(result["action"], "force_auto")

@@ -20,7 +20,7 @@
  *
  * Besides its state, a component tells the reporter why a report is needed
  * (event, priority, origin) and which desired keys it has consumed, so the
- * next report clears them with "desired": {key: null} (guide section 5.6).
+ * next report clears them with "desired": {key: null}.
  */
 class DeviceComponent {
  public:

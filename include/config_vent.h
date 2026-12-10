@@ -18,7 +18,7 @@ namespace board {
 constexpr char THING_SUFFIX[] = "-vent";  // Thing: smartloft-<LINK_CODE>-vent
 }  // namespace board
 
-/** ESP32 GPIO numbers (technical guide section 7.1). */
+/** ESP32 GPIO numbers. */
 namespace pins {
 constexpr uint8_t SERVO_SIGNAL = 13;  // SG90 PWM signal, cable "SERVO"
 constexpr uint8_t GAS_SENSOR = 34;    // MQ-2 AO through the 10k/15k divider (ADC1), cable "MQ2"
@@ -26,7 +26,7 @@ constexpr uint8_t GAS_LED = 32;       // Gas indicator LED (D32 -> LED -> 220 oh
 constexpr uint8_t BUZZER = 25;        // Reserved, not connected and not used yet
 }  // namespace pins
 
-/** Shadow document contract of the -vent Thing (technical guide section 5.3). */
+/** Shadow document contract of the -vent Thing. */
 namespace shadow_doc {
 constexpr char KEY_WINDOW[] = "window";            // desired and reported: string
 constexpr char KEY_SERVO_ANGLE[] = "servo_angle";  // reported: integer [deg]
@@ -44,7 +44,7 @@ constexpr char MODE_MANUAL[] = "manual";           // Valid value of KEY_MODE
 }  // namespace shadow_doc
 
 /**
- * MQ-2 analog front end and sampling (technical guide sections 5.8 and 7.2).
+ * MQ-2 analog front end and sampling.
  * gas_pct is a relative index (AO voltage / MQ-2 supply x 100), NOT ppm.
  */
 namespace gas {

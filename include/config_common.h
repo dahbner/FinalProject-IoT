@@ -74,7 +74,7 @@ constexpr int ERROR_CODE_NOT_FOUND = 404;  // /get rejected: Shadow does not exi
 constexpr char KEY_VERSION[] = "version";  // Shadow document version
 }  // namespace shadow_api
 
-/** Shadow reporting policy (guide section 5.8). */
+/** Shadow reporting policy. */
 namespace report {
 constexpr uint32_t HEARTBEAT_PERIOD_MS = 60000;    // Max time between reports [ms]
 constexpr uint32_t MIN_REPORT_INTERVAL_MS = 1000;  // Min time between reports [ms]
@@ -83,9 +83,8 @@ constexpr uint16_t PAYLOAD_BUFFER_SIZE = 1024;     // Serialized report limit [b
 }  // namespace report
 
 /**
- * Report metadata shared by both Things (technical guide sections 5.3, 5.4
- * and 5.6). Board-specific events and their priorities live in
- * config_vent.h and config_lights.h.
+ * Report metadata shared by both Things. Board-specific events and their
+ * priorities live in config_vent.h and config_lights.h.
  */
 namespace report_doc {
 constexpr char KEY_EVENT[] = "event";            // reported: why this report was sent

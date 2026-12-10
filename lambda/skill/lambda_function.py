@@ -1,4 +1,4 @@
-"""Alexa skill backend of SmartLoft (technical guide 5.6, 5.10 and 5.12).
+"""Alexa skill backend of SmartLoft.
 
 The skill never talks to the boards. It resolves the two Things linked to the
 Alexa user in DynamoDB (one per place: "vent" and "lights"), then reads the
@@ -6,7 +6,7 @@ Alexa user in DynamoDB (one per place: "vent" and "lights"), then reads the
 with cmd_origin = "voice". Every request ends with one JSON log line
 SKILL_REQUEST in CloudWatch, used as evidence in the tests.
 
-Coexistence with the automatic rule E1 (guide 5.6): in auto mode the voice
+Coexistence with the automatic rule E1: in auto mode the voice
 does not move the window; while the gas alarm is on the window cannot be
 closed; thresholds must be 1-99 with low < high. The board applies the same
 rules again (defence in depth).
@@ -397,7 +397,7 @@ UNCONFIRMED_SPEECH = (
 # ---------------------------------------------------------------- lights
 
 class LightCommandHandler(LinkedHandler):
-    """Turns one zone, or all of them, on or off (voice only, guide 5.4)."""
+    """Turns one zone, or all of them, on or off (voice only)."""
 
     place = PLACE_LIGHTS
     target = None
@@ -510,7 +510,7 @@ def vent_state_or_none(name, record):
 
 
 class WindowCommandHandler(LinkedHandler):
-    """Moves the window by voice, only in manual mode (guide 5.6)."""
+    """Moves the window by voice, only in manual mode."""
 
     place = PLACE_VENT
     target = None

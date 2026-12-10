@@ -5,7 +5,7 @@ that carries a "reported" section. The rule sends:
     {"thingName": ..., "timestamp": <ms, AWS clock>, "thingType": ...,
      "serialNumber": ..., "place": ..., "reported": {...}}
 
-Steps (technical guide 5.10, RF11 and RF12):
+Steps (RF11 and RF12):
   1. Validate: every attribute of the board must be present and in range.
      An invalid report is NOT stored; DATA_DISCARDED logs the reason.
   2. Classify: heartbeat and gas_changed are readings; the rest are events.
@@ -43,7 +43,7 @@ ORIGINS = {"voice", "cloud", "edge", "boot"}
 COMMON_EVENTS = {"boot", "heartbeat"}
 READING_EVENTS = {"heartbeat", "gas_changed"}  # Everything else is an event
 
-# Board 1 (-vent) contract (include/config_vent.h, technical guide 5.3).
+# Board 1 (-vent) contract (include/config_vent.h).
 VENT_EVENTS = COMMON_EVENTS | {
     "gas_changed", "gas_alarm_on", "gas_alarm_off",
     "window_changed", "mode_changed", "thresholds_changed",
@@ -57,7 +57,7 @@ THRESHOLD_MIN, THRESHOLD_MAX = 1, 99   # gas_high_pct / gas_low_pct [%]
 WINDOW_STATES = {"open", "closed"}
 MODES = {"auto", "manual"}
 
-# Board 2 (-lights) contract (include/config_lights.h, technical guide 5.4).
+# Board 2 (-lights) contract (include/config_lights.h).
 LIGHTS_EVENTS = COMMON_EVENTS | {
     "light_changed", "presence_detected", "presence_cleared",
 }
@@ -160,7 +160,7 @@ class ReportValidator:
 
 
 class ItemBuilder:
-    """Turns a validated report into a smartloft-data item (guide 5.11)."""
+    """Turns a validated report into a smartloft-data item."""
 
     def build(self, thing_parts, timestamp, reported, stored_ms):
         thing_name, thing_type, serial_number, place = thing_parts
